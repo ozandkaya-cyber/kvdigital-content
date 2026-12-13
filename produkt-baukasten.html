@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produkt-Baukasten</title>
+<meta name="claude:search" content="Interaktiver Produkt-Baukasten zur Produktpolitik im Marketing-Mix. Lernende wählen ein Produkt (Eistee, Sneaker, Kopfhörer, Müesliriegel oder Sonnencreme) und gestalten es mit Design, Verpackung, Marke, Zusatzleistungen, Beratung und Image und testen sie im virtuellen Getränkeregal gegen die Konkurrenz. Realistische Produktgrafik, Sterne-Auswertung, Rückmeldungen und Produktkarte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@300;400;500&family=Playfair+Display:wght@600;800&family=Baloo+2:wght@600;800&family=Caveat:wght@600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#173C43;--p2:#254D54;--p3:#277077;--hl:#2DAAAD;--l1:#D8F5F3;--l0:#F0FBFA;--line:#B6EBE9;
+--g:#4AC195;--t:#33C6D3;--r:#FF727F;--y:#F9B035;--ink:#173C43;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Roboto,'DejaVu Sans',Arial,sans-serif;color:var(--ink);background:#EEF5F5;font-size:15px;line-height:1.45}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.app{max-width:1180px;margin:0 auto;padding:14px}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.brand{font-family:Montserrat,sans-serif;font-weight:800;font-size:20px;letter-spacing:.01em}
+.brand small{display:block;font-weight:600;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--p3)}
+.steps{display:flex;gap:6px;margin-left:auto;background:#fff;padding:5px;border-radius:999px;box-shadow:0 1px 0 rgba(23,60,67,.08)}
+.steps button{padding:8px 14px;border-radius:999px;font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;color:var(--p3);display:flex;gap:7px;align-items:center}
+.steps button .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--l1);font-size:12px}
+.steps button.on{background:var(--p);color:#fff}.steps button.on .n{background:var(--hl);color:var(--p)}
+.mission-pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 12px 6px 6px;font-size:13px;box-shadow:0 1px 0 rgba(23,60,67,.08)}
+.mission-pill .ico{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--y);font-size:15px}
+.mission-pill button{color:var(--p3);text-decoration:underline;font-size:12px}
+.view{display:none}.view.on{display:block}
+/* builder */
+.builder{display:grid;grid-template-columns:minmax(300px,440px) 1fr;gap:14px}
+.stage{position:relative;border-radius:22px;overflow:hidden;min-height:560px;background:linear-gradient(180deg,#F6FAFA,#DCEBEB);transition:background .6s}
+.stage .deco{position:absolute;inset:0;pointer-events:none;transition:opacity .6s}
+.stage .bottlewrap{position:absolute;left:50%;bottom:66px;transform:translateX(-50%);width:240px;height:470px;display:flex;align-items:flex-end;justify-content:center}
+.stage .bottlewrap svg{width:100%;height:100%;filter:drop-shadow(0 18px 14px rgba(0,0,0,.18));transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.stage .bottlewrap.pop svg{transform:scale(1.04) rotate(-1.5deg)}
+.pedestal{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);width:270px;height:46px;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.95),rgba(255,255,255,.35) 60%,rgba(0,0,0,0) 72%)}
+.stage .ways{position:absolute;left:14px;top:14px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px 6px 6px;font-family:Montserrat,sans-serif;font-weight:600;font-size:13px}
+.ring{width:38px;height:38px}
+.stage .extras{position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chipx{background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:500;display:flex;gap:5px;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,.08);animation:pin .35s ease}
+@keyframes pin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.panel{background:#fff;border-radius:22px;display:flex;flex-direction:column;min-height:560px;box-shadow:0 1px 0 rgba(23,60,67,.06)}
+.tabs{display:flex;gap:4px;padding:10px 10px 0;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 1 0;padding:10px 4px 12px;text-align:center;line-height:1.2;border-radius:14px 14px 0 0;font-family:Montserrat,sans-serif;font-weight:600;font-size:12.5px;color:var(--p3);position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.tabs button .ti{font-size:20px;line-height:1}
+.tabs button.on{background:var(--l0);color:var(--p)}
+.tabs button .dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#D9E3E3}
+.tabs button.used .dot{background:var(--g);box-shadow:0 0 0 3px rgba(74,193,149,.2)}
+.tabbody{background:var(--l0);flex:1;margin:0 10px 10px;border-radius:0 0 16px 16px;padding:16px 18px;overflow:auto;max-height:640px}
+.tabbody h3{font-family:Montserrat,sans-serif;font-size:16px;margin-bottom:2px}
+.tabbody .lead{font-size:13.5px;color:#3d5a60;margin-bottom:12px}
+.grp{margin:14px 0 4px}
+.grp>label,.grp>.gl{display:block;font-family:Montserrat,sans-serif;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--p3);margin-bottom:7px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:2px solid transparent;border-radius:14px;padding:8px 10px;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:78px;box-shadow:0 1px 2px rgba(23,60,67,.08);transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{border-color:var(--hl);background:#fff;box-shadow:0 0 0 3px rgba(45,170,173,.15)}
+.opt[disabled]{opacity:.35;cursor:not-allowed;transform:none}
+.opt svg{width:58px;height:86px}
+.opt .em{font-size:22px;line-height:1.1}
+.opt small{font-size:11px;color:#5a7378;font-weight:400}
+.opt.wide{flex-direction:row;align-items:center;text-align:left;min-width:0;flex:1 1 210px;gap:10px}
+.opt.wide .em{font-size:24px}
+.opt.wide b{display:block;font-size:13px}
+.sw{width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(23,60,67,.15);transition:transform .15s}
+.sw:hover{transform:scale(1.1)}
+.sw.on{box-shadow:0 0 0 3px var(--hl)}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 12px;font:inherit;color:var(--ink);background:#fff}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--hl)}
+.hint{font-size:12px;color:#5a7378;margin-top:6px}
+.tip{margin-top:16px;background:#fff;border-left:4px solid var(--y);border-radius:10px;padding:10px 12px;font-size:13px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px 14px}
+.btn{background:var(--p);color:#fff;border-radius:999px;padding:12px 20px;font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:var(--p2)}
+.btn.alt{background:#fff;color:var(--p);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.hot{background:linear-gradient(90deg,var(--g),var(--t));color:var(--p)}
+/* shelf */
+.shelfwrap{background:#fff;border-radius:22px;padding:16px;box-shadow:0 1px 0 rgba(23,60,67,.06)}
+.shelfhead{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.shelfhead h2,.cardwrap h2{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:26px}
+.shelf{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#2c3e44 0%,#3a5157 100%);padding:26px 18px 0}
+.shelf .light{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(255,250,230,.35),transparent 70%);pointer-events:none}
+.shelfrow{position:relative;display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:6px;height:330px;z-index:1}
+.slot{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.slot svg.b{height:300px;width:auto;max-width:100%;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35))}
+.slot.mine svg.b{animation:slidein .9s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slidein{from{transform:translateY(-60px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.board{position:relative;height:30px;background:linear-gradient(180deg,#d9c3a1,#b99a6e 60%,#8e6f45);box-shadow:0 8px 14px rgba(0,0,0,.35);z-index:2;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:0 18px;margin:0 -18px}
+.tag{align-self:center;justify-self:center;background:#fff;border-radius:3px;padding:1px 6px;font-family:Montserrat,sans-serif;font-weight:700;font-size:12px;color:#222;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.tag.mine{background:var(--y)}
+.gaze{position:absolute;width:70px;height:70px;border-radius:50%;background:radial-gradient(circle,rgba(255,114,127,.75),rgba(255,114,127,.25) 45%,transparent 70%);pointer-events:none;z-index:3;opacity:0;transition:left .7s cubic-bezier(.5,0,.3,1),top .7s cubic-bezier(.5,0,.3,1),opacity .3s}
+.results{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-top:14px}
+.box{background:var(--l0);border-radius:16px;padding:16px}
+.box h3{font-family:Montserrat,sans-serif;font-size:15px;margin-bottom:10px}
+.meter{margin:10px 0}
+.meter .lab{display:flex;justify-content:space-between;font-size:13px;font-weight:500;margin-bottom:4px}
+.meter .track{height:12px;border-radius:999px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.meter .fill{height:100%;width:0;border-radius:999px;transition:width 1.2s cubic-bezier(.2,.9,.3,1)}
+.stars{font-size:30px;letter-spacing:2px;margin:6px 0 2px}
+.stars span{color:#d7e2e2;transition:color .3s}.stars span.on{color:var(--y)}
+.achv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.achv .a{background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.achv .a.off{opacity:.4;filter:grayscale(1)}
+ul.fb{list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.fb li{background:#fff;border-radius:12px;padding:9px 12px 9px 38px;position:relative;font-size:13.5px}
+ul.fb li:before{position:absolute;left:11px;top:8px;font-size:16px}
+ul.fb li.ok:before{content:"✅"}ul.fb li.warn:before{content:"⚠️"}ul.fb li.idea:before{content:"💡"}
+.voices{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.voice{display:flex;gap:10px;align-items:flex-start}
+.voice .av{width:34px;height:34px;flex:0 0 34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:#fff}
+.voice .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:13.5px}
+.voice .bub small{display:block;color:#5a7378;font-size:11px}
+/* card */
+.cardwrap{background:#fff;border-radius:22px;padding:18px;box-shadow:0 1px 0 rgba(23,60,67,.06)}
+.pcard{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;background:linear-gradient(135deg,#F0FBFA,#fff);border:2px solid var(--line);border-radius:18px;padding:18px;margin-top:12px}
+.pcard .pic{background:linear-gradient(180deg,#F6FAFA,#DCEBEB);border-radius:14px;display:flex;align-items:flex-end;justify-content:center;padding:10px;min-height:330px}
+.pcard .pic svg{height:320px;width:auto;max-width:100%}.pcard .pic svg[viewBox$="300"],.pcard .pic svg[viewBox$="240"]{height:auto;width:100%}
+table.six{width:100%;border-collapse:collapse;font-size:13.5px}
+table.six td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+table.six td:first-child{font-family:Montserrat,sans-serif;font-weight:600;width:150px;color:var(--p3);white-space:nowrap}
+.cardactions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);background:var(--p);color:#fff;padding:10px 18px;border-radius:999px;font-weight:500;opacity:0;transition:all .3s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* intro */
+.overlay{position:fixed;inset:0;background:rgba(12,35,39,.55);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}
+.overlay.on{display:flex}
+.modal{background:#fff;border-radius:24px;max-width:780px;width:100%;padding:24px;max-height:92vh;overflow:auto;animation:pin .35s ease}
+.modal h1{font-family:'Playfair Display',Georgia,serif;font-size:30px;line-height:1.15;margin-bottom:6px}
+.modal p{color:#3d5a60}
+.missions{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 6px}
+.mcard{background:var(--l0);border:2px solid transparent;border-radius:16px;padding:14px;text-align:left;transition:transform .15s,border-color .15s}
+.mcard:hover{transform:translateY(-2px);border-color:var(--line)}
+.mcard.on{border-color:var(--hl);background:#fff;box-shadow:0 0 0 3px rgba(45,170,173,.15)}
+.mcard .em{font-size:28px}
+.mcard b{display:block;font-family:Montserrat,sans-serif;font-size:14.5px;margin:4px 0 2px}
+.mcard span{font-size:13px;color:#3d5a60}
+.btn.warn{background:#FF727F!important;color:#173C43!important;border-color:#FF727F!important}
+canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+@media (max-width:860px){.builder,.results{grid-template-columns:minmax(0,1fr)}.builder>*,.results>*{min-width:0}.stage{min-height:480px}.stage .bottlewrap{height:400px;width:210px}.pcard{grid-template-columns:minmax(0,1fr)}.missions{grid-template-columns:1fr}.shelfrow{height:230px}.slot svg.b{height:205px}.steps{margin-left:0}}
+@media (max-width:520px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}.tabs button{min-width:0;border-radius:12px;font-size:11.5px;padding:8px 4px}.pcard{padding:12px}.steps button span.t{display:none}.shelfrow{grid-template-columns:repeat(3,1fr);height:auto;row-gap:10px}.board{display:none}}
+
+.stage .bottlewrap{width:var(--sw,240px);height:var(--sh,470px)}
+.slot svg.b{height:var(--slh,300px);width:auto;max-width:100%}
+.slot.wide svg.b{width:100%;height:auto;max-height:var(--slh,300px)}
+.opt.tw svg{width:92px;height:58px}
+.prods{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 6px}
+.pcardx{background:var(--l0);border:2px solid transparent;border-radius:16px;padding:10px 8px 12px;text-align:center;transition:transform .15s,border-color .15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pcardx:hover{transform:translateY(-2px);border-color:var(--line)}
+.pcardx.on{border-color:var(--hl);background:#fff;box-shadow:0 0 0 3px rgba(45,170,173,.15)}
+.pcardx .th{height:110px;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.pcardx .th svg{max-height:110px;max-width:100%;width:auto;height:auto}
+.pcardx b{font-family:Montserrat,sans-serif;font-size:14px}
+.pcardx span{font-size:12px;color:#3d5a60}
+.stepline{font-family:Montserrat,sans-serif;font-weight:700;font-size:13px;color:var(--p3);margin-top:14px}
+.shelf.light-shelf{background:linear-gradient(180deg,#f4f1ea,#e2dccf)}
+.shelf.wood{background:linear-gradient(180deg,#6b4f3a,#4e3829)}
+.shelf.white{background:linear-gradient(180deg,#f7fafb,#dfe8ea)}
+.shelf.blue{background:linear-gradient(180deg,#d9eef7,#b8dbe9)}
+@media (max-width:860px){.prods{grid-template-columns:repeat(3,1fr)}.stage .bottlewrap{width:calc(var(--sw,240px)*.85);height:calc(var(--sh,470px)*.85)}.slot svg.b{height:calc(var(--slh,300px)*.68)}}
+@media (max-width:520px){.prods{grid-template-columns:repeat(2,1fr)}}
+.pricebox{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(23,60,67,.08)}
+.pricebox .pv{display:block;font-family:Montserrat,sans-serif;font-weight:800;font-size:30px;color:var(--p);margin-bottom:6px}
+.pricebox input[type=range]{width:100%;accent-color:var(--hl);height:28px}
+.pscale{display:flex;justify-content:space-between;font-size:12px;color:#5a7378}
+@media (max-width:520px){.tabs{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><small>Marketing-Mix · Produktpolitik</small><span id="appTitle">Produkt-Baukasten</span></div>
+    <div class="mission-pill" id="missionPill"><div class="ico" id="mIco">🎯</div><div><b id="mName">Mission</b><br><button id="mChange">Produkt oder Mission wechseln</button></div></div>
+    <nav class="steps" id="steps">
+      <button data-v="build" class="on"><span class="n">1</span><span class="t">Gestalten</span></button>
+      <button data-v="shelf"><span class="n">2</span><span class="t">Regal-Test</span></button>
+      <button data-v="card"><span class="n">3</span><span class="t">Produktkarte</span></button>
+    </nav>
+  </header>
+
+  <section class="view on" id="v-build">
+    <div class="builder">
+      <div class="stage" id="stage">
+        <div class="deco" id="deco"></div>
+        <div class="ways"><svg class="ring" viewBox="0 0 40 40" id="ring"></svg><span id="waysTxt">0 von 6 Wegen genutzt</span></div>
+        <div class="pedestal"></div>
+        <div class="bottlewrap" id="bw"></div>
+        <div class="extras" id="extras"></div>
+      </div>
+      <div class="panel">
+        <div class="tabs" id="tabs"></div>
+        <div class="tabbody" id="tabbody"></div>
+        <div class="bar">
+          <button class="btn alt" id="rand">🎲 Zufallsprodukt</button>
+          <button class="btn hot" id="toShelf">Ab ins Regal ➜</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-shelf">
+    <div class="shelfwrap">
+      <div class="shelfhead">
+        <div><h2>Der Regal-Test</h2><p id="shelfLead"></p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt" data-go="build">✏️ Weiter gestalten</button><button class="btn" data-go="card">Zur Produktkarte ➜</button></div>
+      </div>
+      <div class="shelf" id="shelf"><div class="light"></div><div class="gaze" id="gaze"></div><div class="shelfrow" id="shelfrow"></div><div class="board" id="board"></div></div>
+      <div class="results">
+        <div class="box">
+          <h3>Ihre Auswertung</h3>
+          <div class="stars" id="stars"></div>
+          <div class="meter"><div class="lab"><span>Differenzierung (genutzte Wege)</span><span id="m1t"></span></div><div class="track"><div class="fill" id="m1" style="background:var(--g)"></div></div></div>
+          <div class="meter"><div class="lab"><span>Auffälligkeit im Regal</span><span id="m2t"></span></div><div class="track"><div class="fill" id="m2" style="background:var(--t)"></div></div></div>
+          <div class="meter"><div class="lab"><span>Stimmigkeit und Zielgruppe</span><span id="m3t"></span></div><div class="track"><div class="fill" id="m3" style="background:var(--y)"></div></div></div>
+          <div class="achv" id="achv"></div>
+          <h3 style="margin-top:16px">Was die Kundschaft sagt</h3>
+          <div class="voices" id="voices"></div>
+        </div>
+        <div class="box"><h3>Rückmeldung und Tipps</h3><ul class="fb" id="fb"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="v-card">
+    <div class="cardwrap">
+      <h2>Ihre Produktkarte</h2>
+      <p>Hier sehen Sie Ihr Produkt mit allen Entscheiden auf einen Blick. Begründen Sie unten, warum es zur Zielgruppe passt. Kopieren Sie danach den Text in die offene Frage auf der nächsten Folie.</p>
+      <div class="pcard">
+        <div class="pic" id="cardPic"></div>
+        <div>
+          <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline"><h3 style="font-family:Montserrat,sans-serif;font-size:18px" id="cardTitle"></h3><span id="cardStars" style="color:var(--y);font-size:20px"></span></div>
+          <p style="font-size:13px;color:#3d5a60;margin-bottom:8px" id="cardMission"></p>
+          <table class="six" id="six"></table>
+          <div class="grp"><label for="why">Ihre Begründung</label><textarea id="why" rows="4" placeholder="Zum Beispiel: Unsere Zielgruppe sind ... Darum haben wir ... Im Regal fällt unser Produkt auf, weil ..."></textarea></div>
+        </div>
+      </div>
+      <div class="cardactions">
+        <button class="btn" id="copy">📋 Text kopieren</button>
+        <button class="btn alt" id="dl">🖼️ Bild herunterladen</button>
+        <button class="btn alt" data-go="build">✏️ Weiter gestalten</button>
+        <button class="btn alt" id="reset">↺ Neu beginnen</button>
+      </div>
+      <p class="hint">Ihr Produkt wird nur in diesem Browser gespeichert. Für die Abgabe kopieren Sie den Text in die Frage auf der nächsten Folie.</p>
+    </div>
+  </section>
+</div>
+
+<div class="overlay" id="intro"><div class="modal">
+  <h1>Machen Sie ein Produkt unverwechselbar</h1>
+  <p>Selin und Jonas gründen in Aarau ein kleines Unternehmen. Ihr Produkt ist gut, aber im Laden stehen schon viele ähnliche. Ihre Aufgabe: Machen Sie das Produkt mit den sechs Wegen der Produktpolitik unverwechselbar. Danach testen Sie es im Regal gegen die Konkurrenz.</p>
+  <div class="stepline">1. Welches Produkt gestalten Sie?</div>
+  <div class="prods" id="prods"></div>
+  <div class="stepline">2. Für wen gestalten Sie es? Wählen Sie Ihre Mission.</div>
+  <div class="missions" id="missions"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn hot" id="start">Los geht es ➜</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<canvas id="confetti"></canvas>
+<script>
+const PRODUCTS=[];
+/* ---------- Grundlagen ---------- */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))}
+function lum(h){const [r,g,b]=hex2rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b}
+function hue(h){let [r,g,b]=hex2rgb(h).map(v=>v/255);const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hh=0;if(d){if(mx===r)hh=((g-b)/d)%6;else if(mx===g)hh=(b-r)/d+2;else hh=(r-g)/d+4}hh*=60;if(hh<0)hh+=360;const l=(mx+mn)/2,s=d?d/(1-Math.abs(2*l-1)):0;return {h:hh,s,l}}
+function shade(h,f){const c=hex2rgb(h).map(v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))));return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join('')}
+function ink(bg){return lum(bg)>.42?'#173C43':'#FFFFFF'}
+function sameColor(a,b){const x=hue(a),y=hue(b);const dh=Math.min(Math.abs(x.h-y.h),360-Math.abs(x.h-y.h));return (x.s<.15&&y.s<.15&&Math.abs(x.l-y.l)<.2)||(x.s>=.15&&y.s>=.15&&dh<28&&Math.abs(x.l-y.l)<.25)}
+let UID=0;
+const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
+
+/* Farbpalette mit Namen */
+const PAL={weiss:['#FFFFFF','Weiss'],creme:['#F6EFE3','Creme'],sand:['#E4D3B4','Sand'],petrol:['#173C43','Petrol'],tanne:['#1F6B4F','Tannengrün'],mint:['#4AC195','Mint'],tuerkis:['#33C6D3','Türkis'],himmel:['#C9E8FF','Himmelblau'],navy:['#1E2F5C','Nachtblau'],gelb:['#F9B035','Sonnengelb'],koralle:['#FF727F','Koralle'],rot:['#D93A3A','Rot'],apricot:['#FFD9C2','Apricot'],flieder:['#E8D9F5','Flieder'],lila:['#7B5CC9','Violett'],grau:['#C0C6C9','Hellgrau'],anthrazit:['#3A3F44','Anthrazit'],schwarz:['#1E1E1E','Schwarz'],gold:['#C9A24A','Gold'],braun:['#8A5A2B','Braun'],oliv:['#7D8A3C','Oliv'],neon:['#C8F03C','Neongelb']};
+const cols=ids=>ids.map(id=>({id:PAL[id][0],c:PAL[id][0],name:PAL[id][1]}));
+const colName=c=>{for(const k in PAL)if(PAL[k][0].toLowerCase()===String(c).toLowerCase())return PAL[k][1];return c};
+
+/* Schriften, Logos, Muster */
+const FONTS=[{id:'std',name:'Standard',f:"Roboto, Arial, sans-serif",w:500,tags:[]},{id:'serif',name:'Elegant',f:"'Playfair Display', Georgia, serif",w:800,tags:['premium']},{id:'round',name:'Verspielt',f:"'Baloo 2', 'Comic Sans MS', sans-serif",w:800,tags:['playful','young']},{id:'hand',name:'Handschrift',f:"Caveat, 'Segoe Script', cursive",w:700,tags:['natural','playful']},{id:'cond',name:'Sportlich',f:"Oswald, 'Arial Narrow', sans-serif",w:700,tags:['sport']}];
+const LOGOS=[{id:'none',name:'Kein Logo'},{id:'welle',name:'Welle',tags:['local']},{id:'blatt',name:'Blatt',tags:['natural']},{id:'apfel',name:'Apfel',tags:['natural','health']},{id:'berg',name:'Berg',tags:['local','sport']},{id:'sonne',name:'Sonne',tags:['playful']},{id:'tropfen',name:'Tropfen',tags:[]},{id:'blitz',name:'Blitz',tags:['sport','tech']},{id:'krone',name:'Krone',tags:['premium']},{id:'herz',name:'Herz',tags:['playful','young']}];
+const PATTERNS=[{id:'none',name:'Uni'},{id:'wave',name:'Aare-Wellen',tags:['local']},{id:'leaf',name:'Blätter',tags:['natural']},{id:'stripe',name:'Streifen',tags:['sport']},{id:'dots',name:'Punkte',tags:['playful']},{id:'mount',name:'Jura-Hügel',tags:['local']},{id:'sun',name:'Sonnenstrahlen',tags:['playful']},{id:'grid',name:'Karo',tags:['classic']},{id:'zig',name:'Zickzack',tags:['young','playful']}];
+function fontOf(id){return FONTS.find(f=>f.id===id)||FONTS[0]}
+function patternDef(pid,bg,pat,sc=1){
+ const fg=lum(bg)>.42?shade(bg,-.18):shade(bg,.22), a=lum(bg)>.42?'#4AC195':'#33C6D3';
+ const T=`patternUnits="userSpaceOnUse" patternTransform="scale(${sc})"`;
+ const P={
+  wave:`<pattern id="${pid}" width="40" height="14" ${T}><path d="M0,7 q10,-7 20,0 t20,0" fill="none" stroke="${fg}" stroke-width="2.2"/></pattern>`,
+  leaf:`<pattern id="${pid}" width="34" height="34" ${T}><path d="M8,26 q2,-14 16,-18 q-2,14 -16,18 z" fill="${a}" opacity=".45"/><circle cx="28" cy="27" r="2" fill="${fg}"/></pattern>`,
+  stripe:`<pattern id="${pid}" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-30) scale(${sc})"><rect width="8" height="16" fill="${fg}"/></pattern>`,
+  dots:`<pattern id="${pid}" width="14" height="14" ${T}><circle cx="7" cy="7" r="2.6" fill="${fg}"/></pattern>`,
+  mount:`<pattern id="${pid}" width="200" height="60" ${T}><path d="M0,60 L0,40 Q30,18 60,34 T120,30 T200,36 L200,60 Z" fill="${fg}"/><path d="M0,60 L0,50 Q40,36 90,48 T200,46 L200,60 Z" fill="${a}" opacity=".35"/></pattern>`,
+  sun:`<pattern id="${pid}" width="200" height="200" ${T}>${Array.from({length:18},(_,i)=>`<path d="M100,100 L${100+160*Math.cos(i*Math.PI/9)},${100+160*Math.sin(i*Math.PI/9)} L${100+160*Math.cos(i*Math.PI/9+.09)},${100+160*Math.sin(i*Math.PI/9+.09)} Z" fill="${fg}"/>`).join('')}</pattern>`,
+  grid:`<pattern id="${pid}" width="20" height="20" ${T}><rect width="10" height="20" fill="${fg}" opacity=".5"/><rect width="20" height="10" fill="${fg}" opacity=".5"/></pattern>`,
+  zig:`<pattern id="${pid}" width="24" height="14" ${T}><path d="M0,10 l6,-6 l6,6 l6,-6 l6,6" fill="none" stroke="${a}" stroke-width="2.4"/></pattern>`
+ };
+ return P[pat]||'';
+}
+function logoSVG(id,x,y,s,col){
+ const t=`transform="translate(${x},${y}) scale(${s})"`;
+ const L={
+  welle:`<g ${t} fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"><path d="M-14,-3 q7,-7 14,0 t14,0"/><path d="M-14,5 q7,-7 14,0 t14,0" opacity=".6"/></g>`,
+  blatt:`<g ${t}><path d="M-10,10 q0,-20 20,-20 q0,20 -20,20 z" fill="${col}"/><path d="M-10,10 L8,-8" stroke="#fff" stroke-opacity=".6" stroke-width="1.2"/></g>`,
+  apfel:`<g ${t}><path d="M0,-6 c-10,-6 -16,2 -14,10 c2,8 8,12 14,8 c6,4 12,0 14,-8 c2,-8 -4,-16 -14,-10 z" fill="${col}"/><path d="M0,-6 q1,-6 6,-9" stroke="${col}" stroke-width="2" fill="none"/></g>`,
+  berg:`<g ${t}><path d="M-16,10 L-4,-10 L3,0 L8,-6 L18,10 Z" fill="${col}"/><path d="M-4,-10 L-1,-5 L-7,-5 Z" fill="#fff" opacity=".8"/></g>`,
+  sonne:`<g ${t}><circle r="7" fill="${col}"/>${Array.from({length:8},(_,i)=>`<line x1="${11*Math.cos(i*Math.PI/4)}" y1="${11*Math.sin(i*Math.PI/4)}" x2="${15*Math.cos(i*Math.PI/4)}" y2="${15*Math.sin(i*Math.PI/4)}" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/>`).join('')}</g>`,
+  tropfen:`<g ${t}><path d="M0,-13 C6,-4 10,1 10,5 a10,10 0 0 1 -20,0 c0,-4 4,-9 10,-18 z" fill="${col}"/><circle cx="-3" cy="4" r="2.5" fill="#fff" opacity=".6"/></g>`,
+  blitz:`<g ${t}><path d="M4,-14 L-9,3 L-1,3 L-5,14 L9,-3 L1,-3 Z" fill="${col}"/></g>`,
+  krone:`<g ${t}><path d="M-13,8 L-13,-6 L-6,1 L0,-10 L6,1 L13,-6 L13,8 Z" fill="${col}"/><rect x="-13" y="9" width="26" height="3" fill="${col}"/></g>`,
+  herz:`<g ${t}><path d="M0,11 C-14,1 -13,-10 -6,-10 C-2,-10 0,-6 0,-5 C0,-6 2,-10 6,-10 C13,-10 14,1 0,11 Z" fill="${col}"/></g>`
+ };
+ return L[id]||'';
+}
+function badgeRow(arr,BAD,cx,cy,r=13,gap=30){
+ const bs=arr.slice(0,3); let s='';
+ bs.forEach((b,i)=>{const B=BAD.find(x=>x.id===b);if(!B)return;const bx=cx+(i-(bs.length-1)/2)*gap;const lines=B.t.split('\n');const k=r/13;
+  s+=`<g><circle cx="${bx}" cy="${cy}" r="${r}" fill="${['#4AC195','#F9B035','#33C6D3'][i]}" stroke="#fff" stroke-width="1.5"/>${lines.map((l,j)=>`<text x="${bx}" y="${cy+(j-(lines.length-1)/2)*6.4*k+2.2*k}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="${(l.length>6?4.4:5.4)*k}" fill="#173C43">${esc(l)}</text>`).join('')}</g>`});
+ return s;
+}
+function qrSVG(x,y,s=1){const m=[[1,1,1,0,1,1,1],[1,0,1,0,1,0,1],[1,1,1,1,1,1,1],[0,1,0,1,0,0,1],[1,1,1,0,1,1,0],[1,0,1,1,0,1,1],[1,1,1,0,1,0,1]];let r=`<g transform="translate(${x},${y}) scale(${s})"><rect width="18" height="18" fill="#fff" rx="2"/>`;m.forEach((row,yy)=>row.forEach((v,xx)=>{if(v)r+=`<rect x="${2+xx*2}" y="${2+yy*2}" width="2" height="2" fill="#173C43"/>`}));return r+'</g>'}
+function brandText(c,x,y,maxW,maxFs,col,anchor='middle'){
+ const f=fontOf(c.font), name=(c.name||'').slice(0,14)||'Marke'; const txt=f.id==='cond'?name.toUpperCase():name;
+ const fs=Math.min(maxFs,maxW/(txt.length*(f.id==='cond'||f.id==='hand'?.44:.58)));
+ return {fs,svg:`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="${f.f}" font-weight="${f.w}" font-size="${fs.toFixed(1)}" fill="${col}" ${f.id==='cond'?'letter-spacing="1.2"':''}>${esc(txt)}</text>`};
+}
+const sloganOf=c=>c.slogan==='eigen'?(c.sloganCustom||''):(c.slogan||'');
+
+/* Image, gemeinsam für alle Produkte */
+const IMAGES=[{id:'none',em:'⚪',name:'Noch offen',sub:'kein klares Image'},{id:'natur',em:'🌿',name:'Natürlich und regional',sub:'echt, nachhaltig, aus der Region'},{id:'sport',em:'⚡',name:'Sportlich und aktiv',sub:'Energie, Bewegung, unterwegs'},{id:'premium',em:'💎',name:'Edel und besonders',sub:'Genuss, Qualität, Stil'},{id:'jung',em:'🎉',name:'Jung und verspielt',sub:'bunt, frech, zum Teilen'},{id:'gesund',em:'🍏',name:'Gesund und bewusst',sub:'gut für mich, gutes Gefühl'}];
+const IMG_WANT={natur:['eco','natural','local'],sport:['sport','light'],premium:['premium'],jung:['young','playful'],gesund:['health','natural','eco']};
+const IMG_CONFLICT={natur:['plastic'],sport:['heavy','fragile'],premium:['cheap','playful'],jung:[],gesund:['sugar']};
+const TAGWHY={plastic:'wirkt wenig nachhaltig',cheap:'wirkt eher billig',heavy:'ist schwer und unterwegs unpraktisch',fragile:'kann beim Sport leicht kaputtgehen',playful:'wirkt verspielt statt edel',sugar:'passt nicht zu einem gesunden Auftritt'};
+const DECO={
+ none:'',
+ natur:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><rect width="400" height="600" fill="#E9F6EC"/><circle cx="320" cy="90" r="46" fill="#FFE7A8"/><path d="M0,430 Q100,380 200,420 T400,400 L400,600 L0,600Z" fill="#C6EBDE"/><path d="M0,470 Q120,430 240,470 T400,460 L400,600 L0,600Z" fill="#8DD8BC"/>${Array.from({length:7},(_,i)=>`<path d="M${30+i*55},${520-i%2*20} q-4,-40 18,-62 q4,34 -18,62z" fill="#4AC195" opacity=".55"/>`).join('')}</svg>`,
+ sport:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><rect width="400" height="600" fill="#E3F7FA"/><path d="M-50,520 L450,380" stroke="#FF727F" stroke-width="60" opacity=".25"/><path d="M-50,580 L450,440" stroke="#33C6D3" stroke-width="22" opacity=".35"/><path d="M40,120 l40,0 l-20,40 l40,0 l-70,80 l20,-55 l-36,0 z" fill="#F9B035" opacity=".55"/></svg>`,
+ premium:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><defs><radialGradient id="pg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#3c5f66"/><stop offset="1" stop-color="#0C2327"/></radialGradient></defs><rect width="400" height="600" fill="url(#pg)"/><ellipse cx="200" cy="560" rx="200" ry="40" fill="#fff" opacity=".07"/>${Array.from({length:14},(_,i)=>`<circle cx="${(i*73)%400}" cy="${(i*131)%420}" r="${1+i%3}" fill="#F9E3B0" opacity=".6"/>`).join('')}</svg>`,
+ jung:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><rect width="400" height="600" fill="#FFF3F5"/>${Array.from({length:26},(_,i)=>`<rect x="${(i*97)%400}" y="${(i*61)%540}" width="${8+i%3*4}" height="${5+i%2*4}" rx="2" transform="rotate(${i*37} ${(i*97)%400} ${(i*61)%540})" fill="${['#FF727F','#F9B035','#33C6D3','#4AC195'][i%4]}" opacity=".6"/>`).join('')}</svg>`,
+ gesund:`<svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%"><rect width="400" height="600" fill="#F4FBEA"/><circle cx="70" cy="110" r="70" fill="#DDF3C4"/><circle cx="350" cy="230" r="90" fill="#ECFFF0"/><circle cx="320" cy="90" r="20" fill="#C6EBDE"/></svg>`
+};
+/* Box im Hintergrund (Sneaker, Kopfhörer) */
+function boxSVG(id,c,x,y,w,h,d,type,col,opts={}){
+ if(type==='none')return '';
+ let s='';
+ if(type==='beutel'){ // Stoffbeutel
+  const bc=col; s+=`<path d="M${x+10},${y+18} Q${x+w/2},${y-4} ${x+w-10},${y+18} L${x+w},${y+h} Q${x+w/2},${y+h+10} ${x},${y+h} Z" fill="${bc}"/><path d="M${x+10},${y+18} Q${x+w/2},${y+30} ${x+w-10},${y+18}" fill="none" stroke="${shade(bc,-.25)}" stroke-width="2"/><path d="M${x+w/2-20},${y+8} q-8,-26 6,-30 M${x+w/2+20},${y+8} q8,-26 -6,-30" stroke="${shade(bc,-.3)}" stroke-width="2.4" fill="none"/>`;
+  s+=`<path d="M${x},${y+h} L${x+w},${y+h}" stroke="#000" stroke-opacity=".08"/>`;
+  return {svg:s,face:[x+12,y+30,w-24,h-40]};
+ }
+ const front=col, top=shade(col,.18), side=shade(col,-.22);
+ s+=`<path d="M${x},${y} L${x+d},${y-d*.6} L${x+w+d},${y-d*.6} L${x+w},${y} Z" fill="${top}"/>`;
+ s+=`<path d="M${x+w},${y} L${x+w+d},${y-d*.6} L${x+w+d},${y+h-d*.6} L${x+w},${y+h} Z" fill="${side}"/>`;
+ s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${front}"/>`;
+ if(opts.pat) s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${opts.pat})" opacity=".85"/>`;
+ if(type==='karton'){ s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}kraft)" opacity=".35"/>`; }
+ if(type==='premium'){ s+=`<rect x="${x}" y="${y+h*.28}" width="${w}" height="3" fill="${opts.accent||'#C9A24A'}"/><path d="M${x+w},${y} L${x+w+d},${y-d*.6}" stroke="#fff" stroke-opacity=".25"/>`; }
+ if(type!=='premium'){ s+=`<rect x="${x}" y="${y}" width="${w}" height="${Math.min(22,h*.22)}" fill="#000" opacity=".07"/>`; }
+ s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#000" stroke-opacity=".12"/>`;
+ return {svg:s,face:[x,y+Math.min(22,h*.22),w,h-Math.min(22,h*.22)]};
+}
+const KRAFT=id=>`<pattern id="${id}kraft" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#5b3d1c"/><circle cx="4" cy="4" r=".5" fill="#5b3d1c"/></pattern>`;
+/* ================= Produkt 1: Eistee ================= */
+(()=>{
+const SIZES=[{id:'33',name:'3,3 dl',s:.82,tags:[]},{id:'50',name:'5 dl',s:.92,tags:[]},{id:'100',name:'1 Liter',s:1.04,tags:['cheap','heavy']}];
+const LIQ=[{id:'kraut',name:'Kräuter klar',c:'#E9E1B8',tags:['natural']},{id:'apfel',name:'Apfel-Gold',c:'#E7A93A'},{id:'gruen',name:'Grüntee',c:'#B9CF5A',tags:['health']},{id:'pfirsich',name:'Pfirsich',c:'#F29A5B'},{id:'beere',name:'Beere',c:'#D9617A',tags:['playful']},{id:'blau',name:'Blaue Blüte',c:'#6E7FD6',tags:['playful']}];
+const TINTS=[{id:'klar',name:'Klar',c:'#ffffff'},{id:'gruen',name:'Grünglas',c:'#6FAE7C',tags:['natural']},{id:'braun',name:'Braunglas',c:'#8A5A2B',tags:['natural']},{id:'blau',name:'Blauglas',c:'#5C8FC4'},{id:'matt',name:'Milchglas',c:'#E8EEF0',tags:['premium']}];
+const BAD=[{id:'zucker',em:'🍃',name:'Wenig Zucker',t:'WENIG\nZUCKER',tags:['health']},{id:'bio',em:'🌱',name:'Bio',t:'BIO',tags:['eco','natural','health']},{id:'regional',em:'📍',name:'Aus dem Aargau',t:'AUS DEM\nAARGAU',tags:['local']},{id:'kraut',em:'🌿',name:'Schweizer Kräuter',t:'CH\nKRÄUTER',tags:['natural','local']},{id:'vegan',em:'🥕',name:'Vegan',t:'VEGAN',tags:['health']},{id:'recycle',em:'♻️',name:'100 % rezyklierbar',t:'100 %\nRECYCLING',tags:['eco']},{id:'koffein',em:'⚡',name:'Mit Koffein',t:'MIT\nKOFFEIN',tags:['sport','sugar']}];
+const GEO={
+ klassisch:{body:'M82,58 L118,58 L118,118 C118,146 152,152 152,186 L152,414 Q152,434 132,434 L68,434 Q48,434 48,414 L48,186 C48,152 82,146 82,118 Z',neck:[82,118,58],lab:[214,370],x:[48,152],shoulder:180,fill:150},
+ schlank:{body:'M86,42 L114,42 L114,128 C114,160 138,170 138,200 L138,418 Q138,434 122,434 L78,434 Q62,434 62,418 L62,200 C62,170 86,160 86,128 Z',neck:[86,114,42],lab:[236,384],x:[62,138],shoulder:196,fill:170},
+ bauchig:{body:'M84,66 L116,66 L116,122 C116,150 160,170 162,244 C165,322 160,382 142,420 Q136,434 118,434 L82,434 Q64,434 58,420 C40,382 35,322 38,244 C40,170 84,150 84,122 Z',neck:[84,116,66],lab:[250,364],x:[38,162],shoulder:220,fill:170},
+ eckig:{body:'M84,62 L116,62 L116,124 L150,168 L150,426 Q150,434 142,434 L58,434 Q50,434 50,426 L50,168 L84,124 Z',neck:[84,116,62],lab:[214,374],x:[50,150],shoulder:170,fill:160},
+ dose:{body:'M58,98 Q58,86 72,84 L128,84 Q142,86 142,98 L148,116 L148,420 Q148,434 134,434 L66,434 Q52,434 52,420 L52,116 Z',neck:null,lab:[140,410],x:[52,148],shoulder:116,fill:0}
+};
+function capSVG(c,g){
+ const [n0,n1,ny]=g.neck; const col=c.capCol; const dk=shade(col,-.3), lt=shade(col,.35); const w=n1-n0+6, x=n0-3; const u='cg'+(++UID);
+ let s=`<defs><linearGradient id="${u}" x1="0" x2="1"><stop offset="0" stop-color="${dk}"/><stop offset=".35" stop-color="${lt}"/><stop offset="1" stop-color="${dk}"/></linearGradient></defs>`;
+ if(c.cap==='schraub'){s+=`<rect x="${x}" y="${ny-26}" width="${w}" height="30" rx="4" fill="url(#${u})"/>`;for(let i=x+4;i<x+w-2;i+=4)s+=`<line x1="${i}" y1="${ny-23}" x2="${i}" y2="${ny+1}" stroke="#000" stroke-opacity=".15"/>`;s+=`<rect x="${x-1}" y="${ny+2}" width="${w+2}" height="5" rx="2" fill="${dk}"/>`}
+ if(c.cap==='sport'){s+=`<rect x="${x}" y="${ny-22}" width="${w}" height="26" rx="4" fill="url(#${u})"/><path d="M91,${ny-22} L94,${ny-44} L106,${ny-44} L109,${ny-22} Z" fill="url(#${u})"/><rect x="93" y="${ny-50}" width="14" height="8" rx="3" fill="${dk}"/><path d="M${x+w},${ny-14} q14,4 6,20" fill="none" stroke="${dk}" stroke-width="3"/>`}
+ if(c.cap==='kron'){s+=`<path d="M${x},${ny-2} l2,-12 h${w-4} l2,12 z" fill="url(#${u})"/>`;for(let i=x+1;i<x+w;i+=4)s+=`<rect x="${i}" y="${ny-4}" width="2" height="5" fill="${dk}"/>`}
+ if(c.cap==='buegel'){s+=`<ellipse cx="100" cy="${ny-10}" rx="${w/2-2}" ry="11" fill="#f4f1ea" stroke="#d8d2c4"/><rect x="${100-w/2+6}" y="${ny-6}" width="${w-12}" height="6" fill="${col}"/><path d="M${x+2},${ny-8} L${x-4},${ny+30} M${x+w-2},${ny-8} L${x+w+4},${ny+30}" stroke="#9aa2a6" stroke-width="2.4" fill="none"/><path d="M${x-4},${ny+30} q${w/2+4},10 ${w+8},0" stroke="#9aa2a6" stroke-width="2.4" fill="none"/>`}
+ if(c.cap==='holz'){s+=`<rect x="${x+2}" y="${ny-26}" width="${w-4}" height="30" rx="5" fill="#c49a62"/><rect x="${x+2}" y="${ny-26}" width="${w-4}" height="8" rx="4" fill="#d9b27c"/><rect x="${x}" y="${ny}" width="${w}" height="8" fill="${col}" opacity=".9"/>`}
+ return s;
+}
+function labelSVG(id,c,g,isCan){
+ const [x0,x1]=g.x, w=x1-x0, cx=(x0+x1)/2; let [y0,y1]=g.lab; let s='';
+ const bg=c.labelCol; let tx=ink(bg);
+ const direct=c.labelShape==='none'&&!isCan;
+ if(direct){const lq=(c.material==='glas'&&c.tint==='matt')?'#E2E8EC':(c.material==='glas'&&c.tint==='braun')?'#6B4A2A':(LIQ.find(l=>l.id===c.liquid)||LIQ[0]).c; tx=Math.abs(lum(bg)-lum(lq))>.3?bg:ink(lq);}
+ let shapeEl,ly0=y0,ly1=y1;
+ if(isCan||c.labelShape==='band'){shapeEl=`<rect x="0" y="${y0}" width="200" height="${y1-y0}"`;}
+ else if(c.labelShape==='schmal'){const m=(y0+y1)/2;ly0=m-34;ly1=m+34;shapeEl=`<rect x="0" y="${ly0}" width="200" height="${ly1-ly0}"`;}
+ else if(c.labelShape==='oval'){const m=(y0+y1)/2,ry=(y1-y0)/2+4;ly0=m-ry;ly1=m+ry;shapeEl=`<ellipse cx="${cx}" cy="${m}" rx="${w*.42}" ry="${ry}"`;}
+ else if(c.labelShape==='hoch'){ly0=y0-20;ly1=y1+10;shapeEl=`<rect x="${cx-w*.33}" y="${ly0}" width="${w*.66}" height="${ly1-ly0}" rx="6"`;}
+ if(isCan){ s+=`<rect x="0" y="100" width="200" height="340" fill="${bg}"/>`; if(c.pattern!=='none') s+=`<rect x="0" y="100" width="200" height="340" fill="url(#${id}p)" opacity=".9"/>`; ly0=150; ly1=400; }
+ else if(!direct){ s+=`${shapeEl} fill="${bg}"/>`; if(c.pattern!=='none') s+=`${shapeEl} fill="url(#${id}p)" opacity=".9"/>`; s+=`${shapeEl} fill="none" stroke="#000" stroke-opacity=".08"/>`; }
+ const h=ly1-ly0, m=ly0+h/2;
+ const narrow=(c.labelShape==='hoch'||c.labelShape==='oval')&&!isCan;
+ const avail=narrow?w*.6:w*.86; const sl=sloganOf(c); const hasLogo=c.logo!=='none';
+ const bt=brandText(c,cx,0,avail,(c.labelShape==='schmal'&&!isCan)?24:(narrow?26:32),tx);
+ let ny=m+bt.fs*.3; if(hasLogo) ny+=10; if(sl) ny-=6;
+ if(hasLogo) s+=logoSVG(c.logo,cx,ny-bt.fs-8,isCan?1.1:.9,direct?tx:(lum(bg)>.42?'#277077':'#fff'));
+ s+=bt.svg.replace(' y="0"',` y="${ny}"`);
+ if(sl){const sf=Math.min(9.5,avail/(sl.length*.5));s+=`<text x="${cx}" y="${ny+sf+7}" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="600" font-size="${sf.toFixed(1)}" fill="${tx}" opacity=".85">${esc(sl)}</text>`}
+ s+=badgeRow(c.badges,BAD,cx,isCan?ly1-6:Math.min(ly1+22,412));
+ if(c.extras.includes('qr')) s+=qrSVG(narrow?cx+w*.18:x1-30,ly0+8);
+ if(!direct) s+=`<rect x="0" y="${ly0}" width="200" height="${ly1-ly0}" fill="url(#${id}cyl)" opacity=".55"/>`;
+ return s;
+}
+function render(c,o={}){
+ const id='b'+(++UID); const g=GEO[c.shape]; const sz=(SIZES.find(s=>s.id===c.size)||SIZES[1]).s;
+ const isCan=c.shape==='dose'; const mat=isCan?'alu':c.material;
+ const liq=(LIQ.find(l=>l.id===c.liquid)||LIQ[0]).c;
+ const tint=mat==='glas'?(TINTS.find(t=>t.id===c.tint)||TINTS[0]).c:(mat==='rpet'?'#DDE3E2':'#ffffff');
+ const [lx0,lx1]=g.x, w=lx1-lx0;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 470" class="${o.cls||''}" preserveAspectRatio="xMidYMax meet"><defs>
+ <clipPath id="${id}c"><path d="${g.body}"/></clipPath>
+ <linearGradient id="${id}cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".18" stop-color="#000" stop-opacity=".06"/><stop offset=".32" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+ <linearGradient id="${id}alu" x1="0" x2="1"><stop offset="0" stop-color="#8c969b"/><stop offset=".25" stop-color="#eef2f3"/><stop offset=".45" stop-color="#b9c2c6"/><stop offset=".7" stop-color="#f4f7f8"/><stop offset="1" stop-color="#7d878c"/></linearGradient>
+ <linearGradient id="${id}liq" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${shade(liq,.25)}"/><stop offset="1" stop-color="${shade(liq,-.25)}"/></linearGradient>
+ ${patternDef(id+'p',c.labelCol,c.pattern)}
+ </defs><g transform="translate(${100-100*sz},${470-470*sz}) scale(${sz})">`;
+ s+=`<ellipse cx="100" cy="440" rx="${w/2+6}" ry="7" fill="#000" opacity=".18"/>`;
+ if(isCan){ s+=`<path d="${g.body}" fill="url(#${id}alu)"/>`; }
+ else{
+  const op=mat==='glas'?(c.tint==='klar'?.18:c.tint==='matt'?.75:.55):.12;
+  s+=`<path d="${g.body}" fill="${tint}" opacity="${mat==='glas'&&c.tint==='matt'?.9:.35}"/>`;
+  s+=`<g clip-path="url(#${id}c)"><rect x="0" y="${g.fill}" width="200" height="300" fill="url(#${id}liq)" opacity="${c.tint==='matt'&&mat==='glas'?.55:.92}"/><ellipse cx="100" cy="${g.fill}" rx="80" ry="4" fill="#fff" opacity=".35"/>`;
+  if(mat==='glas'&&c.tint!=='klar') s+=`<rect x="0" y="0" width="200" height="470" fill="${tint}" opacity="${op}"/>`;
+  if(mat!=='glas'){ [g.shoulder+8,400].forEach(y=>{s+=`<rect x="0" y="${y}" width="200" height="3" fill="#fff" opacity=".35"/><rect x="0" y="${y+3}" width="200" height="2" fill="#000" opacity=".08"/>`}); }
+  s+=`</g>`;
+ }
+ s+=`<g clip-path="url(#${id}c)">${labelSVG(id,c,g,isCan)}</g>`;
+ s+=`<path d="${g.body}" fill="url(#${id}cyl)" opacity="${isCan?.6:1}"/>`;
+ s+=`<g clip-path="url(#${id}c)"><rect x="${lx0+w*.16}" y="${isCan?100:g.shoulder-10}" width="${w*.07}" height="${430-(isCan?100:g.shoulder)}" fill="#fff" opacity="${mat==='glas'?.55:.4}" rx="4"/><rect x="${lx0+w*.27}" y="${isCan?100:g.shoulder}" width="${w*.025}" height="${410-(isCan?100:g.shoulder)}" fill="#fff" opacity=".3"/></g>`;
+ if(!isCan){const [n0,,ny]=g.neck; s+=`<rect x="${n0+5}" y="${ny+6}" width="5" height="${g.shoulder-ny-40}" fill="#fff" opacity=".45" rx="2"/>`;}
+ s+=`<path d="${g.body}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1.2"/>`;
+ s+=isCan?`<ellipse cx="100" cy="92" rx="40" ry="6" fill="#c9d0d3"/><ellipse cx="100" cy="91" rx="34" ry="4.5" fill="#e9eef0"/><rect x="88" y="86" width="24" height="7" rx="3.5" fill="#aab3b7"/><circle cx="108" cy="89.5" r="2" fill="#e9eef0"/>`:capSVG(c,g);
+ if(!isCan&&c.extras.includes('pfand')){const [,n1,ny]=g.neck;s+=`<g transform="translate(${n1-2},${ny+40}) rotate(12)"><line x1="0" y1="0" x2="10" y2="14" stroke="#555" stroke-width="1"/><rect x="2" y="12" width="30" height="20" rx="3" fill="#fff" stroke="#bbb"/><text x="17" y="21" font-size="6.5" text-anchor="middle" font-family="Montserrat,Arial" font-weight="700" fill="#173C43">PFAND</text><text x="17" y="28.5" font-size="6" text-anchor="middle" font-family="Arial" fill="#173C43">0.50</text></g>`}
+ return s+`</g></svg>`;
+}
+PRODUCTS.push({
+ id:'eistee',em:'🧃',title:'Eistee',sub:'Flasche oder Dose',brand:'Aarbrise',noun:'Flasche',
+ story:'Eistee mit Apfel, Schweizer Kräutern und wenig Zucker.',
+ shelf:{cls:'',lead:'Eine Kundin steht vor dem Getränkeregal. Fällt «{n}» auf oder geht es unter?',slh:300,wide:false},
+ stage:{w:240,h:470}, thumb:'tall',
+ leads:{design:'Design ist die Gestaltung von Form, Material und Grösse. Das erste, was die Kundschaft im Regal wahrnimmt.',pack:'Die Verpackung schützt, informiert und wirbt. Farbe, Etikett, Verschluss und Hinweise gehören dazu.'},
+ tips:{design:'💡 Im Regal stehen vor allem klassische PET-Flaschen. Eine andere Form fällt sofort auf.',extra:'💡 Eine Zusatzleistung muss zum Produkt passen. Eine Nachfüllstation ergibt nur Sinn, wenn sich die Flasche wieder verschliessen lässt.'},
+ def:{name:'Aarbrise',shape:'klassisch',material:'pet',size:'50',liquid:'kraut',tint:'klar',labelShape:'band',labelCol:'#FFFFFF',pattern:'none',cap:'schraub',capCol:'#FFFFFF',badges:[],font:'std',logo:'none',slogan:'',sloganCustom:'',extras:[],advice:[],image:'none',amb:'none'},
+ groups:[
+  {way:'design',key:'shape',label:'Flaschenform',type:'opt',thumb:1,opts:[{id:'klassisch',name:'Klassisch'},{id:'schlank',name:'Schlank',tags:['sport']},{id:'bauchig',name:'Bauchig',tags:['playful']},{id:'eckig',name:'Kantig'},{id:'dose',name:'Dose',tags:['light','young','cheap']}]},
+  {way:'design',key:'material',label:'Material',type:'opt',opts:[{id:'pet',name:'PET',sub:'leicht, günstig',tags:['plastic','cheap','light']},{id:'rpet',name:'Recycling-PET',sub:'aus alten Flaschen',tags:['eco','light']},{id:'glas',name:'Glas',sub:'edel, schwer',tags:['premium','natural','heavy','fragile']},{id:'alu',name:'Aluminium',sub:'nur als Dose',tags:['light']}],dis:(c,o)=>(c.shape==='dose')!==(o.id==='alu')},
+  {way:'design',key:'tint',label:'Glasfarbe',type:'sw',opts:TINTS,show:c=>c.material==='glas'&&c.shape!=='dose'},
+  {way:'design',key:'size',label:'Grösse',type:'opt',opts:SIZES},
+  {way:'pack',key:'liquid',label:'Getränkefarbe',type:'sw',opts:LIQ},
+  {way:'pack',key:'labelShape',label:'Etikett',type:'opt',opts:[{id:'band',name:'Banderole'},{id:'oval',name:'Oval',tags:['classic']},{id:'schmal',name:'Schmalband'},{id:'hoch',name:'Hochformat',tags:['premium']},{id:'none',name:'Ohne Etikett',sub:'Direktdruck',tags:['premium']}]},
+  {way:'pack',key:'labelCol',label:'Etikettfarbe',type:'sw',opts:cols(['weiss','creme','petrol','tanne','mint','tuerkis','gelb','koralle','schwarz','flieder','himmel','apricot'])},
+  {way:'pack',key:'pattern',label:'Muster',type:'opt',opts:PATTERNS},
+  {way:'pack',key:'cap',label:'Verschluss',type:'opt',opts:[{id:'schraub',name:'Schraubdeckel'},{id:'sport',name:'Sportverschluss',tags:['sport']},{id:'kron',name:'Kronkorken',sub:'nur Glas',tags:['classic']},{id:'buegel',name:'Bügelverschluss',sub:'nur Glas',tags:['premium','natural','heavy']},{id:'holz',name:'Holzkorken',sub:'nur Glas',tags:['premium','natural']}],dis:(c,o)=>c.shape==='dose'||(['kron','buegel','holz'].includes(o.id)&&c.material!=='glas')},
+  {way:'pack',key:'capCol',label:'Farbe Verschluss',type:'sw',opts:cols(['weiss','petrol','mint','tuerkis','gelb','koralle','grau','schwarz','gold']),show:c=>c.shape!=='dose'},
+  {way:'pack',key:'badges',label:'Hinweise auf der Flasche',type:'multi',opts:BAD,max:4,over:3,hint:'Tipp: Weniger ist oft mehr. Mehr als drei Hinweise passen nicht auf die Flasche.'}
+ ],
+ slogans:['Frisch wie die Aare','Kräuter statt Zucker','Aus Aarau. Für alle.','Der Eistee mit Wurzeln','Kühl bleiben.','Ehrlich erfrischend'],
+ extras:[{id:'qr',em:'📱',name:'QR-Code mit Rezepten',sub:'Mocktails und Ideen',tags:['young','tech']},{id:'pfand',em:'🔁',name:'Pfandsystem',sub:'50 Rappen zurück',tags:['eco']},{id:'refill',em:'🚰',name:'Nachfüllstation',sub:'im Laden auffüllen',tags:['eco']},{id:'velo',em:'🚲',name:'Velo-Lieferung',sub:'Abo in Aarau',tags:['local','eco']},{id:'perso',em:'✍️',name:'Eigenes Etikett',sub:'mit Namen bedrucken',tags:['young','playful']},{id:'insta',em:'📸',name:'Etiketten-Wettbewerb',sub:'auf Instagram',tags:['young']},{id:'spende',em:'🤝',name:'5 Rappen pro Flasche',sub:'für die Aare-Reinigung',tags:['local','eco']}],
+ advice:[{id:'degu',em:'🥤',name:'Degustation',sub:'am Stand im Laden'},{id:'markt',em:'🧺',name:'Wochenmarkt Aarau',sub:'persönlich verkaufen',tags:['local','natural']},{id:'chat',em:'💬',name:'Fragen per Chat',sub:'Antwort in einer Stunde',tags:['young']},{id:'regal',em:'🪧',name:'Infotafel am Regal',sub:'Zutaten und Herkunft'},{id:'schule',em:'🎓',name:'Besuch an Schulen',sub:'Pausenstand',tags:['young']}],
+ amb:[{id:'none',name:'Niemand'},{id:'uhc',name:'Lokaler Unihockeyclub',fit:['sport','jung']},{id:'infl',name:'Influencerin aus Aarau',fit:['jung','premium']},{id:'chef',name:'Koch aus der Altstadt',fit:['premium','natur']},{id:'bauer',name:'Kräuterbäuerin aus dem Fricktal',fit:['natur','gesund']}],
+ missions:[
+  {id:'jung',em:'🎒',name:'Lernende in Aarau',txt:'Junge Leute zwischen 16 und 20, unterwegs zwischen Schule, Lehrbetrieb und Training. Preisbewusst, auf Social Media zuhause.',images:['jung','sport'],want:{size:['33','50'],extras:['qr','insta','perso'],material:['pet','rpet','alu']},avoid:{heavy:'ist für den Rucksack zu schwer und macht das Produkt teurer. Für preisbewusste Lernende passt das schlecht.'}},
+  {id:'sport',em:'🏃',name:'Sportlerinnen und Sportler',txt:'Leute, die nach dem Training etwas Erfrischendes wollen. Wichtig sind wenig Zucker und eine Flasche, die in jede Tasche passt.',images:['sport','gesund'],want:{badges:['zucker'],cap:['sport'],material:['pet','rpet','alu']},avoid:{heavy:'ist in der Sporttasche zu schwer.',sugar:'passt nach dem Training schlecht. Gesucht ist Erfrischung mit wenig Zucker.'}},
+  {id:'bio',em:'🌿',name:'Bio- und Hofläden der Region',txt:'Kundschaft, die auf Herkunft, Bioqualität und wenig Abfall achtet. Sie zahlt dafür gern etwas mehr.',images:['natur','gesund'],want:{badges:['bio','regional'],material:['glas','rpet'],extras:['pfand','refill']},avoid:{plastic:'wirkt im Bioladen fehl am Platz.'}},
+  {id:'cafe',em:'☕',name:'Cafés und Restaurants',txt:'Gastronomie in der Altstadt Aarau. Das Getränk wird am Tisch serviert und soll edel wirken.',images:['premium','natur'],want:{material:['glas'],size:['33'],cap:['kron','buegel','holz']},avoid:{plastic:'wirkt am Tisch im Café billig.',cheap:'passt nicht in ein Restaurant, wo pro Gast serviert wird.'}}
+ ],
+ comps:[
+  {name:'IceTee',shape:'klassisch',material:'pet',size:'100',liquid:'apfel',labelCol:'#F9B035',cap:'schraub',capCol:'#FF727F',font:'std',slogan:'Classic',price:'0.95'},
+  {name:'PEAK TEA',shape:'schlank',material:'pet',size:'50',liquid:'apfel',labelCol:'#1F6B4F',pattern:'stripe',cap:'sport',capCol:'#1E1E1E',font:'cond',logo:'berg',price:'1.90'},
+  {name:'BioBlatt',shape:'klassisch',material:'glas',size:'33',liquid:'gruen',tint:'gruen',labelShape:'oval',labelCol:'#F6EFE3',cap:'kron',capCol:'#1F6B4F',badges:['bio'],font:'serif',logo:'blatt',price:'3.20'},
+  {name:'Zitro',shape:'dose',material:'alu',size:'33',liquid:'kraut',labelCol:'#C9E8FF',pattern:'dots',badges:['koffein'],font:'round',logo:'sonne',slogan:'Fresh!',price:'1.50'},
+  {name:'Pfirsich+',shape:'bauchig',material:'pet',size:'50',liquid:'pfirsich',labelCol:'#FFD9C2',capCol:'#F9B035',price:'1.70'}
+ ],
+ sim:[['shape',1.3],['material',.6],['labelCol',1.4,1],['liquid',.5],['pattern',.4],['font',.4]],
+ dull:c=>c.labelCol==='#FFFFFF'&&c.pattern==='none',
+ onSet(c,k,v){
+  if(k==='shape'&&v==='dose')c.material='alu';
+  if(k==='shape'&&v!=='dose'&&c.material==='alu')c.material='pet';
+  if(k==='material'&&v==='alu')c.shape='dose';
+  if(k==='material'&&v!=='glas'&&['kron','buegel','holz'].includes(c.cap)){c.cap='schraub';return 'Dieser Verschluss geht nur bei Glas. Er wurde auf Schraubdeckel gesetzt.'}
+ },
+ rules(c,add){
+  if(c.extras.includes('refill')&&c.shape==='dose')add(-6,'warn','Eine Nachfüllstation funktioniert mit einer Dose nicht, Dosen lassen sich nicht wieder verschliessen.');
+  if(c.image==='gesund'&&!c.badges.includes('zucker'))add(-6,'idea','Gesund ist Ihr Image. Zeigen Sie es auch: Der Hinweis «Wenig Zucker» fehlt auf der Flasche.');
+ },
+ voice(c){ if(c.shape==='dose')return 'Eine Dose? Praktisch für unterwegs.'; if(c.material==='glas')return c.image==='sport'?'Schön, aber Glas im Sportsack? Eher nicht.':'Glasflasche, das wirkt hochwertig.'; return null },
+ render
+});
+})();
+/* ================= Produkt 2: Sneaker ================= */
+(()=>{
+const BAD=[{id:'vegan',em:'🥕',name:'Vegan',t:'VEGAN',tags:['eco']},{id:'recycelt',em:'♻️',name:'Aus PET-Flaschen',t:'AUS PET-\nFLASCHEN',tags:['eco']},{id:'swiss',em:'🇨🇭',name:'Swiss Design',t:'SWISS\nDESIGN',tags:['local','premium']},{id:'europe',em:'🏭',name:'Made in Europe',t:'MADE IN\nEUROPE',tags:['local']},{id:'wasser',em:'💧',name:'Wasserabweisend',t:'WASSER-\nFEST',tags:['sport']},{id:'garantie',em:'🛡️',name:'2 Jahre Garantie',t:'2 JAHRE\nGARANTIE',tags:['premium']},{id:'leicht',em:'🪶',name:'Nur 220 Gramm',t:'NUR\n220 G',tags:['sport','light']}];
+const CUT={
+ low:{up:'M40,178 C34,150 34,112 46,96 Q52,88 64,90 L94,98 Q108,104 118,100 L124,84 Q140,78 154,88 L160,100 C186,108 212,114 236,120 C270,126 304,122 328,130 C352,138 362,158 356,178 Z',lace:[[164,102],[236,123]],sole:'M28,176 L340,176 Q362,178 360,192 Q358,206 338,206 L46,206 Q24,204 24,190 Q24,178 28,176 Z',st:176,dy:0,tab:[138,86]},
+ high:{up:'M40,178 C32,130 32,72 42,46 L66,40 Q84,50 98,54 L106,36 Q124,30 138,40 L144,54 C152,80 166,102 196,114 C232,124 300,122 326,130 C352,138 362,158 356,178 Z',lace:[[148,62],[204,113]],sole:'M28,176 L340,176 Q362,178 360,192 Q358,206 338,206 L46,206 Q24,204 24,190 Q24,178 28,176 Z',st:176,dy:0,tab:[120,42]},
+ runner:{up:'M44,166 C38,140 42,112 60,100 L80,96 Q100,104 116,106 L128,92 Q144,88 156,98 L162,106 C200,118 240,128 280,136 C318,144 342,150 352,160 L356,172 L44,168 Z',lace:[[168,108],[252,131]],sole:'M30,160 C110,166 230,170 330,170 Q362,172 360,190 Q356,206 334,206 L50,206 Q26,204 26,184 Q26,162 30,160 Z',st:166,dy:0,tab:[142,92]},
+ chunky:{up:'M40,178 C34,150 34,112 46,96 Q52,88 64,90 L94,98 Q108,104 118,100 L124,84 Q140,78 154,88 L160,100 C186,108 212,114 236,120 C270,126 304,122 328,130 C352,138 362,158 356,178 Z',lace:[[164,102],[236,123]],sole:'M22,158 L344,158 Q366,162 364,186 Q362,216 336,216 L44,216 Q16,214 16,188 Q16,162 22,158 Z',st:160,dy:-18,tab:[138,86]}
+};
+function texture(id,mat,col){
+ const fg=lum(col)>.42?shade(col,-.14):shade(col,.16);
+ const P={
+  mesh:`<pattern id="${id}t" width="7" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="${fg}"/><circle cx="5.5" cy="5" r="1.3" fill="${fg}"/></pattern>`,
+  canvas:`<pattern id="${id}t" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="${fg}" opacity=".6"/><rect width="1" height="4" fill="${fg}" opacity=".35"/></pattern>`,
+  wild:`<pattern id="${id}t" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".8" fill="${fg}"/><circle cx="5" cy="6" r=".7" fill="${fg}"/><circle cx="7" cy="1" r=".6" fill="${fg}"/></pattern>`,
+  recycling:`<pattern id="${id}t" width="10" height="10" patternUnits="userSpaceOnUse"><rect x="1" y="2" width="2" height="1.2" fill="#4AC195" opacity=".7"/><rect x="6" y="6" width="2" height="1.2" fill="#33C6D3" opacity=".7"/><rect x="5" y="1" width="1.4" height="1.4" fill="#F9B035" opacity=".7"/><rect x="2" y="7" width="1.4" height="1.4" fill="${fg}"/></pattern>`,
+  leder:''
+ };return P[mat]||'';
+}
+function shoe(c,id){
+ const g=CUT[c.cut]; const col=c.upperCol, acc=c.accentCol; const soleC=c.sole==='kork'?'#B88A5A':c.soleCol;
+ let s=`<defs><clipPath id="${id}u"><path d="${g.up}"/></clipPath><clipPath id="${id}s"><path d="${g.sole}"/></clipPath>${texture(id,c.material,col)}
+ <linearGradient id="${id}sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+ <pattern id="${id}k" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#8a6136"/><circle cx="4.5" cy="4" r=".8" fill="#d3ad7d"/></pattern></defs>`;
+ s+=`<ellipse cx="190" cy="${g.sole.includes('216')?220:210}" rx="172" ry="8" fill="#000" opacity=".18"/>`;
+ // Upper
+ s+=`<g transform="translate(0,${g.dy})"><path d="${g.up}" fill="${col}"/>`;
+ s+=`<g clip-path="url(#${id}u)">`;
+ if(c.material!=='leder') s+=`<rect x="0" y="0" width="420" height="220" fill="url(#${id}t)"/>`;
+ // Kappe hinten und Zehenkappe
+ s+=`<path d="M20,190 L20,90 C60,92 90,120 96,190 Z" fill="${shade(col,c.material==='leder'?-.08:-.12)}"/>`;
+ s+=`<path d="M268,190 C270,160 294,144 320,146 C342,152 360,166 360,190 Z" fill="${shade(col,-.08)}"/>`;
+ // Seitenstreifen
+ s+=`<path d="M88,176 C132,152 180,130 226,126 L238,137 C196,142 150,160 112,182 Z" fill="${acc}"/>`;
+ s+=`<path d="M30,${c.cut==='runner'?168:176} C120,166 250,166 362,170 L362,190 L30,190 Z" fill="${shade(col,-.18)}" opacity=".55"/>`;
+ // Nähte
+ s+=`<path d="M100,186 C104,150 80,112 52,104" fill="none" stroke="${shade(col,-.3)}" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/><path d="M272,180 C274,160 294,150 320,152" fill="none" stroke="${shade(col,-.3)}" stroke-width="1" stroke-dasharray="3 2" opacity=".7"/>`;
+ s+=`<rect x="0" y="0" width="420" height="220" fill="url(#${id}sh)"/>`;
+ if(c.material==='leder') s+=`<path d="M60,118 C130,122 240,136 330,156" stroke="#fff" stroke-width="5" opacity=".18" fill="none"/>`;
+ s+=`</g><path d="${g.up}" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="1.2"/>`;
+ // Schnürung
+ const [[ax,ay],[bx,by]]=g.lace; const n=6;
+ for(let i=0;i<n;i++){const t=i/(n-1),x=ax+(bx-ax)*t,y=ay+(by-ay)*t;
+  if(i<n-1){const x2=ax+(bx-ax)*(t+1/(n-1)),y2=ay+(by-ay)*(t+1/(n-1));s+=`<path d="M${x-2},${y+7} L${x2+2},${y2-1}" stroke="${c.laceCol}" stroke-width="3.2" stroke-linecap="round"/><path d="M${x},${y-1} L${x2-1},${y2+7}" stroke="${shade(c.laceCol,-.2)}" stroke-width="3" stroke-linecap="round"/>`}
+  s+=`<circle cx="${x}" cy="${y+3}" r="2.6" fill="${shade(col,-.35)}" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>`}
+ // Zunge mit Label
+ const [tx,ty]=g.tab; s+=`<g transform="translate(${tx},${ty}) rotate(-12)"><rect x="-13" y="-2" width="26" height="12" rx="2" fill="${acc}"/><text x="0" y="6.5" text-anchor="middle" font-family="${fontOf(c.font).f}" font-weight="700" font-size="${Math.min(6,40/Math.max(4,(c.name||'').length))}" fill="${ink(acc)}">${esc((c.name||'').slice(0,10))}</text></g>`;
+ // Logo an der Ferse
+ if(c.logo!=='none') s+=logoSVG(c.logo,c.cut==='high'?70:66,c.cut==='high'?120:140,1.1,lum(col)>.42?shade(acc,-.1):'#fff');
+ if(c.extras.includes('perso')) s+=`<text x="58" y="${c.cut==='high'?160:168}" font-family="Montserrat,Arial" font-weight="800" font-size="8" fill="${ink(col)}" opacity=".75">S.J.</text>`;
+ s+=`</g>`;
+ // Sohle
+ s+=`<path d="${g.sole}" fill="${soleC}"/><g clip-path="url(#${id}s)">`;
+ if(c.sole==='kork') s+=`<rect x="0" y="140" width="420" height="90" fill="url(#${id}k)" opacity=".8"/>`;
+ if(c.sole==='luft') s+=`<rect x="54" y="${g.st+8}" width="70" height="${c.cut==='chunky'?36:16}" rx="8" fill="#BFE8F5" stroke="#fff" stroke-width="1.4" opacity=".9"/><circle cx="72" cy="${g.st+(c.cut==='chunky'?24:15)}" r="4" fill="#fff" opacity=".7"/><circle cx="96" cy="${g.st+(c.cut==='chunky'?28:15)}" r="3" fill="#fff" opacity=".6"/>`;
+ if(c.sole==='profil') for(let x=30;x<358;x+=16)s+=`<rect x="${x}" y="201" width="8" height="12" rx="2" fill="${shade(soleC,-.22)}"/>`;
+ s+=`<rect x="0" y="${g.st}" width="420" height="5" fill="#fff" opacity=".25"/><rect x="0" y="198" width="420" height="20" fill="#000" opacity=".1"/>`;
+ if(c.cut==='chunky') s+=`<path d="M24,186 C120,180 250,182 362,184" stroke="${shade(soleC,-.2)}" stroke-width="2" fill="none"/>`;
+ s+=`</g><path d="${g.sole}" fill="none" stroke="#000" stroke-opacity=".2"/>`;
+ return s;
+}
+function render(c,o={}){
+ const id='s'+(++UID);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 300" class="${o.cls||''}" preserveAspectRatio="xMidYMax meet"><defs>${KRAFT(id)}${patternDef(id+'bp',c.boxCol,c.boxPat,.8)}</defs>`;
+ let face=null;
+ if(!o.nobox&&c.box!=='none'){
+  const bcol=c.box==='karton'?'#C8A27A':c.boxCol;
+  const b=boxSVG(id,c,10,140,230,124,36,c.box,bcol,{pat:c.boxPat!=='none'&&c.box!=='karton'?id+'bp':null,accent:c.accentCol});
+  s+=`<ellipse cx="135" cy="268" rx="130" ry="7" fill="#000" opacity=".15"/>`+b.svg; face=b.face;
+  const tcol=c.box==='karton'?'#3b2a17':ink(bcol);
+  const fx=face[0]+70, fy=face[1]+34;
+  if(c.logo!=='none') s+=logoSVG(c.logo,fx,fy-6,1.2,c.box==='premium'?'#C9A24A':tcol);
+  const bt=brandText(c,fx,fy+(c.logo!=='none'?24:10),120,22,c.box==='premium'?'#E9D9A6':tcol); s+=bt.svg;
+  const sl=sloganOf(c); if(sl) s+=`<text x="${fx}" y="${fy+(c.logo!=='none'?38:24)}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="600" font-size="${Math.min(8.5,120/(sl.length*.5)).toFixed(1)}" fill="${c.box==='premium'?'#E9D9A6':tcol}" opacity=".85">${esc(sl)}</text>`;
+  s+=badgeRow(c.badges,BAD,fx,face[1]+face[3]-18,11,25);
+  if(c.extras.includes('qr')) s+=qrSVG(face[0]+6,face[1]+6,.9);
+ }
+ s+=`<g transform="translate(${o.nobox?36:128},${o.nobox?46:100}) scale(${o.nobox?1:.78})">${shoe(c,id)}</g>`;
+ if((o.nobox||c.box==='none')&&c.badges.length){ s+=`<g transform="translate(${o.nobox?160:230},${o.nobox?120:150})"><line x1="0" y1="-30" x2="0" y2="0" stroke="#777"/><rect x="-18" y="0" width="36" height="${c.badges.slice(0,3).length*26+8}" rx="4" fill="#fff" stroke="#ccc"/>${c.badges.slice(0,3).map((b,i)=>badgeRow([b],BAD,0,17+i*26,11,0)).join('')}</g>`;}
+ return s+`</svg>`;
+}
+PRODUCTS.push({
+ id:'sneaker',em:'👟',title:'Sneaker',sub:'Schuh und Schachtel',brand:'Aarlauf',noun:'Sneaker',
+ story:'Bequeme Sneaker, in der Schweiz entworfen.',
+ shelf:{cls:'light-shelf',lead:'Eine Kundin steht vor der Schuhwand. Fällt «{n}» auf oder geht es unter?',slh:200,wide:true},
+ stage:{w:420,h:300}, thumb:'wide',
+ leads:{design:'Beim Sneaker zählen Schnitt, Material, Sohle und Farben. Das sieht die Kundschaft zuerst.',pack:'Die Schachtel schützt den Schuh und ist das Erste, was man beim Auspacken sieht. Auch Hinweise gehören zur Verpackung.'},
+ tips:{design:'💡 An der Schuhwand stehen viele weisse Leder-Sneaker. Ein eigener Schnitt oder eine auffällige Sohle hebt sich ab.',extra:'💡 Zusatzleistungen wie ein Reparaturservice schaffen Vertrauen. Sie müssen aber zum Versprechen der Marke passen.'},
+ def:{name:'Aarlauf',cut:'low',material:'leder',sole:'gummi',upperCol:'#FFFFFF',accentCol:'#C0C6C9',soleCol:'#FFFFFF',laceCol:'#FFFFFF',box:'karton',boxCol:'#173C43',boxPat:'none',badges:[],font:'std',logo:'none',slogan:'',sloganCustom:'',extras:[],advice:[],image:'none',amb:'none'},
+ groups:[
+  {way:'design',key:'cut',label:'Schnitt',type:'opt',thumb:1,opts:[{id:'low',name:'Low-Top',tags:['classic']},{id:'high',name:'High-Top',tags:['young']},{id:'runner',name:'Runner',tags:['sport','light']},{id:'chunky',name:'Chunky',tags:['young','playful','heavy']}]},
+  {way:'design',key:'material',label:'Material',type:'opt',opts:[{id:'leder',name:'Glattleder',sub:'klassisch',tags:['premium','classic']},{id:'wild',name:'Wildleder',sub:'weich, edel',tags:['premium']},{id:'mesh',name:'Mesh',sub:'luftig, leicht',tags:['sport','light','plastic']},{id:'canvas',name:'Canvas',sub:'Baumwolle, günstig',tags:['young','cheap','natural']},{id:'recycling',name:'Recycling-Garn',sub:'aus PET-Flaschen',tags:['eco']}]},
+  {way:'design',key:'sole',label:'Sohle',type:'opt',opts:[{id:'gummi',name:'Gummi glatt'},{id:'profil',name:'Grobes Profil',tags:['sport']},{id:'luft',name:'Luftpolster',tags:['sport','plastic']},{id:'kork',name:'Kork und Naturkautschuk',tags:['eco','natural']}]},
+  {way:'design',key:'upperCol',label:'Farbe Schuh',type:'sw',opts:cols(['weiss','creme','sand','petrol','navy','tanne','mint','koralle','rot','gelb','flieder','anthrazit','schwarz','oliv'])},
+  {way:'design',key:'accentCol',label:'Farbe Streifen und Zunge',type:'sw',opts:cols(['grau','weiss','petrol','mint','tuerkis','gelb','koralle','rot','lila','neon','gold','schwarz'])},
+  {way:'design',key:'soleCol',label:'Farbe Sohle',type:'sw',opts:cols(['weiss','creme','sand','grau','anthrazit','schwarz','koralle','neon','tuerkis']),show:c=>c.sole!=='kork'},
+  {way:'design',key:'laceCol',label:'Farbe Schnürsenkel',type:'sw',opts:cols(['weiss','creme','schwarz','koralle','neon','tuerkis','gelb','petrol'])},
+  {way:'pack',key:'box',label:'Verpackung',type:'opt',opts:[{id:'karton',name:'Recycling-Karton',sub:'braun, schlicht',tags:['eco','natural']},{id:'farbig',name:'Farbige Schachtel'},{id:'premium',name:'Premium-Box',sub:'mit Goldlinie',tags:['premium']},{id:'beutel',name:'Stoffbeutel',sub:'wiederverwendbar',tags:['eco']},{id:'none',name:'Ohne Verpackung',sub:'nur Etikett',tags:['eco','cheap']}]},
+  {way:'pack',key:'boxCol',label:'Farbe Verpackung',type:'sw',opts:cols(['petrol','navy','schwarz','weiss','creme','mint','tuerkis','gelb','koralle','flieder','oliv']),show:c=>['farbig','premium','beutel'].includes(c.box)},
+  {way:'pack',key:'boxPat',label:'Muster Verpackung',type:'opt',opts:PATTERNS,show:c=>['farbig','premium'].includes(c.box)},
+  {way:'pack',key:'badges',label:'Hinweise auf Verpackung oder Etikett',type:'multi',opts:BAD,max:4,over:3,hint:'Tipp: Mehr als drei Hinweise liest niemand.'}
+ ],
+ slogans:['Läuft.','Schritt für Schritt','Gemacht für die Aare-Runde','Leicht wie Luft','Echt bequem','Jeder Schritt zählt'],
+ extras:[{id:'perso',em:'✍️',name:'Initialen auf der Ferse',sub:'personalisieren',tags:['young','premium']},{id:'reparatur',em:'🧵',name:'Reparaturservice',sub:'Sohle neu für 30 Franken',tags:['eco','premium']},{id:'ruecknahme',em:'🔁',name:'Rücknahme alter Schuhe',sub:'wird recycelt',tags:['eco']},{id:'qr',em:'📱',name:'QR-Code zur Lauf-App',sub:'Trainingspläne',tags:['sport','tech']},{id:'versand',em:'📦',name:'Gratis umtauschen',sub:'30 Tage',tags:[]},{id:'insta',em:'📸',name:'Design-Wettbewerb',sub:'auf Instagram',tags:['young']}],
+ advice:[{id:'laufanalyse',em:'🏃',name:'Laufanalyse im Laden',sub:'auf dem Laufband',tags:['sport']},{id:'groesse',em:'📏',name:'Online-Grössenberater',sub:'Fuss scannen mit dem Handy',tags:['tech','young']},{id:'popup',em:'🏪',name:'Pop-up-Store in Aarau',sub:'anprobieren und quatschen',tags:['young','local']},{id:'video',em:'🎥',name:'Video-Beratung',sub:'Termin buchen'},{id:'laufgruppe',em:'👟',name:'Testlauf mit Laufgruppe',sub:'jeden Donnerstag an der Aare',tags:['sport','local']}],
+ amb:[{id:'none',name:'Niemand'},{id:'lauf',name:'Läuferin vom STV Aarau',fit:['sport','gesund']},{id:'rapper',name:'Rapper aus Aarau',fit:['jung']},{id:'design',name:'Modedesignerin aus Zürich',fit:['premium','jung']},{id:'schuster',name:'Schuhmacher aus der Altstadt',fit:['natur','premium']}],
+ missions:[
+  {id:'street',em:'🛹',name:'Lernende und Streetwear',txt:'Junge Leute, die Sneaker als Teil ihres Stils sehen. Sie wollen auffallen, aber nicht zu viel bezahlen.',images:['jung','sport'],want:{cut:['high','chunky','low'],material:['canvas','leder','wild'],extras:['perso','insta']},avoid:{}},
+  {id:'lauf',em:'🏃‍♀️',name:'Läuferinnen und Läufer',txt:'Sie laufen drei Mal pro Woche der Aare entlang. Wichtig sind Dämpfung, wenig Gewicht und gute Beratung.',images:['sport','gesund'],want:{cut:['runner'],material:['mesh','recycling'],sole:['luft','profil'],advice:['laufanalyse','laufgruppe']},avoid:{heavy:'ist beim Laufen zu schwer.'}},
+  {id:'eco',em:'🌍',name:'Nachhaltige Kundschaft',txt:'Menschen, die wenig, aber bewusst kaufen. Sie fragen nach Material, Herkunft und was mit dem alten Schuh passiert.',images:['natur','gesund'],want:{material:['recycling','canvas'],sole:['kork'],box:['karton','beutel','none'],extras:['ruecknahme','reparatur']},avoid:{plastic:'wirkt für nachhaltige Kundschaft wenig glaubwürdig.'}},
+  {id:'office',em:'💼',name:'Junge Berufsleute im Büro',txt:'Sie tragen Sneaker zum Hemd oder zur Bluse. Der Schuh soll schlicht, hochwertig und langlebig sein.',images:['premium','natur'],want:{cut:['low'],material:['leder','wild'],box:['premium','karton']},avoid:{playful:'wirkt im Büro zu verspielt.',cheap:'wirkt für einen Büroschuh zu billig.'}}
+ ],
+ comps:[
+  {name:'Strider',cut:'low',material:'leder',upperCol:'#FFFFFF',accentCol:'#1F6B4F',soleCol:'#FFFFFF',box:'farbig',boxCol:'#1F6B4F',logo:'krone',font:'serif',price:'119'},
+  {name:'VOLTA',cut:'runner',material:'mesh',sole:'luft',upperCol:'#1E1E1E',accentCol:'#C8F03C',soleCol:'#FFFFFF',laceCol:'#1E1E1E',box:'farbig',boxCol:'#1E1E1E',logo:'blitz',font:'cond',price:'159'},
+  {name:'Kanva',cut:'high',material:'canvas',upperCol:'#D93A3A',accentCol:'#FFFFFF',soleCol:'#F6EFE3',box:'farbig',boxCol:'#D93A3A',font:'round',price:'59'},
+  {name:'Bulk',cut:'chunky',material:'mesh',upperCol:'#C0C6C9',accentCol:'#FF727F',soleCol:'#F6EFE3',laceCol:'#C0C6C9',box:'farbig',boxCol:'#C0C6C9',boxPat:'zig',price:'129'},
+  {name:'Terra',cut:'runner',material:'recycling',sole:'kork',upperCol:'#E4D3B4',accentCol:'#7D8A3C',laceCol:'#F6EFE3',box:'karton',logo:'blatt',badges:['vegan'],price:'139'}
+ ],
+ sim:[['cut',1.2],['material',.6],['upperCol',1.4,1],['accentCol',.5,1],['sole',.4],['box',.4]],
+ dull:c=>c.upperCol==='#FFFFFF'&&['#C0C6C9','#FFFFFF'].includes(c.accentCol),
+ onSet(){},
+ rules(c,add){
+  if(c.cut==='runner'&&c.material==='leder')add(-6,'warn','Ein Runner aus Glattleder ist schwer und kaum atmungsaktiv. Zum Laufen passt Mesh besser.');
+  if(c.box==='premium'&&c.material==='canvas')add(-4,'idea','Ein günstiger Canvas-Schuh in einer Premium-Box wirkt widersprüchlich.');
+  if(c.sole==='kork'&&c.material==='mesh')add(-4,'idea','Kork und Kunststoff-Mesh erzählen zwei verschiedene Geschichten. Recycling-Garn oder Canvas passen besser zum Kork.');
+ },
+ voice(c){ if(c.cut==='chunky')return 'Die Sohle ist mega, die sieht man von weitem.'; if(c.sole==='kork')return 'Kork an der Sohle, das habe ich noch nie gesehen.'; if(c.material==='wild')return 'Wildleder fühlt sich richtig edel an.'; return null },
+ render
+});
+})();
+/* ================= Produkt 3: Kopfhörer ================= */
+(()=>{
+const BAD=[{id:'anc',em:'🔇',name:'Noise Cancelling',t:'NOISE\nCANCEL',tags:['tech']},{id:'akku',em:'🔋',name:'40 Stunden Akku',t:'40 H\nAKKU',tags:['tech']},{id:'wasser',em:'💧',name:'Schweissfest',t:'SCHWEISS-\nFEST',tags:['sport']},{id:'swiss',em:'🇨🇭',name:'Swiss Sound',t:'SWISS\nSOUND',tags:['local','premium']},{id:'garantie',em:'🛡️',name:'3 Jahre Garantie',t:'3 JAHRE\nGARANTIE',tags:['premium']},{id:'repar',em:'🔧',name:'Reparierbar',t:'REPA-\nRIERBAR',tags:['eco']}];
+function matFill(id,c,col){
+ if(c.material==='alu')return `<linearGradient id="${id}m" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${shade(col,.35)}"/><stop offset=".45" stop-color="${col}"/><stop offset=".55" stop-color="${shade(col,.25)}"/><stop offset="1" stop-color="${shade(col,-.25)}"/></linearGradient>`;
+ if(c.material==='holz')return `<pattern id="${id}m" width="60" height="12" patternUnits="userSpaceOnUse"><rect width="60" height="12" fill="#B07A47"/><path d="M0,4 q15,-3 30,0 t30,0 M0,9 q15,3 30,0 t30,0" stroke="#8a5a2f" stroke-width="1.2" fill="none"/></pattern>`;
+ if(c.material==='stoff')return `<pattern id="${id}m" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="${col}"/><rect width="2" height="2" fill="${shade(col,-.12)}"/><rect x="2" y="2" width="2" height="2" fill="${shade(col,-.12)}"/></pattern>`;
+ return `<radialGradient id="${id}m" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="${shade(col,.3)}"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${shade(col,-.2)}"/></radialGradient>`;
+}
+function phones(c,id){
+ const col=c.bodyCol,pad=c.padCol,acc=c.accentCol; let s=`<defs>${matFill(id,c,col)}</defs>`;
+ const F=`url(#${id}m)`, cupF=c.material==='holz'?F:F, bandF=c.material==='holz'?col:F;
+ if(c.form==='inear'){
+  // Ladeetui offen mit zwei Ohrhörern
+  s+=`<ellipse cx="90" cy="214" rx="86" ry="10" fill="#000" opacity=".16"/>`;
+  s+=`<path d="M14,130 Q14,96 50,96 L130,96 Q166,96 166,130 Z" fill="${shade(col,-.12)}"/>`; // Deckel offen hinten
+  s+=`<path d="M22,124 Q24,104 52,104 L128,104 Q156,104 158,124 Z" fill="${shade(col,-.3)}"/>`;
+  [[66,-1],[114,1]].forEach(([x,f])=>{s+=`<g transform="translate(${x},126)"><rect x="-5" y="-30" width="10" height="26" rx="5" fill="${col}"/><circle cx="0" cy="-2" r="11" fill="${col}"/><circle cx="${4*f}" cy="-2" r="6" fill="${pad===col?shade(col,.25):pad}"/><circle cx="-3" cy="-26" r="2.2" fill="${acc}"/><rect x="-3" y="-28" width="3" height="18" rx="1.5" fill="#fff" opacity=".3"/></g>`});
+  s+=`<rect x="10" y="130" width="160" height="80" rx="36" fill="${F}"/><rect x="10" y="128" width="160" height="10" rx="5" fill="${shade(col,-.2)}"/>`;
+  s+=`<rect x="10" y="130" width="160" height="80" rx="36" fill="none" stroke="#000" stroke-opacity=".15"/><rect x="26" y="146" width="128" height="10" rx="5" fill="#fff" opacity=".22"/><circle cx="90" cy="196" r="3" fill="${acc}"/>`;
+  if(c.logo!=='none')s+=logoSVG(c.logo,90,174,.9,lum(col)>.42?shade(acc,-.2):'#fff');
+  return s;
+ }
+ const R=c.form==='on'?40:50, cx=62, cy=150;
+ s+=`<ellipse cx="110" cy="214" rx="100" ry="10" fill="#000" opacity=".16"/>`;
+ // Bügel
+ s+=`<path d="M${cx-4},${cy-R+6} C${cx-14},10 200,6 196,${cy-34}" fill="none" stroke="${shade(col,-.3)}" stroke-width="${c.form==='on'?11:15}" stroke-linecap="round"/>`;
+ s+=`<path d="M${cx-4},${cy-R+6} C${cx-14},10 200,6 196,${cy-34}" fill="none" stroke="${c.material==='holz'?shade(col,-.05):col}" stroke-width="${c.form==='on'?8:11}" stroke-linecap="round"/>`;
+ s+=`<path d="M${cx+8},${cy-R-6} C${cx+4},34 186,30 186,${cy-40}" fill="none" stroke="${pad}" stroke-width="${c.form==='on'?4:7}" stroke-linecap="round" opacity=".95"/>`;
+ // Gelenke
+ s+=`<rect x="${cx-8}" y="${cy-R-14}" width="8" height="18" rx="3" fill="#B9C2C6"/><rect x="192" y="${cy-44}" width="8" height="18" rx="3" fill="#B9C2C6"/>`;
+ // rechte Muschel seitlich
+ s+=`<rect x="186" y="${cy-R+10}" width="${c.form==='on'?24:30}" height="${2*R-16}" rx="12" fill="${cupF}"/><rect x="180" y="${cy-R+16}" width="12" height="${2*R-28}" rx="6" fill="${pad}"/><rect x="190" y="${cy-R+16}" width="4" height="${2*R-32}" rx="2" fill="#fff" opacity=".25"/>`;
+ // linke Muschel frontal
+ s+=`<circle cx="${cx+6}" cy="${cy+2}" r="${R}" fill="${shade(pad,-.15)}"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${cupF}"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R*.74}" fill="none" stroke="${acc}" stroke-width="${c.form==='on'?3:4}"/>`;
+ s+=`<path d="M${cx-R*.7},${cy-R*.45} A${R*.85},${R*.85} 0 0 1 ${cx+R*.2},${cy-R*.82}" stroke="#fff" stroke-width="4" fill="none" opacity="${c.material==='alu'?.55:.3}" stroke-linecap="round"/>`;
+ if(c.material==='stoff') s+=`<circle cx="${cx}" cy="${cy}" r="${R*.6}" fill="${shade(col,-.08)}" opacity=".6"/>`;
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-opacity=".18"/>`;
+ if(c.logo!=='none')s+=logoSVG(c.logo,cx,cy,R/30,c.material==='holz'?'#3b2410':(lum(col)>.42?shade(acc,-.25):'#fff'));
+ else{const bt=brandText(c,cx,cy+5,R*1.2,14,lum(col)>.42?'#173C43':'#fff');s+=bt.svg}
+ if(c.extras.includes('gravur'))s+=`<text x="${cx}" y="${cy+R*.58}" text-anchor="middle" font-family="Caveat,cursive" font-size="10" fill="${lum(col)>.42?'#173C43':'#fff'}" opacity=".8">für Lea</text>`;
+ return s;
+}
+function render(c,o={}){
+ const id='k'+(++UID);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 300" class="${o.cls||''}" preserveAspectRatio="xMidYMax meet"><defs>${KRAFT(id)}${patternDef(id+'bp',c.boxCol,c.boxPat,.8)}</defs>`;
+ if(!o.nobox&&c.box!=='none'){
+  let face;
+  if(c.box==='etui'){const ec=c.boxCol;s+=`<ellipse cx="110" cy="268" rx="104" ry="8" fill="#000" opacity=".15"/><rect x="10" y="120" width="200" height="146" rx="60" fill="${ec}"/><rect x="10" y="120" width="200" height="146" rx="60" fill="none" stroke="${shade(ec,-.3)}" stroke-width="3" stroke-dasharray="4 3"/><path d="M28,150 Q110,112 192,150" stroke="#fff" stroke-width="5" opacity=".18" fill="none"/>`;face=[30,150,160,100]}
+  else{const bcol=c.box==='karton'?'#C8A27A':c.boxCol;const b=boxSVG(id,c,10,124,210,140,34,c.box,bcol,{pat:c.boxPat!=='none'&&c.box!=='karton'?id+'bp':null,accent:c.accentCol});s+=`<ellipse cx="125" cy="268" rx="120" ry="7" fill="#000" opacity=".15"/>`+b.svg;face=b.face}
+  const bcol=c.box==='karton'?'#C8A27A':c.boxCol; const tcol=c.box==='karton'?'#3b2a17':c.box==='premium'?'#E9D9A6':ink(bcol);
+  const fx=face[0]+66, fy=face[1]+30;
+  if(c.logo!=='none')s+=logoSVG(c.logo,fx,fy-4,1.2,c.box==='premium'?'#C9A24A':tcol);
+  s+=brandText(c,fx,fy+(c.logo!=='none'?26:12),110,22,tcol).svg;
+  const sl=sloganOf(c);if(sl)s+=`<text x="${fx}" y="${fy+(c.logo!=='none'?40:26)}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="600" font-size="${Math.min(8.5,110/(sl.length*.5)).toFixed(1)}" fill="${tcol}" opacity=".85">${esc(sl)}</text>`;
+  s+=badgeRow(c.badges,BAD,fx,face[1]+face[3]-16,11,25);
+  if(c.extras.includes('app'))s+=qrSVG(face[0]+face[2]-24,face[1]+6,.9);
+ }
+ s+=`<g transform="translate(${o.nobox?70:150},${o.nobox?40:52})">${phones(c,id)}</g>`;
+ if((o.nobox||c.box==='none')&&c.badges.length&&!o.nobox)s+=badgeRow(c.badges,BAD,120,250,12,28);
+ return s+`</svg>`;
+}
+PRODUCTS.push({
+ id:'kopf',em:'🎧',title:'Kopfhörer',sub:'Bügel oder In-Ear',brand:'Aarton',noun:'Kopfhörer',
+ shelf:{cls:'white',lead:'Ein Kunde steht vor dem Elektronikregal. Fällt «{n}» auf oder geht es unter?',slh:190,wide:true},
+ stage:{w:420,h:332}, thumb:'wide',
+ leads:{design:'Bei Kopfhörern zählen Bauform, Material und Farben. Sie entscheiden, ob das Gerät edel, sportlich oder verspielt wirkt.',pack:'Schachtel oder Etui schützen das Gerät und verkaufen es im Regal. Hinweise zeigen die wichtigsten Vorteile.'},
+ tips:{design:'💡 Im Elektronikregal sind fast alle Kopfhörer schwarz oder weiss. Farbe und Material machen hier den Unterschied.',extra:'💡 Bei Elektronik wirken Zusatzleistungen wie Garantie, Ersatzteile oder Rücknahme besonders stark.'},
+ def:{name:'Aarton',form:'over',material:'kunststoff',bodyCol:'#1E1E1E',padCol:'#3A3F44',accentCol:'#C0C6C9',box:'farbig',boxCol:'#FFFFFF',boxPat:'none',badges:[],font:'std',logo:'none',slogan:'',sloganCustom:'',extras:[],advice:[],image:'none',amb:'none'},
+ groups:[
+  {way:'design',key:'form',label:'Bauform',type:'opt',thumb:1,opts:[{id:'over',name:'Over-Ear',tags:['premium','heavy']},{id:'on',name:'On-Ear',tags:['light']},{id:'inear',name:'In-Ear mit Etui',tags:['sport','light','young']}]},
+  {way:'design',key:'material',label:'Material',type:'opt',opts:[{id:'kunststoff',name:'Kunststoff',sub:'leicht, günstig',tags:['plastic','cheap','light']},{id:'alu',name:'Aluminium',sub:'kühl, edel',tags:['premium','tech']},{id:'stoff',name:'Stoffbezug',sub:'aus Recycling-Garn',tags:['eco','natural']},{id:'holz',name:'Holz',sub:'Nussbaum',tags:['natural','premium','fragile']}]},
+  {way:'design',key:'bodyCol',label:'Farbe Gehäuse',type:'sw',opts:cols(['schwarz','anthrazit','weiss','creme','sand','petrol','navy','mint','koralle','flieder','gelb','rot','gold','oliv'])},
+  {way:'design',key:'padCol',label:'Farbe Polster',type:'sw',opts:cols(['anthrazit','schwarz','grau','creme','sand','braun','petrol','koralle','mint'])},
+  {way:'design',key:'accentCol',label:'Farbe Akzentring',type:'sw',opts:cols(['grau','weiss','gold','mint','tuerkis','koralle','neon','gelb','lila','schwarz'])},
+  {way:'pack',key:'box',label:'Verpackung',type:'opt',opts:[{id:'karton',name:'Recycling-Karton',sub:'braun, ohne Plastik',tags:['eco','natural']},{id:'farbig',name:'Farbige Schachtel'},{id:'premium',name:'Premium-Box',sub:'mit Goldlinie',tags:['premium']},{id:'etui',name:'Hartschalen-Etui',sub:'für unterwegs',tags:['premium','sport']},{id:'beutel',name:'Stoffbeutel',tags:['eco']}]},
+  {way:'pack',key:'boxCol',label:'Farbe Verpackung',type:'sw',opts:cols(['weiss','schwarz','petrol','navy','mint','tuerkis','gelb','koralle','flieder','anthrazit']),show:c=>c.box!=='karton'},
+  {way:'pack',key:'boxPat',label:'Muster Verpackung',type:'opt',opts:PATTERNS,show:c=>['farbig','premium'].includes(c.box)},
+  {way:'pack',key:'badges',label:'Hinweise auf der Verpackung',type:'multi',opts:BAD,max:4,over:3,hint:'Tipp: Nennen Sie die zwei wichtigsten Vorteile, nicht alle.'}
+ ],
+ slogans:['Hinhören lohnt sich.','Ruhe auf Knopfdruck','Sound aus Aarau','Musik ohne Kompromisse','Leise ist das neue Laut','Klingt gut.'],
+ extras:[{id:'gravur',em:'✍️',name:'Gravur mit Namen',sub:'auf der Hörmuschel',tags:['young','premium']},{id:'app',em:'📱',name:'Sound-App',sub:'Klang selbst einstellen',tags:['tech','young']},{id:'ersatz',em:'🔧',name:'Ersatzteile 10 Jahre',sub:'Polster, Akku, Kabel',tags:['eco','premium']},{id:'tausch',em:'🔁',name:'Alt gegen Neu',sub:'20 Franken Rabatt',tags:['eco']},{id:'versicherung',em:'🛡️',name:'Bruchversicherung',sub:'1 Jahr gratis',tags:['premium']},{id:'playlist',em:'🎵',name:'Playlists von Aarauer DJs',sub:'gratis dazu',tags:['young','local']}],
+ advice:[{id:'probe',em:'🎧',name:'Hörstation im Laden',sub:'selber probehören'},{id:'chat',em:'💬',name:'Technik-Chat',sub:'Antwort in 10 Minuten',tags:['tech','young']},{id:'telefon',em:'☎️',name:'Einrichtung am Telefon',sub:'Schritt für Schritt'},{id:'video',em:'🎥',name:'Unboxing-Video',sub:'auf der Website',tags:['young']},{id:'popup',em:'🏪',name:'Pop-up an der Messe Aarau',sub:'testen und vergleichen',tags:['local']}],
+ amb:[{id:'none',name:'Niemand'},{id:'gamer',name:'Gamerin aus Aarau',fit:['jung','sport']},{id:'dj',name:'DJ aus dem KiFF Aarau',fit:['jung','premium']},{id:'tri',name:'Triathlet aus dem Aargau',fit:['sport','gesund']},{id:'orchester',name:'Geigerin vom Argovia Philharmonic',fit:['premium','natur']}],
+ missions:[
+  {id:'oev',em:'🚆',name:'Lernende im Zug und Bus',txt:'Sie pendeln jeden Tag nach Aarau. Sie wollen Ruhe im vollen Zug, einen starken Akku und einen fairen Preis.',images:['jung','sport'],want:{form:['inear','over','on'],badges:['anc','akku'],material:['kunststoff','stoff']},avoid:{}},
+  {id:'sport',em:'🏋️',name:'Sportlerinnen und Sportler',txt:'Musik beim Joggen und im Fitness. Die Kopfhörer dürfen nicht rutschen und müssen Schweiss aushalten.',images:['sport','gesund'],want:{form:['inear'],badges:['wasser'],box:['etui','beutel']},avoid:{heavy:'rutscht beim Sport und ist zu schwer.',fragile:'kann beim Training kaputtgehen.'}},
+  {id:'music',em:'🎹',name:'Musikfans und Gamer',txt:'Sie hören stundenlang und achten auf Klang und Verarbeitung. Für gute Qualität geben sie mehr aus.',images:['premium','jung'],want:{form:['over'],material:['alu','holz'],badges:['anc','akku','swiss']},avoid:{cheap:'wirkt für anspruchsvolle Musikfans billig.'}},
+  {id:'eco',em:'🌍',name:'Nachhaltige Kundschaft',txt:'Sie wollen ein Gerät, das lange hält und sich reparieren lässt. Plastik und Wegwerfprodukte schrecken sie ab.',images:['natur','gesund'],want:{material:['stoff','holz'],badges:['repar'],extras:['ersatz','tausch'],box:['karton','beutel']},avoid:{plastic:'wirkt für nachhaltige Kundschaft wenig glaubwürdig.'}}
+ ],
+ comps:[
+  {name:'Bassline',form:'over',bodyCol:'#1E1E1E',padCol:'#1E1E1E',accentCol:'#D93A3A',box:'farbig',boxCol:'#1E1E1E',logo:'blitz',font:'cond',price:'89'},
+  {name:'Pure',form:'inear',bodyCol:'#FFFFFF',padCol:'#C0C6C9',accentCol:'#C0C6C9',box:'farbig',boxCol:'#FFFFFF',font:'std',price:'149'},
+  {name:'Studio',form:'over',material:'alu',bodyCol:'#C0C6C9',padCol:'#3A3F44',accentCol:'#1E1E1E',box:'premium',boxCol:'#1E1E1E',font:'serif',logo:'krone',badges:['anc'],price:'299'},
+  {name:'Jolly',form:'on',bodyCol:'#FF727F',padCol:'#FFFFFF',accentCol:'#F9B035',box:'farbig',boxCol:'#FFD9C2',boxPat:'dots',font:'round',logo:'herz',price:'39'},
+  {name:'Mono',form:'on',bodyCol:'#3A3F44',padCol:'#1E1E1E',accentCol:'#C0C6C9',box:'farbig',boxCol:'#3A3F44',price:'59'}
+ ],
+ sim:[['form',1],['material',.6],['bodyCol',1.4,1],['boxCol',.7,1],['accentCol',.4,1]],
+ dull:c=>['#1E1E1E','#3A3F44','#FFFFFF'].includes(c.bodyCol)&&['#C0C6C9','#1E1E1E','#FFFFFF'].includes(c.accentCol),
+ onSet(){},
+ rules(c,add){
+  if(c.box==='etui'&&c.form==='inear')add(-3,'idea','In-Ear-Kopfhörer haben schon ein Ladeetui. Ein zweites Hartschalen-Etui ist doppelt.');
+ },
+ voice(c){if(c.material==='holz')return 'Holz an Kopfhörern? Sieht wunderschön aus.';if(c.form==='inear')return 'Klein und praktisch, passt in jede Hosentasche.';if(c.badges.includes('anc'))return 'Endlich Ruhe im Zug, das will ich.';return null},
+ render
+});
+})();
+/* ================= Produkt 4: Müesliriegel ================= */
+(()=>{
+const BAD=[{id:'protein',em:'💪',name:'Proteinreich',t:'PROTEIN\n15 G',tags:['sport','health']},{id:'zucker',em:'🍃',name:'Ohne Zuckerzusatz',t:'OHNE\nZUCKER',tags:['health']},{id:'bio',em:'🌱',name:'Bio',t:'BIO',tags:['eco','natural','health']},{id:'vegan',em:'🥕',name:'Vegan',t:'VEGAN',tags:['health']},{id:'gluten',em:'🌾',name:'Glutenfrei',t:'GLUTEN-\nFREI',tags:['health']},{id:'hafer',em:'🇨🇭',name:'Schweizer Hafer',t:'CH\nHAFER',tags:['local','natural']}];
+const BASE={hafer:{c:'#D8B47A',d:'#B88D4F',name:'Hafer'},nuss:{c:'#C79A62',d:'#8A5A2B',name:'Nüsse'},frucht:{c:'#D9A86E',d:'#C2414F',name:'Beeren'},schoko:{c:'#7A4B2E',d:'#4A2A18',name:'Schoko'}};
+const FORM={riegel:{w:300,h:84,bar:[150,44]},schmal:{w:320,h:64,bar:[170,30]},xl:{w:300,h:104,bar:[150,56]},bites:{w:220,h:96,bar:[52,40]}};
+function bar(c,x,y,w,h,id){
+ const B=BASE[c.base]; let s=`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h/3)}" fill="${B.c}"/>`;
+ if(c.topping==='schoko')s+=`<rect x="${x}" y="${y+h*.55}" width="${w}" height="${h*.45}" rx="${Math.min(10,h/3)}" fill="#4A2A18"/>`;
+ if(c.topping==='joghurt')s+=`<path d="M${x},${y+h*.3} ${Array.from({length:8},(_,i)=>`q${w/16},${i%2?6:-6} ${w/8},0`).join(' ')} L${x+w},${y} L${x},${y} Z" fill="#FBF6EE"/>`;
+ if(c.topping==='honig')s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h/3)}" fill="#F9B035" opacity=".25"/>`;
+ for(let i=0;i<Math.round(w*h/90);i++){const px=x+6+((i*37)%(w-12)),py=y+5+((i*53)%(h-10));if(c.topping==='schoko'&&py>y+h*.55)continue;if(c.topping==='joghurt'&&py<y+h*.32)continue;
+  s+=c.base==='nuss'&&i%3===0?`<ellipse cx="${px}" cy="${py}" rx="4" ry="2.6" fill="${B.d}"/>`:c.base==='frucht'&&i%4===0?`<circle cx="${px}" cy="${py}" r="2.4" fill="${B.d}"/>`:`<ellipse cx="${px}" cy="${py}" rx="2.4" ry="1.4" fill="${i%2?shade(B.c,.25):B.d}" transform="rotate(${i*40} ${px} ${py})"/>`}
+ if(c.topping==='honig')s+=`<path d="M${x+8},${y+6} L${x+w-12},${y+6}" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+ return s+`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h/3)}" fill="none" stroke="#000" stroke-opacity=".15"/></g>`;
+}
+function render(c,o={}){
+ const id='r'+(++UID), F=FORM[c.form], W=F.w, H=F.h, x0=(400-W)/2, y0=102-H/2;
+ const col=c.wrapCol, mat=c.wrap;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" class="${o.cls||''}" preserveAspectRatio="xMidYMax meet"><defs>${patternDef(id+'p',col,c.pattern)}
+ <linearGradient id="${id}g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="${mat==='folie'?.55:.2}"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+ <pattern id="${id}fib" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0,1 l5,1 M1,4 l3,-1" stroke="#000" stroke-opacity=".08"/></pattern>
+ <clipPath id="${id}c"><rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="6"/></clipPath></defs>`;
+ s+=`<ellipse cx="200" cy="${y0+H+20}" rx="${W/2+10}" ry="8" fill="#000" opacity=".15"/>`;
+ // Riegel daneben (offen) nur wenn nicht Thumbnail
+ if(!o.nobox&&c.form!=='bites') s+=`<g transform="rotate(-4 ${60+F.bar[0]/2} 234)">${bar(c,40,234-F.bar[1],F.bar[0],F.bar[1],id)}</g>`;
+ // gezackte Enden
+ const zig=(x,dir)=>{let p=`M${x},${y0-4}`;for(let i=0;i<=10;i++)p+=` L${x+dir*(i%2?18:24)},${y0-4+i*(H+8)/10}`;return p+` L${x},${y0+H+4} Z`};
+ s+=`<path d="${zig(x0+6,-1)}" fill="${shade(col,-.08)}"/><path d="${zig(x0+W-6,1)}" fill="${shade(col,-.08)}"/>`;
+ for(let i=0;i<5;i++){s+=`<line x1="${x0-16+i*4}" y1="${y0}" x2="${x0-16+i*4}" y2="${y0+H}" stroke="#000" stroke-opacity=".1"/><line x1="${x0+W+4+i*4}" y1="${y0}" x2="${x0+W+4+i*4}" y2="${y0+H}" stroke="#000" stroke-opacity=".1"/>`}
+ s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="6" fill="${col}"/>`;
+ s+=`<g clip-path="url(#${id}c)">`;
+ if(c.pattern!=='none')s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#${id}p)" opacity=".8"/>`;
+ if(mat!=='folie')s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#${id}fib)"/>`;
+ if(mat==='papier')s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="#C8A27A" opacity=".18"/>`;
+ // Sichtfenster
+ const tx=ink(col); let cx=x0+W*.38;
+ if(c.window==='ja'){const ww=W*.28,wx=x0+W-ww-14,wy=y0+H*.18,wh=H*.64;
+  if(c.form==='bites'){[0,1].forEach(i=>s+=bar(c,wx+4+i*(ww/2-2),wy+4,ww/2-8,wh-8,id))}else s+=bar(c,wx-10,wy+2,ww+30,wh-4,id);
+  s+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="${wh/2}" fill="none" stroke="${tx}" stroke-width="2" opacity=".7"/>`;
+  s+=`<path d="M${x0},${y0} L${wx},${y0} L${wx},${wy+wh/2} A${ww/2} ${wh/2} 0 0 1 ${wx+ww/2} ${wy} A0 0 0 0 0 ${wx+ww/2} ${wy}" fill="none"/>`;
+  // Fenster ausschneiden: Rahmen in Packungsfarbe drumherum
+  s+=`<path fill="${col}" fill-rule="evenodd" d="M${wx-12},${y0} H${x0+W} V${y0+H} H${wx-12} Z M${wx+wh/2},${wy} H${wx+ww-wh/2} A${wh/2},${wh/2} 0 0 1 ${wx+ww-wh/2},${wy+wh} H${wx+wh/2} A${wh/2},${wh/2} 0 0 1 ${wx+wh/2},${wy} Z"/>`;
+  if(c.pattern!=='none')s+=`<path fill="url(#${id}p)" opacity=".8" fill-rule="evenodd" d="M${wx-12},${y0} H${x0+W} V${y0+H} H${wx-12} Z M${wx+wh/2},${wy} H${wx+ww-wh/2} A${wh/2},${wh/2} 0 0 1 ${wx+ww-wh/2},${wy+wh} H${wx+wh/2} A${wh/2},${wh/2} 0 0 1 ${wx+wh/2},${wy} Z"/>`;
+  s+=`<rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="${wh/2}" fill="#fff" opacity=".15"/><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="${wh/2}" fill="none" stroke="${tx}" stroke-width="1.6" opacity=".6"/>`;
+ } else cx=x0+W*.46;
+ // Marke
+ const hasLogo=c.logo!=='none', sl=sloganOf(c);
+ const bt=brandText(c,cx+(hasLogo?14:0),y0+H/2+(sl?2:8),W*(c.window==='ja'?.5:.62)-(hasLogo?30:0),Math.min(32,H*.42),tx);
+ const tw=c.name.length*bt.fs*(['cond','hand'].includes(c.font)?.44:.56);if(hasLogo)s+=logoSVG(c.logo,cx+14-tw/2-16,y0+H/2-bt.fs*.28+(sl?2:8)-4,Math.min(1.2,H/70),tx);
+ s+=bt.svg;
+ if(sl)s+=`<text x="${cx+(hasLogo?14:0)}" y="${y0+H/2+(sl?2:8)+12}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="600" font-size="${Math.min(8.5,W*.5/(sl.length*.5)).toFixed(1)}" fill="${tx}" opacity=".85">${esc(sl)}</text>`;
+ s+=`<text x="${x0+12}" y="${y0+14}" font-family="Montserrat,Arial" font-weight="700" font-size="7.5" fill="${tx}" opacity=".75">${BASE[c.base].name.toUpperCase()}${c.topping!=='none'?' · '+({schoko:'SCHOKO-BODEN',joghurt:'JOGHURT',honig:'HONIG'})[c.topping]:''}</text>`;
+ if(c.badges.length)s+=badgeRow(c.badges,BAD,x0+14+c.badges.slice(0,3).length*12,y0+H-14,11,24);
+ if(c.extras.includes('qr'))s+=qrSVG(x0+W-24,y0+4,.85);
+ if(c.extras.includes('spende'))s+=`<text x="${x0+W-8}" y="${y0+H-6}" text-anchor="end" font-family="Montserrat,Arial" font-weight="700" font-size="6.5" fill="${tx}">1 Riegel = 1 Znüni gespendet</text>`;
+ s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" fill="url(#${id}g)"/>`;
+ if(mat==='folie')s+=`<path d="M${x0+20},${y0+6} L${x0+W-40},${y0+6}" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>`;
+ s+=`<rect x="${x0}" y="${y0+H*.48}" width="${W}" height="1.5" fill="#000" opacity=".06"/></g>`;
+ s+=`<rect x="${x0}" y="${y0}" width="${W}" height="${H}" rx="6" fill="none" stroke="#000" stroke-opacity=".15"/>`;
+ if(c.form==='bites'&&!o.nobox){[0,1,2].forEach(i=>s+=`<g transform="rotate(${-8+i*9} ${70+i*58} 210)">${bar(c,50+i*58,192,44,36,id)}</g>`)}
+ return s+`</svg>`;
+}
+PRODUCTS.push({
+ id:'riegel',em:'🍫',title:'Müesliriegel',sub:'Riegel und Verpackung',brand:'Aarkorn',noun:'Riegel',
+ shelf:{cls:'light-shelf',lead:'Eine Kundin steht vor dem Snackregal am Bahnhofkiosk. Fällt «{n}» auf oder geht es unter?',slh:150,wide:true},
+ stage:{w:420,h:252}, thumb:'wide',
+ leads:{design:'Beim Riegel zählen Form, Grösse, Zutaten und Überzug. Das ist das eigentliche Produkt.',pack:'Die Verpackung muss schützen, frisch halten und in Sekunden zeigen, was drin ist.'},
+ tips:{design:'💡 Am Kiosk liegen fast nur Riegel in Standardgrösse. Mini-Bites oder ein XL-Riegel sprechen andere Momente an.',pack:'💡 Ein Sichtfenster zeigt, was drin ist. Das schafft Vertrauen, kostet aber Platz für Text.',extra:'💡 Zusatzleistungen beim Riegel? Ein Abo, ein Spendenprogramm oder Rezepte können den Unterschied machen.'},
+ def:{name:'Aarkorn',form:'riegel',base:'hafer',topping:'none',wrap:'folie',window:'nein',wrapCol:'#F6EFE3',pattern:'none',badges:[],font:'std',logo:'none',slogan:'',sloganCustom:'',extras:[],advice:[],image:'none',amb:'none'},
+ groups:[
+  {way:'design',key:'form',label:'Form und Grösse',type:'opt',thumb:1,opts:[{id:'riegel',name:'Klassisch 35 g'},{id:'schmal',name:'Schmal 25 g',tags:['light']},{id:'xl',name:'XL 60 g',tags:['sport','cheap']},{id:'bites',name:'Mini-Bites',tags:['young','playful','premium']}]},
+  {way:'design',key:'base',label:'Hauptzutat',type:'opt',opts:[{id:'hafer',name:'Hafer und Honig',tags:['natural','local']},{id:'nuss',name:'Nüsse und Samen',tags:['health','sport']},{id:'frucht',name:'Beeren und Apfel',tags:['health','natural']},{id:'schoko',name:'Schoko und Haselnuss',tags:['playful','young','sugar']}]},
+  {way:'design',key:'topping',label:'Überzug',type:'opt',opts:[{id:'none',name:'Ohne'},{id:'schoko',name:'Schoko-Boden',tags:['sugar','young']},{id:'joghurt',name:'Joghurt-Haube',tags:['sugar','playful']},{id:'honig',name:'Honig-Glanz',tags:['natural']}]},
+  {way:'pack',key:'wrap',label:'Verpackungsmaterial',type:'opt',opts:[{id:'folie',name:'Glänzende Folie',sub:'günstig, dicht',tags:['plastic','cheap']},{id:'papier',name:'Papier',sub:'rezyklierbar',tags:['eco','natural']},{id:'kompost',name:'Kompostierbare Folie',sub:'aus Maisstärke',tags:['eco']}]},
+  {way:'pack',key:'window',label:'Sichtfenster',type:'opt',opts:[{id:'nein',name:'Ohne Fenster'},{id:'ja',name:'Mit Sichtfenster',tags:['natural']}]},
+  {way:'pack',key:'wrapCol',label:'Farbe Verpackung',type:'sw',opts:cols(['creme','weiss','sand','tanne','mint','petrol','navy','koralle','rot','gelb','flieder','lila','schwarz','braun'])},
+  {way:'pack',key:'pattern',label:'Muster',type:'opt',opts:PATTERNS},
+  {way:'pack',key:'badges',label:'Hinweise auf der Verpackung',type:'multi',opts:BAD,max:4,over:3,hint:'Tipp: Auf einem Riegel ist wenig Platz. Zwei Hinweise sind genug.'}
+ ],
+ slogans:['Znüni mit Kraft','Korn für Korn','Kleiner Hunger, grosse Freude','Hafer aus der Region','Pause mit Biss','Stark durch den Tag'],
+ extras:[{id:'abo',em:'📦',name:'Riegel-Abo',sub:'jeden Monat nach Hause',tags:[]},{id:'qr',em:'📱',name:'QR-Code mit Rezepten',sub:'Znüni-Ideen',tags:['young','health']},{id:'spende',em:'🤝',name:'1 Riegel = 1 Znüni',sub:'für Kinder in Not',tags:['local']},{id:'mix',em:'🧪',name:'Eigene Sorte mischen',sub:'im Online-Shop',tags:['young','playful']},{id:'sammel',em:'🎟️',name:'Sammelpunkte',sub:'10 Riegel = 1 gratis',tags:['young','cheap']},{id:'pfand',em:'♻️',name:'Verpackung zurück',sub:'Sammelbox am Kiosk',tags:['eco']}],
+ advice:[{id:'degu',em:'🥣',name:'Degustation am Bahnhof',sub:'zum Probieren'},{id:'fitness',em:'🏋️',name:'Probierstand im Fitnesscenter',sub:'mit Ernährungstipps',tags:['sport']},{id:'schule',em:'🎓',name:'Pausenkiosk an Schulen',sub:'Infos und Gratismuster',tags:['young']},{id:'ernaehrung',em:'🩺',name:'Ernährungsberaterin',sub:'Fragen per Chat',tags:['health']},{id:'markt',em:'🧺',name:'Wochenmarkt Aarau',sub:'persönlich verkaufen',tags:['local','natural']}],
+ amb:[{id:'none',name:'Niemand'},{id:'coach',name:'Fitnesscoach aus Aarau',fit:['sport','gesund']},{id:'bauer',name:'Haferbauer aus dem Freiamt',fit:['natur','gesund']},{id:'infl',name:'Food-Influencerin',fit:['jung','premium']},{id:'konditor',name:'Konditor aus der Altstadt',fit:['premium','natur']}],
+ missions:[
+  {id:'pause',em:'🎒',name:'Lernende im Znüni',txt:'Ein schneller Snack zwischen Berufsschule und Betrieb. Er soll schmecken, satt machen und wenig kosten.',images:['jung','sport'],want:{base:['schoko','frucht','hafer'],form:['riegel','xl','bites'],extras:['sammel','qr','mix']},avoid:{}},
+  {id:'sport',em:'🏃',name:'Sportlerinnen und Sportler',txt:'Energie vor oder nach dem Training. Wichtig sind Eiweiss, wenig Zucker und eine Grösse, die satt macht.',images:['sport','gesund'],want:{form:['xl','riegel'],base:['nuss'],badges:['protein','zucker']},avoid:{sugar:'enthält viel Zucker. Sportlerinnen und Sportler suchen das Gegenteil.'}},
+  {id:'bio',em:'🌿',name:'Bio- und Hofläden',txt:'Kundschaft, die auf natürliche Zutaten, Herkunft und wenig Abfall achtet.',images:['natur','gesund'],want:{wrap:['papier','kompost'],badges:['bio','hafer'],base:['hafer','frucht']},avoid:{plastic:'wirkt im Bioladen fehl am Platz.'}},
+  {id:'office',em:'☕',name:'Kaffeepause im Büro',txt:'Ein kleiner, feiner Genuss zum Kaffee. Er soll hochwertig wirken und nicht zu gross sein.',images:['premium','natur'],want:{form:['bites','schmal'],topping:['schoko','honig'],window:['ja']},avoid:{cheap:'wirkt für eine feine Kaffeepause billig.'}}
+ ],
+ comps:[
+  {name:'CRUNCH',form:'riegel',base:'schoko',topping:'schoko',wrapCol:'#D93A3A',pattern:'stripe',font:'cond',logo:'blitz',price:'1.20'},
+  {name:'Vitalo',form:'riegel',base:'frucht',wrapCol:'#4AC195',window:'ja',font:'round',badges:['vegan'],price:'1.60'},
+  {name:'ProBar',form:'xl',base:'nuss',wrapCol:'#1E1E1E',font:'cond',badges:['protein'],price:'2.90'},
+  {name:'Kornfeld',form:'riegel',base:'hafer',wrap:'papier',wrapCol:'#E4D3B4',font:'hand',logo:'blatt',badges:['bio'],price:'2.10'},
+  {name:'Sunny',form:'schmal',base:'frucht',topping:'joghurt',wrapCol:'#F9B035',pattern:'sun',font:'round',logo:'sonne',price:'0.95'}
+ ],
+ sim:[['form',1],['wrapCol',1.6,1],['base',.4],['pattern',.5],['window',.4],['font',.4]],
+ dull:c=>['#F6EFE3','#FFFFFF'].includes(c.wrapCol)&&c.pattern==='none',
+ onSet(){},
+ rules(c,add){
+  if(c.badges.includes('zucker')&&(c.topping==='schoko'||c.topping==='joghurt'||c.base==='schoko'))add(-8,'warn','«Ohne Zuckerzusatz» und gleichzeitig Schoko oder Joghurt? Das glaubt Ihnen niemand.');
+  if(c.badges.includes('protein')&&c.base!=='nuss')add(-4,'idea','«Proteinreich» passt am besten zu Nüssen und Samen als Hauptzutat.');
+ },
+ voice(c){if(c.form==='bites')return 'Kleine Bites zum Teilen, super Idee.';if(c.window==='ja')return 'Ich sehe sofort, was drin ist. Das gefällt mir.';if(c.wrap==='papier')return 'Papier statt Plastik, endlich.';return null},
+ render
+});
+})();
+/* ================= Produkt 5: Sonnencreme ================= */
+(()=>{
+const BAD=[{id:'wasser',em:'💧',name:'Wasserfest',t:'WASSER-\nFEST',tags:['sport']},{id:'riff',em:'🐠',name:'Riffreundlich',t:'RIFF-\nFREUNDL.',tags:['eco','natural']},{id:'kinder',em:'🧒',name:'Für Kinder',t:'FÜR\nKINDER',tags:['health']},{id:'parfum',em:'🌸',name:'Ohne Parfum',t:'OHNE\nPARFUM',tags:['health']},{id:'derma',em:'🩺',name:'Hautarzt getestet',t:'DERMA\nGETESTET',tags:['health','premium']},{id:'vegan',em:'🥕',name:'Vegan',t:'VEGAN',tags:['eco']}];
+const SZ={'50':.8,'100':.92,'200':1.04};
+const GEO={
+ tube:{body:'M34,52 L166,52 L150,300 Q148,318 132,320 L68,320 Q52,318 50,300 Z',cap:'M58,320 L142,320 L142,392 Q142,404 128,404 L72,404 Q58,404 58,392 Z',top:[[34,36,132,18]],lab:[90,290],x:[44,156],cx:100},
+ spray:{body:'M54,150 Q54,130 74,128 L126,128 Q146,130 146,150 L146,392 Q146,404 132,404 L68,404 Q54,404 54,392 Z',cap:'M62,128 L62,92 Q62,64 100,64 Q138,64 138,92 L138,128 Z',lab:[170,380],x:[54,146],cx:100},
+ stick:{body:'M70,150 L130,150 L130,394 Q130,404 120,404 L80,404 Q70,404 70,394 Z',cap:'M66,152 L66,96 Q66,84 78,84 L122,84 Q134,84 134,96 L134,152 Z',lab:[176,390],x:[70,130],cx:100},
+ pumpe:{body:'M46,170 Q46,150 70,148 L130,148 Q154,150 154,170 L154,392 Q154,404 140,404 L60,404 Q46,404 46,392 Z',cap:'M82,148 L82,122 L118,122 L118,148 Z',lab:[184,386],x:[46,154],cx:100}
+};
+function render(c,o={}){
+ const id='u'+(++UID), g=GEO[c.form], sz=SZ[c.size], col=c.mainCol, cap=c.capCol;
+ const [x0,x1]=g.x, w=x1-x0, cx=g.cx; const tx=ink(col);
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 420" class="${o.cls||''}" preserveAspectRatio="xMidYMax meet"><defs>
+ <clipPath id="${id}c"><path d="${g.body}"/></clipPath>
+ <linearGradient id="${id}cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".2" stop-color="#000" stop-opacity=".04"/><stop offset=".32" stop-color="#fff" stop-opacity="${c.material==='plastik'?.4:.18}"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="${id}alu" x1="0" x2="1"><stop offset="0" stop-color="#8c969b"/><stop offset=".3" stop-color="#eef2f3"/><stop offset=".55" stop-color="#b9c2c6"/><stop offset=".75" stop-color="#f4f7f8"/><stop offset="1" stop-color="#7d878c"/></linearGradient>
+ <pattern id="${id}sp" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="2" r=".7" fill="#000" opacity=".12"/><circle cx="5" cy="5" r=".6" fill="#fff" opacity=".25"/></pattern>
+ ${patternDef(id+'p',col,c.pattern)}</defs><g transform="translate(${100-100*sz},${420-420*sz}) scale(${sz})">`;
+ s+=`<ellipse cx="100" cy="410" rx="${w/2+8}" ry="6" fill="#000" opacity=".18"/>`;
+ const capEl=(d)=>`<path d="${d}" fill="${cap}"/><path d="${d}" fill="url(#${id}cyl)"/>`;
+ if(c.form==='spray'){s+=capEl(g.cap)+`<rect x="92" y="52" width="16" height="14" rx="3" fill="${shade(cap,-.25)}"/><circle cx="108" cy="58" r="2" fill="#222"/>`}
+ if(c.form==='pumpe'){s+=capEl(g.cap)+`<rect x="76" y="104" width="48" height="20" rx="4" fill="${cap}"/><path d="M118,108 L150,108 Q156,108 156,114 L156,118 L118,118 Z" fill="${shade(cap,-.15)}"/><rect x="92" y="96" width="16" height="10" fill="${shade(cap,-.2)}"/>`}
+ if(c.form==='stick')s+=capEl(g.cap)+`<rect x="66" y="144" width="68" height="6" fill="${shade(cap,-.25)}"/>`;
+ // Körper
+ s+=`<path d="${g.body}" fill="${c.material==='alu'?`url(#${id}alu)`:col}"/>`;
+ s+=`<g clip-path="url(#${id}c)">`;
+ if(c.material==='alu') s+=`<rect x="0" y="${g.lab[0]-10}" width="200" height="${g.lab[1]-g.lab[0]+20}" fill="${col}"/>`;
+ if(c.pattern!=='none') s+=`<rect x="0" y="${c.material==='alu'?g.lab[0]-10:0}" width="200" height="${c.material==='alu'?g.lab[1]-g.lab[0]+20:420}" fill="url(#${id}p)" opacity=".85"/>`;
+ if(c.material==='recycling'||c.material==='zucker') s+=`<rect width="200" height="420" fill="url(#${id}sp)"/>`;
+ // Inhalt
+ const [ly0,ly1]=g.lab, m=(ly0+ly1)/2, narrow=w<80;
+ const lsf=c.lsf==='50k'?'50+':c.lsf;
+ // LSF-Kreis
+ const lr=narrow?18:24, ly=c.form==='tube'?ly0+40:ly0+lr+6;
+ s+=`<circle cx="${cx}" cy="${ly}" r="${lr}" fill="${c.lsf==='50k'?'#FF727F':'#F9B035'}" stroke="#fff" stroke-width="2.5"/><text x="${cx}" y="${ly-lr*.18}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="${lr*.36}" fill="#173C43">LSF</text><text x="${cx}" y="${ly+lr*.48}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="${lr*(lsf.length>2?.62:.72)}" fill="#173C43">${lsf}</text>`;
+ const hasLogo=c.logo!=='none', sl=sloganOf(c);
+ let ny=ly+lr+(hasLogo?52:28);
+ if(hasLogo) s+=logoSVG(c.logo,cx,ny-34,narrow?.8:1,tx);
+ const bt=brandText(c,cx,ny,w*.84,narrow?18:28,tx); s+=bt.svg;
+ if(sl) s+=`<text x="${cx}" y="${ny+12}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="600" font-size="${Math.min(8.5,w*.85/(sl.length*.5)).toFixed(1)}" fill="${tx}" opacity=".85">${esc(sl)}</text>`;
+ s+=`<text x="${cx}" y="${ny+(sl?24:14)}" text-anchor="middle" font-family="Roboto,Arial" font-size="${narrow?5.4:7}" fill="${tx}" opacity=".7">${c.form==='spray'?'Sonnenspray':c.form==='stick'?'Sonnenstick':'Sonnencreme'} · ${c.size} ml</text>`;
+ s+=badgeRow(c.badges,BAD,cx,Math.min(ly1-16,ny+(sl?52:42)),narrow?10:12,narrow?22:27);
+ if(c.extras.includes('uv')) s+=`<circle cx="${x1-14}" cy="${ly0+6}" r="7" fill="#7B5CC9"/><text x="${x1-14}" y="${ly0+8.5}" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="5.5" fill="#fff">UV</text>`;
+ if(c.extras.includes('app')) s+=qrSVG(x0+6,ly1-24,.85);
+ if(c.material==='zucker') s+=logoSVG('blatt',x1-14,ly1-12,.45,tx);
+ if(c.form==='tube') s+=`<rect x="0" y="52" width="200" height="12" fill="#000" opacity=".08"/>`;
+ s+=`</g><path d="${g.body}" fill="url(#${id}cyl)"/><path d="${g.body}" fill="none" stroke="#000" stroke-opacity=".18"/>`;
+ // Glanzstreifen
+ s+=`<g clip-path="url(#${id}c)"><rect x="${x0+w*.15}" y="0" width="${w*.06}" height="420" fill="#fff" opacity="${c.material==='plastik'?.45:c.material==='alu'?.5:.18}"/></g>`;
+ if(c.form==='tube'){s+=`<rect x="34" y="36" width="132" height="18" fill="${col}"/><rect x="34" y="36" width="132" height="18" fill="url(#${id}cyl)"/>`;for(let x=38;x<164;x+=5)s+=`<line x1="${x}" y1="38" x2="${x}" y2="52" stroke="#000" stroke-opacity=".12"/>`;s+=capEl(g.cap)+`<rect x="58" y="320" width="84" height="8" fill="${shade(cap,-.2)}"/>`;}
+ if(c.form==='spray')s+=`<rect x="54" y="124" width="92" height="8" rx="2" fill="${shade(cap,-.2)}"/>`;
+ return s+`</g></svg>`;
+}
+PRODUCTS.push({
+ id:'sonne',em:'🧴',title:'Sonnencreme',sub:'Tube, Spray, Stick',brand:'Aarsun',noun:'Sonnencreme',
+ shelf:{cls:'blue',lead:'Eine Kundin steht in der Drogerie vor dem Sonnenschutz-Regal. Fällt «{n}» auf oder geht es unter?',slh:280,wide:false},
+ stage:{w:230,h:440}, thumb:'tall',
+ leads:{design:'Bei Sonnenschutz zählen Darreichungsform, Material und Grösse. Ein Spray wirkt ganz anders als eine Tube.',pack:'Die Verpackung muss den Lichtschutzfaktor sofort zeigen. Farbe, Muster und Hinweise machen den Rest.'},
+ tips:{design:'💡 Im Drogerieregal stehen fast nur Tuben und Sprays. Ein Stick oder eine Pumpflasche fällt auf.',extra:'💡 Sonnenschutz ist ein Vertrauensprodukt. Beratung und Zusatzleistungen wie ein UV-Sticker schaffen Sicherheit.'},
+ def:{name:'Aarsun',form:'tube',material:'plastik',size:'100',mainCol:'#FFFFFF',capCol:'#F9B035',pattern:'none',lsf:'30',badges:[],font:'std',logo:'none',slogan:'',sloganCustom:'',extras:[],advice:[],image:'none',amb:'none'},
+ groups:[
+  {way:'design',key:'form',label:'Darreichungsform',type:'opt',thumb:1,opts:[{id:'tube',name:'Tube'},{id:'spray',name:'Spray',tags:['sport','young']},{id:'stick',name:'Stick',tags:['sport','light']},{id:'pumpe',name:'Pumpflasche',tags:['premium','heavy']}]},
+  {way:'design',key:'material',label:'Material',type:'opt',opts:[{id:'plastik',name:'Kunststoff',sub:'glänzend, günstig',tags:['plastic','cheap']},{id:'recycling',name:'Recycling-Kunststoff',sub:'aus Altplastik',tags:['eco']},{id:'zucker',name:'Bio-Kunststoff',sub:'aus Zuckerrohr',tags:['eco','natural']},{id:'alu',name:'Aluminium',sub:'edel, rezyklierbar',tags:['premium','eco']}]},
+  {way:'design',key:'size',label:'Grösse',type:'opt',opts:[{id:'50',name:'50 ml',sub:'für die Tasche',tags:['light']},{id:'100',name:'100 ml'},{id:'200',name:'200 ml',sub:'Familiengrösse',tags:['cheap','heavy']}]},
+  {way:'pack',key:'lsf',label:'Lichtschutzfaktor',type:'opt',opts:[{id:'30',name:'LSF 30'},{id:'50',name:'LSF 50',tags:['health']},{id:'50k',name:'LSF 50+ Kinder',tags:['health']}]},
+  {way:'pack',key:'mainCol',label:'Farbe Verpackung',type:'sw',opts:cols(['weiss','creme','gelb','apricot','koralle','himmel','tuerkis','mint','tanne','navy','petrol','flieder','lila','schwarz'])},
+  {way:'pack',key:'capCol',label:'Farbe Deckel',type:'sw',opts:cols(['gelb','weiss','koralle','tuerkis','mint','navy','petrol','schwarz','gold','grau'])},
+  {way:'pack',key:'pattern',label:'Muster',type:'opt',opts:PATTERNS},
+  {way:'pack',key:'badges',label:'Hinweise auf der Verpackung',type:'multi',opts:BAD,max:4,over:3,hint:'Tipp: Der Lichtschutzfaktor ist das Wichtigste. Hinweise dürfen ihn nicht verdrängen.'}
+ ],
+ slogans:['Sonne ja, Brand nein','Sommer an der Aare','Schutz, der bleibt','Sanft zur Haut','Ab in die Badi!','Für jeden Sonnentag'],
+ extras:[{id:'uv',em:'🟣',name:'UV-Sticker',sub:'wird lila, wenn nachcremen nötig',tags:['young','health']},{id:'app',em:'📱',name:'UV-App',sub:'erinnert ans Nachcremen',tags:['tech','young']},{id:'refill',em:'🔁',name:'Nachfüllbeutel',sub:'spart 70 % Plastik',tags:['eco']},{id:'spender',em:'🏊',name:'Gratis-Spender in der Badi',sub:'Badi Aarau Schachen',tags:['local','young']},{id:'mini',em:'🎁',name:'Mini-Tube gratis',sub:'für die Hosentasche',tags:[]},{id:'spende',em:'🤝',name:'1 Franken pro Tube',sub:'für Hautkrebs-Vorsorge',tags:['health']}],
+ advice:[{id:'apotheke',em:'⚕️',name:'Hautberatung in der Apotheke',sub:'Hauttyp bestimmen',tags:['health','premium']},{id:'badi',em:'🏖️',name:'Infostand in der Badi',sub:'mit Gratismustern',tags:['young','local']},{id:'chat',em:'💬',name:'Fragen per Chat',sub:'Antwort in einer Stunde',tags:['young']},{id:'schule',em:'🎓',name:'Sonnenschutz-Lektion an Schulen',sub:'für Kinder und Jugendliche',tags:['health']},{id:'video',em:'🎥',name:'Erklärvideo',sub:'richtig eincremen in 60 Sekunden',tags:['young']}],
+ amb:[{id:'none',name:'Niemand'},{id:'schwimm',name:'Schwimmerin vom SV Aarefisch',fit:['sport','gesund']},{id:'kinderarzt',name:'Kinderärztin aus Aarau',fit:['gesund','natur']},{id:'surfer',name:'Riversurfer aus Aarau',fit:['jung','sport']},{id:'kosmetik',name:'Naturkosmetikerin aus dem Jura',fit:['natur','premium']}],
+ missions:[
+  {id:'familie',em:'👨‍👩‍👧',name:'Familien mit kleinen Kindern',txt:'Eltern, die ihre Kinder sicher schützen wollen. Wichtig sind hoher Schutz, Hautverträglichkeit und eine grosse Packung.',images:['gesund','natur'],want:{lsf:['50k','50'],badges:['kinder','parfum','derma'],size:['200'],form:['pumpe','tube']},avoid:{}},
+  {id:'outdoor',em:'🧗',name:'Sport und Outdoor',txt:'Velofahrerinnen, Wanderer und Kletterinnen. Der Schutz muss Schweiss aushalten und schnell aufgetragen sein.',images:['sport','gesund'],want:{form:['spray','stick'],badges:['wasser'],size:['50','100']},avoid:{heavy:'ist im Rucksack zu schwer.'}},
+  {id:'badi',em:'🏊',name:'Jugendliche in der Badi',txt:'Sommer mit Freunden in der Badi Aarau. Es soll günstig sein, Spass machen und schnell gehen.',images:['jung','sport'],want:{form:['spray','tube'],size:['100','50'],extras:['uv','spender','app']},avoid:{}},
+  {id:'natur',em:'🌿',name:'Naturkosmetik-Kundschaft',txt:'Kundschaft, die auf Inhaltsstoffe, Umwelt und Verpackung achtet. Sie liest jedes Etikett.',images:['natur','gesund'],want:{material:['recycling','zucker','alu'],badges:['riff','vegan'],extras:['refill']},avoid:{plastic:'wirkt für Naturkosmetik-Kundschaft wenig glaubwürdig.'}}
+ ],
+ comps:[
+  {name:'SunCare',form:'tube',mainCol:'#FFFFFF',capCol:'#F9B035',lsf:'30',font:'std',logo:'sonne',price:'12.90'},
+  {name:'AquaSpray',form:'spray',mainCol:'#33C6D3',capCol:'#FFFFFF',lsf:'50',pattern:'wave',font:'cond',badges:['wasser'],price:'18.50'},
+  {name:'Kids',form:'tube',size:'200',mainCol:'#FF727F',capCol:'#F9B035',lsf:'50k',font:'round',pattern:'dots',badges:['kinder'],price:'16.90'},
+  {name:'Pure',form:'pumpe',material:'recycling',mainCol:'#F6EFE3',capCol:'#C9A24A',lsf:'50',font:'serif',logo:'blatt',badges:['riff'],price:'24.90'},
+  {name:'Solar',form:'tube',mainCol:'#F9B035',capCol:'#1E2F5C',lsf:'30',font:'std',price:'9.90'}
+ ],
+ sim:[['form',1.2],['mainCol',1.6,1],['capCol',.5,1],['pattern',.5],['font',.3]],
+ dull:c=>['#FFFFFF','#F6EFE3'].includes(c.mainCol)&&c.pattern==='none',
+ onSet(){},
+ rules(c,add){
+  if(c.badges.includes('kinder')&&c.lsf==='30')add(-8,'warn','«Für Kinder» mit nur LSF 30? Für Kinderhaut empfehlen Fachleute einen höheren Schutz.');
+  if(c.image==='premium'&&c.size==='200')add(-4,'idea','Die Familiengrösse wirkt eher günstig als edel.');
+ },
+ voice(c){if(c.form==='stick')return 'Ein Stick! Den kann ich beim Velofahren schnell auftragen.';if(c.lsf==='50k')return 'LSF 50+ für Kinder, da greife ich zu.';if(c.extras.includes('uv'))return 'Der UV-Sticker ist genial, dann vergesse ich das Nachcremen nicht.';return null},
+ render
+});
+})();
+/* ================= Ablauf und Auswertung ================= */
+const PTAB={id:'price',ti:'💰',name:'Preis'};
+const WAYS=[{id:'design',ti:'✏️',name:'Design'},{id:'pack',ti:'🎁',name:'Verpackung'},{id:'brand',ti:'🏷️',name:'Marke und Logo'},{id:'extra',ti:'➕',name:'Zusatzleistungen'},{id:'advice',ti:'💬',name:'Beratung'},{id:'image',ti:'✨',name:'Image'}];
+const LEADS={design:'Design ist die Gestaltung von Form, Material und Farbe. Das Erste, was die Kundschaft wahrnimmt.',pack:'Die Verpackung schützt, informiert und wirbt.',brand:'Name, Schrift, Logo und Slogan sorgen dafür, dass man «{n}» auf einen Blick wiedererkennt.',extra:'Zusatzleistungen sind Dienstleistungen rund um das Produkt. Sie schaffen einen Zusatznutzen, den die Konkurrenz nicht hat.',advice:'Wie erfährt die Kundschaft mehr über das Produkt? Beratung und persönlicher Kontakt schaffen Vertrauen.',image:'Das Image ist der Ruf, den ein Produkt hat. Welches Gefühl soll «{n}» auslösen?'};
+
+const PRICE={
+ eistee:{min:.8,max:5,step:.1,def:1.9,dec:2,prem:2.8,cheap:1.2,m:{jung:[.9,2],sport:[1.5,3],bio:[2.2,4.5],cafe:[3,5]}},
+ sneaker:{min:39,max:249,step:5,def:99,dec:0,prem:150,cheap:60,m:{street:[49,110],lauf:[110,200],eco:[100,190],office:[110,220]}},
+ kopf:{min:19,max:399,step:5,def:79,dec:0,prem:180,cheap:40,m:{oev:[29,120],sport:[49,150],music:[149,399],eco:[99,250]}},
+ riegel:{min:.6,max:4.5,step:.1,def:1.5,dec:2,prem:2.5,cheap:1,m:{pause:[.8,1.8],sport:[2,3.5],bio:[1.8,3.2],office:[1.5,3.5]}},
+ sonne:{min:6,max:39,step:.5,def:14.9,dec:2,prem:22,cheap:9,m:{familie:[12,28],outdoor:[12,25],badi:[6,14],natur:[16,35]}}
+};
+const fmtP=(p,v)=>{const d=PRICE[p.id].dec;return d?Number(v).toFixed(2):String(Math.round(v))};
+const KEY='produkt-baukasten-v2';
+let S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}})()||{cur:null,data:{}};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const P=()=>PRODUCTS.find(p=>p.id===S.cur)||PRODUCTS[0];
+function D(){const p=P();if(!S.data[p.id])S.data[p.id]={mission:null,cfg:JSON.parse(JSON.stringify(p.def)),why:'',tab:'design'};const d=S.data[p.id];if(d.cfg.price==null)d.cfg.price=PRICE[p.id].def;return d}
+const full=(p,c)=>Object.assign(JSON.parse(JSON.stringify(p.def)),c);
+
+/* Alle Gruppen eines Produkts, inkl. gemeinsame */
+function groups(p){
+ return [...p.groups,
+  {way:'brand',key:'name',label:'Markenname',type:'text'},
+  {way:'brand',key:'font',label:'Schrift',type:'font',opts:FONTS},
+  {way:'brand',key:'logo',label:'Logo',type:'logo',opts:LOGOS},
+  {way:'brand',key:'slogan',label:'Slogan',type:'slogan',opts:[{id:'',name:'Ohne'},...p.slogans.map(s=>({id:s,name:'«'+s+'»'})),{id:'eigen',name:'✍️ Eigener Slogan'}]},
+  {way:'extra',key:'extras',label:'Wählen Sie eine oder mehrere',type:'multi',wide:1,opts:p.extras},
+  {way:'advice',key:'advice',label:'Wie lernt die Kundschaft «{n}» kennen?',type:'multi',wide:1,opts:p.advice},
+  {way:'image',key:'image',label:'Welches Gefühl soll «{n}» auslösen?',type:'single',wide:1,opts:IMAGES},
+  {way:'image',key:'amb',label:'Botschafterin oder Botschafter',type:'opt',opts:p.amb,hint:'Eine bekannte Person überträgt ihr Image auf das Produkt. Fachleute nennen das Imagetransfer.'}];
+}
+const visible=(g,c)=>!g.show||g.show(c);
+function usedWays(p,c){const u={};WAYS.forEach(w=>u[w.id]=false);
+ groups(p).forEach(g=>{if(!visible(g,c))return;const v=c[g.key],d=p.def[g.key];
+  let ch=Array.isArray(v)?v.length>0:(g.key==='slogan'?!!sloganOf(c).trim():v!==d);
+  if(g.key==='name'||g.key==='amb')ch=false;
+  if(ch)u[g.way]=true});
+ return u;}
+function chosen(p,c){const r=[];groups(p).forEach(g=>{if(!g.opts||!visible(g,c))return;const v=c[g.key];
+ (Array.isArray(v)?v:[v]).forEach(x=>{const o=g.opts.find(o=>o.id===x);if(o)r.push({g,o})})});return r}
+function standout(p,c){
+ const W=p.sim.reduce((a,s)=>a+s[1],0); let mx=0;
+ p.comps.forEach(k0=>{const k=full(p,k0);let sim=0;p.sim.forEach(([key,w,col])=>{if(col?sameColor(c[key],k[key]):c[key]===k[key])sim+=w});mx=Math.max(mx,sim/W)});
+ let sc=100-mx*82;
+ if(p.dull(c))sc-=16;
+ if(c.logo!=='none')sc+=6; if(c.font!=='std')sc+=5;
+ const pk=p.groups.find(g=>g.opts===PATTERNS); if(pk&&visible(pk,c)&&c[pk.key]!=='none')sc+=6;
+ const bg=p.groups.find(g=>g.key==='badges'); if(bg){const n=c.badges.length;if(n>=1&&n<=2)sc+=4;if(n>3)sc-=8}
+ return Math.max(5,Math.min(100,Math.round(sc)));
+}
+function evaluate(){
+ const p=P(),d=D(),c=d.cfg,M=p.missions.find(m=>m.id===d.mission)||p.missions[0],fb=[];
+ const used=usedWays(p,c),nUsed=Object.values(used).filter(Boolean).length;
+ let st=66; const add=(v,type,txt)=>{st+=v;if(txt)fb.push({type,txt})};
+ const ch=chosen(p,c).filter(x=>x.g.key!=='image'&&x.g.key!=='amb');
+ const imgName=(IMAGES.find(i=>i.id===c.image)||{}).name;
+ if(c.image==='none')add(-12,'idea','Sie haben noch kein Image gewählt. Ohne klares Image wirken die anderen Entscheide beliebig.');
+ else{
+  const want=IMG_WANT[c.image],con=IMG_CONFLICT[c.image];
+  const fits=ch.filter(x=>(x.o.tags||[]).some(t=>want.includes(t)));
+  const bads=ch.filter(x=>(x.o.tags||[]).some(t=>con.includes(t)));
+  bads.slice(0,3).forEach(x=>{const t=x.o.tags.find(t=>con.includes(t));add(-11,'warn',`${x.g.label.replace('{n}',c.name)} «${x.o.name.replace(/«|»/g,'')}» ${TAGWHY[t]}. Das passt nicht zu Ihrem Image «${imgName}».`)});
+  if(fits.length>=3)add(14,'ok',`${list(fits.slice(0,3).map(x=>'«'+x.o.name.replace(/«|»/g,'')+'»'))} erzählen dieselbe Geschichte wie Ihr Image «${imgName}».`);
+  else if(fits.length>=1)add(4,'idea',`Ihr Image ist «${imgName}». Bis jetzt passt erst ${list(fits.map(x=>'«'+x.o.name.replace(/«|»/g,'')+'»'))} dazu. Wählen Sie weitere Bausteine, die das Gefühl verstärken.`);
+  else add(-8,'idea',`Noch nichts an Ihrem Produkt zeigt das Image «${imgName}». Wählen Sie Material, Farben, Hinweise oder Zusatzleistungen, die dazu passen.`);
+  if(c.image==='jung'&&p.dull(c))add(-8,'idea','Für ein junges, verspieltes Image wirkt Ihr Produkt sehr brav. Trauen Sie sich Farbe und Muster.');
+  if(c.amb!=='none'){const a=p.amb.find(a=>a.id===c.amb);if(a.fit.includes(c.image))add(6,'ok',`${a.name} passt zum Image und macht es glaubwürdig.`);else add(-6,'warn',`${a.name} passt nicht recht zum Image «${imgName}».`)}
+ }
+ groups(p).forEach(g=>{if(g.over&&c[g.key].length>g.over)add(-8,'warn',`Mehr als ${g.over} Hinweise wirken überladen. Die Kundschaft liest in der Regel nur einen oder zwei.`)});
+ p.rules&&p.rules(c,add);
+ // Preis
+ const K=PRICE[p.id],pr=+c.price,prem=ch.filter(x=>(x.o.tags||[]).includes('premium'));
+ if(c.image==='premium'&&pr<K.prem)add(-10,'warn',`Ein edles Image für nur Fr. ${fmtP(p,pr)}? Ein sehr tiefer Preis lässt an der Qualität zweifeln. Edle Produkte kosten im Regal ab etwa Fr. ${fmtP(p,K.prem)}.`);
+ if(pr<=K.cheap&&prem.length>=2)add(-8,'warn',`${list(prem.slice(0,2).map(x=>'«'+x.o.name.replace(/«|»/g,'')+'»'))} sind teuer in der Herstellung. Für Fr. ${fmtP(p,pr)} lohnt sich das kaum.`);
+ if(c.image==='jung'&&pr>=K.prem)add(-6,'idea',`Jung und verspielt, aber Fr. ${fmtP(p,pr)}? Junge Leute haben meist ein kleines Budget.`);
+ // Mission
+ let hit=0,tot=0;const miss=[];
+ const MR=K.m[M.id]; tot++; if(pr>=MR[0]&&pr<=MR[1])hit++; else{
+  add(-6,'warn',pr>MR[1]?`Mit Fr. ${fmtP(p,pr)} ist «${c.name}» für die Zielgruppe «${M.name}» zu teuer. Passend wären etwa Fr. ${fmtP(p,MR[0])} bis ${fmtP(p,MR[1])}.`:`Mit Fr. ${fmtP(p,pr)} verschenken Sie Geld. Die Zielgruppe «${M.name}» würde mehr bezahlen, und ein sehr tiefer Preis kann billig wirken. Passend wären etwa Fr. ${fmtP(p,MR[0])} bis ${fmtP(p,MR[1])}.`)}
+ const imgOk=M.images.includes(c.image); tot++; if(imgOk)hit++; else miss.push('«Image» ('+M.images.map(i=>IMAGES.find(x=>x.id===i).name).join(' oder ')+')');
+ Object.entries(M.want).forEach(([k,vals])=>{const g=groups(p).find(g=>g.key===k);tot++;const v=c[k];const ok=Array.isArray(v)?v.some(x=>vals.includes(x)):vals.includes(v);
+  if(ok)hit++;else miss.push(`«${g.label.replace(/ «\{n\}»/,'').replace('{n}','').replace('Wählen Sie eine oder mehrere',WAYS.find(w=>w.id===g.way).name).replace(/^Wie lernt die Kundschaft.*$/,'Beratung')}» (${vals.map(x=>(g.opts.find(o=>o.id===x)||{name:x}).name).slice(0,3).join(' oder ')})`)});
+ let avoidHit=0;Object.entries(M.avoid||{}).forEach(([t,txt])=>{const x=ch.find(x=>(x.o.tags||[]).includes(t));if(x&&++avoidHit)add(-8,'warn',`${x.g.label} «${x.o.name.replace(/«|»/g,'')}» ${txt}`)});
+ const mfit=hit/tot; st+=Math.round((mfit-.5)*30);
+ if(mfit>=.75&&imgOk&&!avoidHit)fb.unshift({type:'ok',txt:`Mission erfüllt: Ihr Produkt passt gut zur Zielgruppe «${M.name}».`});
+ else if(miss.length)fb.unshift({type:'idea',txt:`Zielgruppe «${M.name}»: Es fehlt noch: ${list(miss.slice(0,2))}.`});
+ else fb.unshift({type:'idea',txt:`Zielgruppe «${M.name}»: Fast geschafft. Ein Entscheid passt aber nicht zur Zielgruppe, siehe unten.`});
+ const ideas={design:'Design: Hier ist noch alles Standard. Form, Material und Farbe fallen im Regal als Erstes auf.',pack:'Verpackung: Noch alles Standard. Hier steckt viel Potenzial.',brand:`Marke und Logo: Ohne Logo, eigene Schrift oder Slogan erkennt man «${c.name}» schwer wieder.`,extra:'Zusatzleistungen: Noch keine gewählt. Ein Zusatznutzen kann den Ausschlag geben.',advice:'Beratung: Wie lernt die Kundschaft das Produkt kennen? Persönlicher Kontakt wirkt bei neuen Produkten stark.',image:'Image: Legen Sie fest, welches Gefühl das Produkt auslösen soll.'};
+ Object.entries(used).forEach(([k,v])=>{if(!v&&k!=='image')fb.push({type:'idea',txt:ideas[k]})});
+ const so=standout(p,c);
+ if(so>=75)fb.splice(1,0,{type:'ok',txt:'Im Regal sticht Ihr Produkt heraus. Es unterscheidet sich deutlich von der Konkurrenz.'});
+ else if(so<45)fb.splice(1,0,{type:'warn',txt:'Im Regal geht Ihr Produkt unter. Es gleicht einem Konkurrenzprodukt zu stark. Ändern Sie Form, Farbe oder Muster.'});
+ const diff=Math.round(nUsed/6*100); st=Math.max(5,Math.min(100,Math.round(st)));
+ const total=diff*.34+so*.3+st*.36; const stars=Math.max(1,Math.min(5,Math.round(total/20)));
+ return {used,nUsed,diff,so,st,stars,fb,mfit:imgOk&&!avoidHit?mfit:Math.min(mfit,.7),M,imgOk};
+}
+function voices(R,c){
+ const p=P(),v=[]; const ppl=[['👩','Lea, 17'],['🧔','Marco, 42'],['👵','Frau Brunner, 68'],['🧑‍🦱','Noah, 19'],['👩‍🦰','Sina, 25'],['👨‍🦳','Herr Keller, 55']];
+ if(R.so>=75)v.push('Das ist mir sofort ins Auge gesprungen!');else if(R.so<45)v.push('Welches war jetzt das neue? Die sehen alle gleich aus.');else v.push('Hübsch, aber ich musste zweimal hinschauen.');
+ const pv=p.voice&&p.voice(c); if(pv)v.push(pv);
+ if(R.imgOk&&R.mfit>=.75)v.push('Das ist genau für Leute wie mich gemacht.');else if(c.image!=='none')v.push('Irgendwie spricht mich das nicht richtig an.');
+ if(c.image==='none')v.push('Ich weiss nicht recht, für wen das gedacht ist.');
+ if(c.advice.length)v.push('Die Beratung hat mich überzeugt.');
+ if(c.extras.length)v.push('Der Zusatzservice ist ein echtes Plus.');
+ return v.slice(0,3).map((t,i)=>({t,a:ppl[(i+c.name.length)%ppl.length]}));
+}
+
+/* ---------- UI ---------- */
+const optBtn=(on,html,attrs='',cls='')=>`<button class="opt ${cls} ${on?'on':''}" ${attrs}>${html}</button>`;
+function thumb(p,c,over){return p.render(full(p,Object.assign({},c,{badges:[],extras:[],slogan:'',logo:'none'},over)),{nobox:1})}
+function setView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));document.querySelectorAll('#steps button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='shelf')renderShelf();if(v==='card')renderCard();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-v],[data-go]').forEach(b=>b.onclick=()=>setView(b.dataset.v||b.dataset.go));
+$('#toShelf').onclick=()=>setView('shelf');
+function renderTabs(){const p=P(),d=D(),u=usedWays(p,d.cfg);
+ $('#tabs').innerHTML=WAYS.map(w=>`<button data-t="${w.id}" class="${d.tab===w.id?'on':''} ${u[w.id]?'used':''}"><span class="dot"></span><span class="ti">${w.ti}</span>${w.name}</button>`).join('')+`<button data-t="price" class="${d.tab==='price'?'on':''} used"><span class="ti">💰</span>Preis</button>`;
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{D().tab=b.dataset.t;save();renderTabs();renderBody()});}
+function renderBody(){
+ const p=P(),d=D(),c=d.cfg; const N=s=>s.replace(/\{n\}/g,esc(c.name));
+ if(d.tab==='price'){renderPrice();return}
+ const w=WAYS.find(x=>x.id===d.tab);
+ let h=`<h3>${w.ti} ${w.name}</h3><p class="lead">${N((p.leads&&p.leads[w.id])||LEADS[w.id])}</p>`;
+ groups(p).filter(g=>g.way===w.id&&visible(g,c)).forEach(g=>{
+  const L=N(g.label);
+  if(g.type==='text'){h+=`<div class="grp"><label for="nm">${L}</label><input type="text" id="nm" maxlength="14" value="${esc(c.name)}"></div>`;return}
+  let o='';
+  if(g.type==='sw')o=g.opts.map(x=>`<button class="sw ${c[g.key]===x.id?'on':''}" title="${esc(x.name)}" aria-label="${esc(x.name)}" style="background:${x.c}" data-k="${g.key}" data-val="${x.id}"></button>`).join('');
+  else if(g.type==='font')o=g.opts.map(f=>optBtn(c.font===f.id,`<span style="font-family:${f.f.replace(/"/g,"'")};font-weight:${f.w};font-size:20px">${f.id==='cond'?esc(c.name.toUpperCase()):esc(c.name)}</span><small>${f.name}</small>`,`data-k="font" data-val="${f.id}"`)).join('');
+  else if(g.type==='logo')o=g.opts.map(l=>optBtn(c.logo===l.id,(l.id==='none'?'<span class="em">⦸</span>':`<svg viewBox="-20 -20 40 40" style="width:36px;height:36px">${logoSVG(l.id,0,0,1,'#277077')}</svg>`)+`<small>${l.name}</small>`,`data-k="logo" data-val="${l.id}"`)).join('');
+  else if(g.type==='slogan')o=g.opts.map(s=>optBtn(c.slogan===s.id,esc(s.name),`data-k="slogan" data-val="${esc(s.id)}"`)).join('')+(c.slogan==='eigen'?`<input type="text" id="sl" maxlength="28" placeholder="Ihr Slogan, höchstens 28 Zeichen" value="${esc(c.sloganCustom)}" style="margin-top:8px">`:'');
+  else if(g.type==='multi')o=g.opts.map(x=>optBtn(c[g.key].includes(x.id),g.wide?`<span class="em">${x.em}</span><span><b>${x.name}</b><small>${x.sub||''}</small></span>`:`<span class="em">${x.em}</span>${x.name}`,`data-arr="${g.key}" data-val="${x.id}"`,g.wide?'wide':'')).join('');
+  else if(g.type==='single')o=g.opts.map(x=>optBtn(c[g.key]===x.id,`<span class="em">${x.em}</span><span><b>${x.name}</b><small>${x.sub||''}</small></span>`,`data-k="${g.key}" data-val="${x.id}"`,'wide')).join('');
+  else o=g.opts.map(x=>{const dis=g.dis&&g.dis(c,x);return optBtn(c[g.key]===x.id,(g.thumb?thumb(p,c,{[g.key]:x.id}):'')+(g.thumb?x.name:`<b>${x.name}</b>${x.sub?`<small>${x.sub}</small>`:''}`),`data-k="${g.key}" data-val="${x.id}" ${dis?'disabled':''}`,g.thumb&&p.thumb==='wide'?'tw':'')}).join('');
+  h+=`<div class="grp"><span class="gl">${L}</span><div class="opts">${o}</div>${g.hint?`<p class="hint">${g.hint}</p>`:''}</div>`;
+ });
+ if(p.tips&&p.tips[w.id])h+=`<div class="tip">${p.tips[w.id]}</div>`;
+ $('#tabbody').innerHTML=h;
+ $('#tabbody').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{if(b.disabled)return;set(b.dataset.k,b.dataset.val)});
+ $('#tabbody').querySelectorAll('[data-arr]').forEach(b=>b.onclick=()=>{const k=b.dataset.arr,a=D().cfg[k],v=b.dataset.val,i=a.indexOf(v),g=groups(P()).find(g=>g.key===k);if(i>=0)a.splice(i,1);else{if(g.max&&a.length>=g.max){toast(`Mehr als ${g.max} passen wirklich nicht drauf.`);return}a.push(v)}changed()});
+ const nm=$('#nm');if(nm)nm.oninput=()=>{D().cfg.name=nm.value||P().brand;changed(true)};
+ const sl=$('#sl');if(sl)sl.oninput=()=>{D().cfg.sloganCustom=sl.value;changed(true)};
+}
+function renderPrice(){
+ const p=P(),c=D().cfg,K=PRICE[p.id],cp=p.comps.map(k=>+k.price);
+ let h=`<h3>💰 Preis</h3><p class="lead">Der Preis gehört nicht zur Produktpolitik, sondern zur Preispolitik, einem weiteren Instrument im Marketing-Mix. Beides muss aber zusammenpassen: Ein edles Produkt braucht einen Preis, der Qualität verspricht. Eine preisbewusste Zielgruppe braucht einen Preis, den sie bezahlen kann.</p>`;
+ h+=`<div class="grp"><span class="gl">Ihr Verkaufspreis</span><div class="pricebox"><span class="pv" id="pv">Fr. ${fmtP(p,c.price)}</span><input type="range" id="pr" min="${K.min}" max="${K.max}" step="${K.step}" value="${c.price}" aria-label="Verkaufspreis"><div class="pscale"><span>Fr. ${fmtP(p,K.min)}</span><span>Fr. ${fmtP(p,K.max)}</span></div></div></div>`;
+ h+=`<div class="grp"><span class="gl">So viel kostet die Konkurrenz im Regal</span><div class="opts">${p.comps.map(k=>`<span class="chipx" style="box-shadow:inset 0 0 0 1px var(--line)">${esc(k.name)}: Fr. ${k.price}</span>`).join('')}</div><p class="hint">Günstigstes Produkt Fr. ${fmtP(p,Math.min(...cp))}, teuerstes Fr. ${fmtP(p,Math.max(...cp))}.</p></div>`;
+ h+=`<div class="tip">💡 Überlegen Sie: Was ist Ihre Zielgruppe bereit zu zahlen? Und passt der Preis zu Material, Verpackung und Image, die Sie gewählt haben?</div>`;
+ $('#tabbody').innerHTML=h;
+ const r=$('#pr');r.oninput=()=>{D().cfg.price=+r.value;$('#pv').textContent='Fr. '+fmtP(p,r.value);save()};
+}
+function set(k,v){const c=D().cfg;c[k]=v;const msg=P().onSet&&P().onSet(c,k,v);if(msg)toast(msg);changed()}
+function changed(soft){save();renderStage(!soft);renderTabs();if(!soft)renderBody()}
+function renderStage(pop){
+ const p=P(),c=D().cfg,bw=$('#bw'); bw.style.setProperty('--sw',p.stage.w+'px');bw.style.setProperty('--sh',p.stage.h+'px');
+ bw.innerHTML=p.render(c);
+ if(pop){bw.classList.remove('pop');void bw.offsetWidth;bw.classList.add('pop');setTimeout(()=>bw.classList.remove('pop'),400)}
+ $('#deco').innerHTML=DECO[c.image]||'';
+ const u=usedWays(p,c),n=Object.values(u).filter(Boolean).length,r=16,C=2*Math.PI*r;
+ $('#ring').innerHTML=`<circle cx="20" cy="20" r="${r}" fill="none" stroke="#D8F5F3" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="#4AC195" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C*n/6} ${C}" transform="rotate(-90 20 20)" style="transition:stroke-dasharray .5s"/><text x="20" y="24.5" text-anchor="middle" font-family="Montserrat,Arial" font-weight="800" font-size="12" fill="#173C43">${n}</text>`;
+ $('#waysTxt').textContent=`${n} von 6 Wegen genutzt`;
+ const chips=[...c.extras.map(e=>p.extras.find(x=>x.id===e)),...c.advice.map(e=>p.advice.find(x=>x.id===e))].filter(Boolean);
+ if(c.amb!=='none')chips.push({em:'⭐',name:p.amb.find(a=>a.id===c.amb).name});
+ $('#extras').innerHTML=chips.map(x=>`<span class="chipx">${x.em} ${x.name}</span>`).join('');
+ $('#appTitle').textContent=`Produkt-Baukasten «${c.name}»`;
+}
+function renderShelf(){
+ const p=P(),R=evaluate(),c=D().cfg,pos=2;
+ const items=p.comps.map(k=>full(p,k)); items.splice(pos,0,Object.assign({},c,{mine:1}));
+ const sh=$('#shelf'); sh.className='shelf '+(p.shelf.cls||''); sh.style.setProperty('--slh',p.shelf.slh+'px');$('#shelfrow').style.height=p.shelf.wide?(p.shelf.slh+30)+'px':'';
+ $('#shelfLead').textContent=p.shelf.lead.replace('{n}',c.name);
+ $('#shelfrow').innerHTML=items.map((it,i)=>`<div class="slot ${it.mine?'mine':''} ${p.shelf.wide?'wide':''}" data-i="${i}">${p.render(it,{cls:'b'})}</div>`).join('');
+ $('#board').innerHTML=items.map(it=>`<span class="tag ${it.mine?'mine':''}">${it.mine?esc(c.name)+' · Fr. '+fmtP(p,c.price):'Fr. '+it.price}</span>`).join('');
+ const gz=$('#gaze');gz.style.opacity=0;const slots=[...document.querySelectorAll('.slot')];
+ const sc=items.map((it,i)=>it.mine?R.so:[38,52,48,44,40][i>pos?i-1:i]);
+ const order=[0,4,1,3,5,2];let step=0;const sr=sh.getBoundingClientRect();
+ const place=i=>{const r=slots[i].getBoundingClientRect();gz.style.left=(r.left-sr.left+r.width/2-35)+'px';gz.style.top=(r.top-sr.top+r.height*.6-35)+'px'};
+ clearInterval(window._gz);place(order[0]);setTimeout(()=>gz.style.opacity=1,300);
+ const best=sc.indexOf(Math.max(...sc));
+ window._gz=setInterval(()=>{step++;if(step<4)place(order[step%order.length]);else{place(best);clearInterval(window._gz);if(best===pos)slots[pos].animate([{transform:'scale(1)'},{transform:'scale(1.06)'},{transform:'scale(1)'}],{duration:600,iterations:2})}},700);
+ $('#stars').innerHTML=[1,2,3,4,5].map(()=>'<span>★</span>').join('');
+ ['m1','m2','m3'].forEach(id=>$('#'+id).style.width='0');
+ setTimeout(()=>{document.querySelectorAll('#stars span').forEach((s,i)=>setTimeout(()=>s.classList.toggle('on',i<R.stars),i*180));
+  [['m1',R.diff],['m2',R.so],['m3',R.st]].forEach(([id,v])=>{$('#'+id).style.width=v+'%';$('#'+id+'t').textContent=v+' / 100'});
+  if(R.stars>=4)setTimeout(confetti,900)},3000);
+ const A=[['🧭','Alle sechs Wege genutzt',R.nUsed===6],['🌟','Regalstar',R.so>=75],['🧩','Stimmiger Mix',R.st>=80],['🎯','Mission erfüllt',R.imgOk&&R.mfit>=.75]];
+ $('#achv').innerHTML=A.map(([e,t,on])=>`<span class="a ${on?'':'off'}">${e} ${t}</span>`).join('');
+ $('#voices').innerHTML=voices(R,c).map(v=>`<div class="voice"><div class="av">${v.a[0]}</div><div class="bub"><small>${v.a[1]}</small>${esc(v.t)}</div></div>`).join('');
+ const seen=new Set();$('#fb').innerHTML=R.fb.filter(f=>!seen.has(f.txt)&&seen.add(f.txt)).slice(0,7).map(f=>`<li class="${f.type}">${esc(f.txt)}</li>`).join('');
+}
+function summaryRows(){
+ const p=P(),c=D().cfg;
+ const rows=WAYS.map(w=>{const parts=[];groups(p).filter(g=>g.way===w.id&&visible(g,c)).forEach(g=>{
+  const v=c[g.key];const L=g.label.replace(/ «\{n\}»/,'').replace('{n}',c.name);
+  if(g.type==='text'){parts.push(`Name «${v}»`);return}
+  if(g.key==='slogan'){const s=sloganOf(c);parts.push(s?`Slogan «${s}»`:'ohne Slogan');return}
+  if(Array.isArray(v)){if(v.length)parts.push((w.id==='extra'||w.id==='advice'?'':L+': ')+v.map(x=>(g.opts.find(o=>o.id===x)||{}).name).join(', '));return}
+  if(g.key==='amb'&&v==='none')return;
+  if(g.key==='image'){parts.push((g.opts.find(o=>o.id===v)||{}).name||'');return}
+  if(g.key==='amb'){parts.push('Botschafter: '+(g.opts.find(o=>o.id===v)||{}).name);return}
+  const o=g.opts.find(o=>o.id===v);parts.push(`${L} ${o?o.name.replace(/«|»/g,''):colName(v)}`);
+ });return [w.name,parts.join(', ')||'keine']});
+ rows.push(['Preis','Fr. '+fmtP(p,c.price)]);return rows;
+}
+function renderCard(){
+ const p=P(),d=D(),R=evaluate();$('#cardPic').innerHTML=p.render(d.cfg);
+ $('#cardTitle').textContent=`«${d.cfg.name}» von Selin und Jonas`;$('#cardStars').textContent='★'.repeat(R.stars)+'☆'.repeat(5-R.stars);
+ $('#cardMission').textContent=`${p.title} · Zielgruppe: ${R.M.name} · ${R.nUsed} von 6 Wegen der Produktdifferenzierung genutzt`;
+ $('#six').innerHTML=summaryRows().map(([a,b])=>`<tr><td>${a}</td><td>${esc(b)}</td></tr>`).join('');
+ $('#why').value=d.why||'';$('#why').oninput=()=>{D().why=$('#why').value;save()};
+}
+$('#copy').onclick=async()=>{const p=P(),d=D(),R=evaluate();const t=`Produkt: ${p.title} «${d.cfg.name}»\nZielgruppe: ${R.M.name}\n`+summaryRows().map(([a,b])=>`${a}: ${b}`).join('\n')+`\n\nBegründung: ${d.why||'(noch keine Begründung)'}\n\nAuswertung im Regal-Test: ${R.stars} von 5 Sternen, ${R.nUsed} von 6 Wegen genutzt`;
+ try{await navigator.clipboard.writeText(t);toast('Text kopiert. Fügen Sie ihn in die Frage auf der nächsten Folie ein.')}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Text kopiert.')}catch(e2){toast('Kopieren nicht möglich. Bitte Text von Hand übertragen.')}ta.remove()}};
+$('#dl').onclick=()=>{const p=P(),c=D().cfg;const svg=$('#cardPic svg').cloneNode(true);const vb=svg.viewBox.baseVal;const sc=Math.min(640/vb.width,860/vb.height);const W=vb.width*sc,H=vb.height*sc;svg.setAttribute('width',W);svg.setAttribute('height',H);const data=new XMLSerializer().serializeToString(svg);const img=new Image();img.onload=()=>{const cv=document.createElement('canvas');cv.width=800;cv.height=1050;const x=cv.getContext('2d');const g=x.createLinearGradient(0,0,0,1050);g.addColorStop(0,'#F6FAFA');g.addColorStop(1,'#DCEBEB');x.fillStyle=g;x.fillRect(0,0,800,1050);x.drawImage(img,(800-W)/2,940-H,W,H);x.fillStyle='#173C43';x.font='bold 34px Montserrat, Arial';x.textAlign='center';x.fillText('«'+c.name+'»',400,1010);const a=document.createElement('a');a.download=(c.name||'produkt').replace(/\W+/g,'_')+'.png';a.href=cv.toDataURL('image/png');a.click()};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(data)};
+$('#reset').onclick=()=>{const b=$('#reset');if(!b._arm){b._arm=1;b._txt=b.textContent;b.textContent='Sicher? Nochmals klicken';b.classList.add('warn');setTimeout(()=>{if(b._arm){b._arm=0;b.textContent=b._txt;b.classList.remove('warn')}},3500);return}b._arm=0;b.textContent=b._txt;b.classList.remove('warn');const p=P(),d=D();d.cfg=JSON.parse(JSON.stringify(p.def));d.why='';d.tab='design';save();renderAll();setView('build')};
+$('#rand').onclick=()=>{const p=P(),c=D().cfg,pick=a=>a[Math.floor(Math.random()*a.length)];
+ p.groups.forEach(g=>{if(g.type==='multi'){c[g.key]=[pick(g.opts).id];return}const ok=g.opts.filter(o=>!(g.dis&&g.dis(c,o)));if(ok.length)c[g.key]=pick(ok).id;p.onSet&&p.onSet(c,g.key,c[g.key])});
+ p.groups.forEach(g=>{if(g.dis&&g.type!=='multi'){const o=g.opts.find(o=>o.id===c[g.key]);if(o&&g.dis(c,o)){const ok=g.opts.filter(o=>!g.dis(c,o));if(ok.length)c[g.key]=ok[0].id}}});
+ c.font=pick(FONTS).id;c.logo=pick(LOGOS).id;c.slogan=pick(p.slogans);changed();toast('Zufallsprodukt! Passen Sie es jetzt an Ihre Zielgruppe an.')};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function confetti(){const cv=$('#confetti'),x=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;const Q=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3,vy:2+Math.random()*3,r:Math.random()*6.28,c:['#4AC195','#33C6D3','#FF727F','#F9B035'][Math.floor(Math.random()*4)]}));let f=0;(function tick(){x.clearRect(0,0,cv.width,cv.height);Q.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.r+=.1;x.save();x.translate(q.x,q.y);x.rotate(q.r);x.fillStyle=q.c;x.fillRect(-4,-2,8,4);x.restore()});if(++f<200)requestAnimationFrame(tick);else x.clearRect(0,0,cv.width,cv.height)})()}
+/* Intro: Produkt und Mission */
+let pick={prod:S.cur,mission:S.cur&&S.data[S.cur]?S.data[S.cur].mission:null};
+function renderIntro(){
+ $('#prods').innerHTML=PRODUCTS.map(p=>`<button class="pcardx ${pick.prod===p.id?'on':''}" data-p="${p.id}"><div class="th">${p.render(full(p,(S.data[p.id]||{}).cfg||{}),{nobox:p.thumb==='wide'?0:1})}</div><b>${p.em} ${p.title}</b><span>${p.sub}</span></button>`).join('');
+ document.querySelectorAll('.pcardx').forEach(b=>b.onclick=()=>{pick.prod=b.dataset.p;pick.mission=S.data[pick.prod]?S.data[pick.prod].mission:null;renderIntro()});
+ const p=PRODUCTS.find(p=>p.id===pick.prod);
+ $('#missions').innerHTML=p?p.missions.map(m=>`<button class="mcard ${pick.mission===m.id?'on':''}" data-m="${m.id}"><span class="em">${m.em}</span><b>${m.name}</b><span>${m.txt}</span></button>`).join(''):'<p class="hint">Wählen Sie zuerst ein Produkt.</p>';
+ document.querySelectorAll('.mcard').forEach(b=>b.onclick=()=>{pick.mission=b.dataset.m;renderIntro()});
+}
+function renderPill(){const p=P(),d=D(),M=p.missions.find(m=>m.id===d.mission);$('#mIco').textContent=p.em;$('#mName').textContent=`${p.title} · ${M?M.name:'Mission wählen'}`}
+$('#start').onclick=()=>{if(!pick.prod){toast('Wählen Sie zuerst ein Produkt.');return}if(!pick.mission){toast('Wählen Sie noch eine Mission.');return}S.cur=pick.prod;D().mission=pick.mission;save();$('#intro').classList.remove('on');renderAll();setView('build')};
+$('#mChange').onclick=()=>{pick={prod:S.cur,mission:D().mission};renderIntro();$('#intro').classList.add('on')};
+function renderAll(){renderTabs();renderBody();renderStage();renderPill()}
+if(S.cur&&D().mission){renderAll()}else{if(!S.cur)S.cur=null;renderIntro();$('#intro').classList.add('on');if(S.cur)renderAll();else{S.cur=PRODUCTS[0].id;renderAll();S.cur=null}}
+document.fonts&&document.fonts.ready.then(()=>{if(S.cur)renderStage()});
+</script></body></html>
