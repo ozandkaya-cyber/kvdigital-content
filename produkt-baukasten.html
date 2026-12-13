@@ -163,6 +163,11 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
 .pricebox input[type=range]{width:100%;accent-color:var(--hl);height:28px}
 .pscale{display:flex;justify-content:space-between;font-size:12px;color:#5a7378}
 @media (max-width:520px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.fsbtn{position:relative;z-index:45;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--l2,#B6EBE9);color:var(--p);font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;padding:9px 14px;border-radius:999px;box-shadow:0 1px 0 rgba(23,60,67,.08);cursor:pointer}
+.fsbtn:hover{background:#F0FBFA}.fsbtn .fi{font-size:16px;line-height:1}
+body.fs .fsbtn{background:var(--p);color:#fff;border-color:var(--p)}
+html:fullscreen,body:fullscreen{overflow:auto}
+@media (max-width:1320px){.fsbtn .ft{display:none}.fsbtn{padding:0;width:42px;height:42px;justify-content:center}.fsbtn .fi{font-size:19px}}
 </style>
 </head>
 <body>
@@ -175,6 +180,7 @@ canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
       <button data-v="shelf"><span class="n">2</span><span class="t">Regal-Test</span></button>
       <button data-v="card"><span class="n">3</span><span class="t">Produktkarte</span></button>
     </nav>
+    <button class="fsbtn" id="fsBtn" title="Im Vollbild anzeigen"><span class="fi">⛶</span><span class="ft">Vollbild</span></button>
   </header>
 
   <section class="view on" id="v-build">
@@ -1173,4 +1179,19 @@ $('#mChange').onclick=()=>{pick={prod:S.cur,mission:D().mission};renderIntro();$
 function renderAll(){renderTabs();renderBody();renderStage();renderPill()}
 if(S.cur&&D().mission){renderAll()}else{if(!S.cur)S.cur=null;renderIntro();$('#intro').classList.add('on');if(S.cur)renderAll();else{S.cur=PRODUCTS[0].id;renderAll();S.cur=null}}
 document.fonts&&document.fonts.ready.then(()=>{if(S.cur)renderStage()});
+
+/* Vollbild */
+(function(){const btn=$('#fsBtn');if(!btn)return;const el=document.documentElement;
+ const req=el.requestFullscreen||el.webkitRequestFullscreen, ex=document.exitFullscreen||document.webkitExitFullscreen;
+ const isFs=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const upd=()=>{const f=isFs();document.body.classList.toggle('fs',f);btn.querySelector('.ft').textContent=f?'Vollbild beenden':'Vollbild';btn.title=f?'Vollbild beenden (Esc)':'Im Vollbild anzeigen'};
+ const enabled=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+ btn.onclick=()=>{
+  if(isFs()){ex&&ex.call(document);return}
+  if(enabled&&req){const r=req.call(el);if(r&&r.catch)r.catch(()=>openTab());}
+  else openTab();
+ };
+ function openTab(){const w=window.open(location.href,'_blank');if(!w)toast('Vollbild ist hier gesperrt. Öffnen Sie die Übung über den Link in einem neuen Tab.');else toast('Die Übung ist in einem neuen Tab geöffnet. Ihr Stand bleibt erhalten.')}
+ document.addEventListener('fullscreenchange',upd);document.addEventListener('webkitfullscreenchange',upd);upd();
+})();
 </script></body></html>
