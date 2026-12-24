@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de-CH">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -155,14 +155,14 @@ body{font-family:'Encode Sans',sans-serif;background:#f0f1f3;color:var(--g800);m
   color:var(--g600);background:var(--wh);cursor:pointer;appearance:auto;
 }
 .p-card select:focus{outline:none;border-color:var(--or)}
-.p-card.p-ok{border-color:var(--gn);background:var(--gn-bg)}
-.p-card.p-ok select{border-color:var(--gn);background:var(--gn-bg);color:var(--gn)}
-.p-card.p-no{border-color:var(--rd-b);background:var(--rd-bg)}
-.p-card.p-no select{border-color:var(--rd-b);background:var(--rd-bg);color:var(--rd)}
-.p-card .p-fb{font-size:.8rem;margin-top:10px;padding:8px 12px;border-radius:6px;display:none;line-height:1.45}
-.p-card .p-fb.show{display:block}
-.p-card .p-fb.pfb-ok{background:var(--gn-bg);color:#065f46;border:1px solid var(--gn-b)}
-.p-card .p-fb.pfb-no{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.is-ok{border-color:var(--gn)!important;background:var(--gn-bg)!important}
+.is-ok select{border-color:var(--gn);background:var(--gn-bg);color:var(--gn)}
+.is-no{border-color:var(--rd-b)!important;background:var(--rd-bg)!important}
+.is-no select{border-color:var(--rd-b);background:var(--rd-bg);color:var(--rd)}
+.sel-fb{font-size:.8rem;margin-top:10px;padding:8px 12px;border-radius:6px;display:none;line-height:1.45}
+.sel-fb.show{display:block}
+.sel-fb.sfb-ok{background:var(--gn-bg);color:#065f46;border:1px solid var(--gn-b)}
+.sel-fb.sfb-no{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
 .p-card .p-reveal{
   margin-top:10px;padding:10px 14px;border-radius:8px;
   background:var(--g900);color:var(--wh);display:none;text-align:center;
@@ -205,17 +205,6 @@ body{font-family:'Encode Sans',sans-serif;background:#f0f1f3;color:var(--g800);m
 .scen-dot.scen-active{background:var(--or);transform:scale(1.2)}
 .scen-dot.scen-done{background:var(--gn)}
 
-/* Benchmark */
-.bench-box{margin-top:18px;padding:18px 20px;border-radius:var(--r-s);background:var(--g50);border:1px solid var(--g200)}
-.bench-title{font-size:.82rem;font-weight:700;color:var(--g700);margin-bottom:12px}
-.bench-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
-.bench-lbl{font-size:.8rem;font-weight:600;color:var(--g600);width:140px;flex-shrink:0;text-align:right}
-.bench-track{flex:1;height:18px;background:var(--g200);border-radius:99px;overflow:hidden}
-.bench-fill{height:100%;background:var(--g400);border-radius:99px;transition:width .6s ease}
-.bench-fill.bench-you{background:var(--or)}
-.bench-pct{font-size:.78rem;font-weight:700;color:var(--g600);width:36px;text-align:right}
-@media(max-width:640px){.bench-lbl{width:100px;font-size:.72rem}}
-
 /* ===== DROPDOWN CARDS (Step 7) ===== */
 .dd-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:640px){.dd-grid{grid-template-columns:1fr}}
@@ -230,14 +219,8 @@ body{font-family:'Encode Sans',sans-serif;background:#f0f1f3;color:var(--g800);m
   color:var(--g600);background:var(--wh);cursor:pointer;appearance:auto;
 }
 .dd-card select:focus{outline:none;border-color:var(--or)}
-.dd-card select.dd-ok{border-color:var(--gn);background:var(--gn-bg);color:var(--gn)}
-.dd-card select.dd-no{border-color:var(--rd-b);background:var(--rd-bg);color:var(--rd)}
-.dd-card.dc-ok{border-color:var(--gn)}
-.dd-card.dc-no{border-color:var(--rd-b)}
-.dd-card .dd-fb{font-size:.8rem;margin-top:10px;padding:8px 12px;border-radius:6px;display:none;line-height:1.45}
-.dd-card .dd-fb.show{display:block}
-.dd-card .dd-fb.dfb-ok{background:var(--gn-bg);color:#065f46;border:1px solid var(--gn-b)}
-.dd-card .dd-fb.dfb-no{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+.case-block{margin-top:32px;padding-top:24px;border-top:1px solid var(--g200)}
+.case-block h3{font-size:1.1rem;font-weight:800;color:var(--g900);margin-bottom:12px}
 
 /* ===== BUTTONS ===== */
 .btn{
@@ -319,7 +302,7 @@ body{font-family:'Encode Sans',sans-serif;background:#f0f1f3;color:var(--g800);m
 </div>
 
 <!-- QUIZ -->
-<div class="overlay" id="ov"><div class="modal"><div class="modal-h"><h2>Abschluss-Reflexion</h2><p>Ihr Gesamtverständnis der strategischen Steuerung</p></div><div class="modal-b" id="mb"></div></div></div>
+<div class="overlay" id="ov"><div class="modal"><div class="modal-h"><h2>Abschluss-Reflexion</h2><p>Dein Gesamtverständnis der strategischen Steuerung</p></div><div class="modal-b" id="mb"></div></div></div>
 
 <script>
 // ========== DATA ==========
@@ -327,7 +310,7 @@ const STEPS=[
   {n:'Strategie',title:'Was ist Strategie?',sub:'Operatives vs. strategisches Denken',lz:'Den Unterschied zwischen operativem und strategischem Denken erkennen.'},
   {n:'Vision',title:'Vision, Mission, Leitbild',sub:'Grundpfeiler der strategischen Ausrichtung',lz:'Vision, Mission und Leitbild korrekt unterscheiden.'},
   {n:'PESTEL',title:'PESTEL-Analyse',sub:'Das Makroumfeld systematisch erfassen',lz:'Umweltfaktoren den sechs PESTEL-Kategorien zuordnen.'},
-  {n:'Forces',title:'Porters Five Forces',sub:'Wettbewerbskräfte analysieren',lz:'Praxisbeispiele den fünf Wettbewerbskräften zuordnen.'},
+  {n:'Forces',title:'Porters Five Forces',sub:'Wettbewerbskräfte analysieren',lz:'Praxisbeispiele den fünf Wettbewerbskräften zuordnen und deren Stärke an einem Fall beurteilen.'},
   {n:'SWOT',title:'SWOT-Analyse',sub:'Stärken, Schwächen, Chancen, Risiken',lz:'Beispiele intern/extern und positiv/negativ einordnen.'},
   {n:'Optionen',title:'Strategische Optionen',sub:'Wettbewerbsstrategien bewerten',lz:'Verschiedene Strategietypen kennen und situativ einschätzen.'},
   {n:'BSC',title:'Balanced Scorecard',sub:'Strategie messbar machen',lz:'Kennzahlen den vier BSC-Perspektiven zuordnen.'},
@@ -343,7 +326,7 @@ const S1=[
   {t:'Internationalisierung nach Südostasien prüfen',c:'st',ok:'Internationalisierung = strategische Grundsatzfrage.',no:'Neuer Kontinent = grundlegende Weichenstellung.'},
 ];
 
-// Step 2: Drag & Drop – Vision/Mission/Leitbild
+// Step 2: Drag & Drop: Vision/Mission/Leitbild
 const S2={
   zones:['Vision','Mission','Leitbild'],
   items:[
@@ -356,7 +339,7 @@ const S2={
   ]
 };
 
-// Step 3: PESTEL – Guess then reveal
+// Step 3: PESTEL: Guess then reveal
 const S3=[
   {t:'Neue EU-Datenschutzrichtlinie',c:'Legal',letter:'L',hint:'Gesetze und Vorschriften.',ok:'Gesetze = Legal.'},
   {t:'Inflationsrate steigt auf 4,5 %',c:'Economic',letter:'E',hint:'Inflation ist wirtschaftlich.',ok:'Economic.'},
@@ -366,11 +349,11 @@ const S3=[
   {t:'CO₂-Grenzwerte verschärft',c:'Ecological',letter:'E',hint:'Umwelt.',ok:'Ecological.'},
 ];
 
-// Step 4: Drag & Drop – Five Forces
+// Step 4: Drag & Drop: Five Forces
 const S4={
   zones:['Neue Anbieter','Ersatzprodukte','Lieferantenmacht','Kundenmacht','Branchenrivalität'],
   items:[
-    {t:'Online-Riese steigt in Ihre Branche ein',c:'Neue Anbieter'},
+    {t:'Online-Riese steigt in deine Branche ein',c:'Neue Anbieter'},
     {t:'3 Hauptlieferanten fusionieren',c:'Lieferantenmacht'},
     {t:'Kunden vergleichen Preise in Echtzeit',c:'Kundenmacht'},
     {t:'E-Scooter ersetzen kurze Taxifahrten',c:'Ersatzprodukte'},
@@ -379,7 +362,20 @@ const S4={
   ]
 };
 
-// Step 5: Drag & Drop – SWOT
+// Step 4, Teil 2: Intensität der fünf Kräfte am Fall beurteilen
+const S4CASE={
+  title:'Ausgangssituation: Alpine MedTech AG (Schweizer Präzisionsteile, fiktives Beispiel)',
+  text:'Im Markt gibt es viele vergleichbare Anbieter und starken Preisdruck. Kunden haben hohe Transparenz über Preise. Neue Anbieter benötigen hohe Investitionen und Zertifizierungen. Es gibt mehrere alternative Lieferanten. Teilweise existieren Ersatzprodukte mit eingeschränkter Leistungsfähigkeit.',
+  items:[
+    {t:'Branchenrivalität: Wie stark kämpfen bestehende Anbieter um Marktanteile?',c:'Hoch',hint:'Achte auf den Preisdruck und die Anzahl direkter Wettbewerber.',ok:'Viele ähnliche Anbieter und hoher Preisdruck erhöhen die Rivalität.'},
+    {t:'Lieferantenmacht: Wie stark können Lieferanten Preise oder Bedingungen durchsetzen?',c:'Tief',hint:'Wie leicht kann das Unternehmen den Lieferanten wechseln?',ok:'Mehrere alternative Lieferquellen senken die Macht der Lieferanten.'},
+    {t:'Kundenmacht: Wie stark können Kunden Preise und Leistungen drücken?',c:'Hoch',hint:'Was bewirkt es, wenn Kunden alle Preise vergleichen können?',ok:'Wer Preise leicht vergleichen kann, verhandelt aus einer starken Position.'},
+    {t:'Neue Anbieter: Wie leicht können neue Unternehmen eintreten?',c:'Tief',hint:'Was braucht ein neues Unternehmen, bevor es starten kann?',ok:'Hohe Investitionen und Zertifizierungen sind Markteintrittsbarrieren, also Hürden für neue Anbieter.'},
+    {t:'Ersatzprodukte: Wie stark können Alternativen das Angebot ersetzen?',c:'Mittel',hint:'Alternativen gibt es, aber sind sie gleichwertig?',ok:'Es gibt Ersatzprodukte, sie leisten aber weniger. Die Bedrohung ist deshalb mittel.'},
+  ]
+};
+
+// Step 5: Drag & Drop, SWOT
 const S5={
   zones:[
     {id:'s',label:'Stärken',cls:'z-s',icon:'💪'},
@@ -395,47 +391,47 @@ const S5={
   ]
 };
 
-// Step 6: Scenario Options – multiple scenarios
+// Step 6: Scenario Options: multiple scenarios
 const S6=[
   {
     title:'Szenario 1: Möbelhersteller',
-    scenario:'Sie leiten einen mittelständischen Möbelhersteller. Der Markt wird von günstigen Online-Anbietern dominiert. Ihre loyale Kundenbasis schrumpft.',
+    scenario:'Du leitest einen mittelständischen Möbelhersteller. Der Markt wird von günstigen Online-Anbietern dominiert. Deine loyale Kundenbasis schrumpft.',
     opts:[
-      {l:'Kostenführerschaft',d:'Preise senken, Produktion optimieren',pct:15,fb:'<strong>Mutige Wahl.</strong> Online-Anbieter haben strukturelle Kostenvorteile. Können Sie Skaleneffekte erreichen, ohne Qualität einzubüssen?'},
-      {l:'Differenzierung',d:'Qualität und Design als Premium betonen',pct:44,fb:'<strong>Naheliegend.</strong> Sie nutzen Ihre Stärken. Entscheidend: Kommunizieren Sie den Mehrwert klar genug?'},
-      {l:'Nischenstrategie',d:'Fokus auf nachhaltige Luxusmöbel',pct:27,fb:'<strong>Fokussiert.</strong> Eine Nische kann profitabel sein. Frage: Ist sie gross genug?'},
-      {l:'Hybride Strategie',d:'Online-Kanal + Premium-Linie parallel',pct:14,fb:'<strong>Pragmatisch.</strong> Porter warnte vor «Stuck in the Middle». Klare Trennung ist entscheidend.'},
+      {l:'Kostenführerschaft',d:'Preise senken, Produktion optimieren',fb:'<strong>Mutige Wahl.</strong> Online-Anbieter haben strukturelle Kostenvorteile. Kannst du Skaleneffekte erreichen, ohne Qualität einzubüssen?'},
+      {l:'Differenzierung',d:'Qualität und Design als Premium betonen',fb:'<strong>Naheliegend.</strong> Du nutzt deine Stärken. Entscheidend: Kommunizierst du den Mehrwert klar genug?'},
+      {l:'Nischenstrategie',d:'Fokus auf nachhaltige Luxusmöbel',fb:'<strong>Fokussiert.</strong> Eine Nische kann profitabel sein. Frage: Ist sie gross genug?'},
+      {l:'Hybride Strategie',d:'Online-Kanal + Premium-Linie parallel',fb:'<strong>Pragmatisch.</strong> Porter warnte vor «Stuck in the Middle». Klare Trennung ist entscheidend.'},
     ]
   },
   {
     title:'Szenario 2: Regionalbank',
-    scenario:'Sie sind CEO einer Regionalbank. Fintechs bieten günstigere, digitale Lösungen an. Ihre Stärke ist die persönliche Kundenbeziehung, aber jüngere Kunden wandern ab.',
+    scenario:'Du bist CEO einer Regionalbank. Fintechs bieten günstigere, digitale Lösungen an. Deine Stärke ist die persönliche Kundenbeziehung, aber jüngere Kunden wandern ab.',
     opts:[
-      {l:'Digitale Transformation',d:'Eigene App entwickeln, Filialen reduzieren',pct:31,fb:'<strong>Zukunftsorientiert.</strong> Aber Vorsicht: Die persönliche Beziehung ist Ihr Alleinstellungsmerkmal. Verlieren Sie das nicht.'},
-      {l:'Beziehungsstrategie',d:'Persönliche Beratung als Premium-Service positionieren',pct:35,fb:'<strong>Differenzierung durch Service.</strong> In einer digitalen Welt kann menschliche Beratung ein echtes Premium sein.'},
-      {l:'Partnerschaft',d:'Kooperation mit einem Fintech eingehen',pct:22,fb:'<strong>Klug.</strong> «Build or buy?» – eine Partnerschaft kann schneller sein als Eigenentwicklung. Wer hat die Kontrolle?'},
-      {l:'Nische Vermögende',d:'Auf vermögende Privatkunden spezialisieren',pct:12,fb:'<strong>Fokussiert.</strong> Vermögende schätzen persönliche Betreuung. Aber: Reicht das Volumen für Ihre Kostenstruktur?'},
+      {l:'Digitale Transformation',d:'Eigene App entwickeln, Filialen reduzieren',fb:'<strong>Zukunftsorientiert.</strong> Aber Vorsicht: Die persönliche Beziehung ist dein Alleinstellungsmerkmal. Verliere das nicht.'},
+      {l:'Beziehungsstrategie',d:'Persönliche Beratung als Premium-Service positionieren',fb:'<strong>Differenzierung durch Service.</strong> In einer digitalen Welt kann menschliche Beratung ein echtes Premium sein.'},
+      {l:'Partnerschaft',d:'Kooperation mit einem Fintech eingehen',fb:'<strong>Klug.</strong> «Build or buy?», also selber bauen oder einkaufen? Eine Partnerschaft kann schneller sein als eine Eigenentwicklung. Wer hat die Kontrolle?'},
+      {l:'Nische Vermögende',d:'Auf vermögende Privatkunden spezialisieren',fb:'<strong>Fokussiert.</strong> Vermögende schätzen persönliche Betreuung. Aber: Reicht das Volumen für deine Kostenstruktur?'},
     ]
   },
   {
     title:'Szenario 3: Bio-Lebensmittel',
-    scenario:'Ihr Bio-Lebensmittel-Start-up wächst schnell. Grosse Detailhändler wollen exklusiv mit Ihnen zusammenarbeiten – aber das bedeutet Abhängigkeit. Gleichzeitig reichen die Kapazitäten kaum.',
+    scenario:'Dein Bio-Lebensmittel-Start-up wächst schnell. Grosse Detailhändler wollen exklusiv mit dir zusammenarbeiten, aber das bedeutet Abhängigkeit. Gleichzeitig reichen die Kapazitäten kaum.',
     opts:[
-      {l:'Exklusivvertrag',d:'Einen grossen Partner wählen, schnell skalieren',pct:16,fb:'<strong>Schnelles Wachstum.</strong> Aber hohe Abhängigkeit von einem Partner. Was passiert, wenn der Vertrag endet?'},
-      {l:'Diversifikation',d:'Mehrere kleinere Partner, eigener Online-Shop',pct:38,fb:'<strong>Risikominimierung.</strong> Aufwändiger, aber Sie behalten die Kontrolle. Können Sie die Logistik stemmen?'},
-      {l:'Markenaufbau',d:'Erst die Marke stärken, dann wachsen',pct:29,fb:'<strong>Langfristig gedacht.</strong> Eine starke Marke gibt Verhandlungsmacht. Aber können Sie sich das zeitlich leisten?'},
-      {l:'Kapazität zuerst',d:'Zuerst in Produktion investieren, dann expandieren',pct:17,fb:'<strong>Solide Basis.</strong> Ohne Kapazität kein Wachstum. Aber woher kommt das Kapital?'},
+      {l:'Exklusivvertrag',d:'Einen grossen Partner wählen, schnell skalieren',fb:'<strong>Schnelles Wachstum.</strong> Aber hohe Abhängigkeit von einem Partner. Was passiert, wenn der Vertrag endet?'},
+      {l:'Diversifikation',d:'Mehrere kleinere Partner, eigener Online-Shop',fb:'<strong>Risikominimierung.</strong> Aufwändiger, aber du behältst die Kontrolle. Kannst du die Logistik stemmen?'},
+      {l:'Markenaufbau',d:'Erst die Marke stärken, dann wachsen',fb:'<strong>Langfristig gedacht.</strong> Eine starke Marke gibt Verhandlungsmacht. Aber kannst du dir das zeitlich leisten?'},
+      {l:'Kapazität zuerst',d:'Zuerst in Produktion investieren, dann expandieren',fb:'<strong>Solide Basis.</strong> Ohne Kapazität kein Wachstum. Aber woher kommt das Kapital?'},
     ]
   },
 ];
 
-// Step 7: Dropdown – BSC
+// Step 7: Dropdown: BSC
 const S7=[
   {t:'Umsatzwachstum 8 % p.a.',c:'Finanzen',hint:'Umsatz ist finanziell.',ok:'Finanzperspektive.'},
   {t:'Kundenzufriedenheit > 85 %',c:'Kunden',hint:'Wessen Zufriedenheit?',ok:'Kundenperspektive.'},
   {t:'Durchlaufzeit halbieren',c:'Interne Prozesse',hint:'Interne Abläufe.',ok:'Interne Prozessperspektive.'},
   {t:'Weiterbildungsstunden verdoppeln',c:'Lernen & Entwicklung',hint:'Kompetenzentwicklung.',ok:'Lern- und Entwicklungsperspektive.'},
-  {t:'Net Promoter Score auf 70',c:'Kunden',hint:'Weiterempfehlung – von wem?',ok:'Kundenperspektive.'},
+  {t:'Net Promoter Score auf 70',c:'Kunden',hint:'Weiterempfehlung, aber von wem?',ok:'Kundenperspektive.'},
   {t:'Eigenkapitalrendite > 12 %',c:'Finanzen',hint:'Rendite = finanziell.',ok:'Finanzperspektive.'},
 ];
 
@@ -444,7 +440,7 @@ let cur=0;const dn=new Set();let sel2=null,sel4=null,sel5=null;
 const att={};const motivations=[
   '🎯 Gut gemacht! Weiter so.','👏 Stark! Ein Schritt geschafft.',
   '🚀 Läuft! Noch {n} Themen vor dir.','💡 Klasse! Du entwickelst ein gutes Strategieverständnis.',
-  '⚡ Fast geschafft – du bist auf der Zielgeraden!','🏆 Hervorragend! Nur noch {n} übrig.',
+  '⚡ Fast geschafft, du bist auf der Zielgeraden!','🏆 Hervorragend! Nur noch {n} übrig.',
   '🎉 Alle 7 Bausteine gemeistert!'
 ];
 
@@ -498,7 +494,7 @@ function fillStep0(){
         <div class="s-text">${s.t}</div>
         <div class="s-labels"><span>Operativ</span><span>Strategisch</span></div>
         <input type="range" min="0" max="100" value="50" id="s0r-${i}" oninput="s0val(${i})">
-        <div class="s-val" id="s0v-${i}"></div>
+        <div class="s-val" id="s0v-${i}">Noch offen</div>
         <div class="s-fb" id="s0fb-${i}"></div>
       </div>`).join('')}</div>
     <button class="btn btn-or" style="margin-top:20px" onclick="checkStep0()">Mini-Check</button>`;
@@ -507,21 +503,26 @@ function fillStep0(){
 function s0val(i){
   const v=+document.getElementById('s0r-'+i).value;
   const el=document.getElementById('s0v-'+i);
-  if(v<30) el.textContent='Eher operativ';
-  else if(v<70) el.textContent='Mitte';
-  else el.textContent='Eher strategisch';
+  el.textContent=v<50?'Eher operativ':v>50?'Eher strategisch':'Noch offen';
+  // Wer nach einem Fehler neu einstellt, sieht die alte Markierung nicht mehr
+  document.getElementById('s0c-'+i).classList.remove('s-wrong');
+  document.getElementById('s0fb-'+i).className='s-fb';
 }
 
 function checkStep0(){
-  if(!att[0])att[0]=0;att[0]++;
+  const vals=S1.map((_,i)=>+document.getElementById('s0r-'+i).value);
+  const open=vals.filter(v=>v===50).length;
+  if(open>0){showOFBCustom(0,`Noch ${open} offen. Bewege jeden Regler nach links oder rechts.`,'ofb-mid');return;}
+  if(document.querySelector('#content-0 .s-wrong')){askForChange(0);return;}
+  att[0]=(att[0]||0)+1;
   let ok=0;
   S1.forEach((s,i)=>{
-    const v=+document.getElementById('s0r-'+i).value;
     const card=document.getElementById('s0c-'+i);
     const fb=document.getElementById('s0fb-'+i);
-    const isOp=v<50, isSt=v>=50;
-    const correct=(s.c==='op'&&isOp)||(s.c==='st'&&isSt);
-    card.className='s-card s-locked '+(correct?'s-correct':'s-wrong');
+    const correct=(vals[i]<50?'op':'st')===s.c;
+    const locked=correct||att[0]>=2;
+    card.className='s-card '+(locked?'s-locked ':'')+(correct?'s-correct':'s-wrong');
+    document.getElementById('s0r-'+i).disabled=locked;
     fb.innerHTML=correct?('✓ '+s.ok):('💡 '+s.no);
     fb.className='s-fb show '+(correct?'fb-ok':'fb-no');
     if(correct)ok++;
@@ -530,10 +531,10 @@ function checkStep0(){
   if(ok===S1.length||att[0]>=2)markDone(0,ok,S1.length);
 }
 
-// Step 1: DnD – Vision/Mission/Leitbild
+// Step 1: DnD: Vision/Mission/Leitbild
 function fillStep1(){
   const c=document.getElementById('content-1');
-  c.innerHTML=`<p class="instr">Ziehe die Aussage in die passende Kategorie – oder klicke erst die Aussage, dann die Zone.</p>
+  c.innerHTML=`<p class="instr">Ziehe die Aussage in die passende Kategorie oder klicke zuerst die Aussage an, dann die Zone.</p>
     <div class="dnd-pool" id="pool1">${S2.items.map((it,i)=>
       `<div class="dnd-chip" draggable="true" data-i="${i}" data-c="${it.c}" onclick="selChip(this,'pool1')"
         ondragstart="ds(event,this)" ondragend="de(this)">${it.t}</div>`
@@ -583,21 +584,37 @@ function remItem(sp,poolId){
   sp.remove();
 }
 
-function checkStep1(){
-  if(!att[1])att[1]=0;att[1]++;
-  const all=document.querySelectorAll('#zones1 .placed-item');
-  if(all.length<S2.items.length){showOFBCustom(1,`Noch ${S2.items.length-all.length} nicht zugeordnet.`,'ofb-mid');return;}
-  let ok=0;
+// Gemeinsame Auswertung für alle Drag-and-Drop-Übungen.
+// Gibt die Anzahl richtiger Zuordnungen zurück, sobald die Übung abgeschlossen ist, sonst null.
+function checkDnd(si,total,names,rule){
+  const zones='#zones'+si,pool='pool'+si;
+  const all=[...document.querySelectorAll(zones+' .placed-item')];
+  if(all.length<total){showOFBCustom(si,`Noch ${total-all.length} nicht zugeordnet.`,'ofb-mid');return null;}
+  if(all.some(p=>p.classList.contains('p-no'))){askForChange(si);return null;}
+  att[si]=(att[si]||0)+1;
+  const last=att[si]>=2,wrongs=[];
   all.forEach(p=>{
-    if(p.dataset.c===p.dataset.z){p.classList.add('p-ok');p.onclick=null;ok++;}
-    else{p.classList.add('p-no');}
+    const correct=p.dataset.c===p.dataset.z;
+    p.classList.add(correct?'p-ok':'p-no');
+    if(correct||last)p.onclick=null;
+    if(!correct)wrongs.push(`«${p.textContent.replace(/[«»]/g,'')}» → ${names[p.dataset.c]||p.dataset.c}`);
   });
-  showOFB(1,ok,all.length);
-  if(ok===all.length||att[1]>=2){markDone(1,ok,all.length);}
-  else{setTimeout(()=>{document.querySelectorAll('#zones1 .placed-item.p-no').forEach(sp=>{remItem(sp,'pool1');});},2500);}
+  const ok=total-wrongs.length;
+  if(!wrongs.length)showOFBCustom(si,`🎉 Alle ${total} richtig! ${rule}`,'ofb-ok');
+  else if(last)showOFBCustom(si,`${ok}/${total} richtig. Korrekturen: ${wrongs.join(', ')}. ${rule}`,'ofb-mid');
+  else{
+    showOFBCustom(si,`${ok}/${total} richtig. ${rule} Die falschen Zuordnungen gehen zurück, versuche es nochmals.`,'ofb-mid');
+    setTimeout(()=>{document.querySelectorAll(zones+' .placed-item.p-no').forEach(sp=>remItem(sp,pool));},2500);
+  }
+  return !wrongs.length||last?ok:null;
 }
 
-// Step 2: PESTEL – Dropdown-Guess
+function checkStep1(){
+  const ok=checkDnd(1,S2.items.length,{},'Vision = Zukunftsbild, Mission = Auftrag und Nutzen, Leitbild = Werte.');
+  if(ok!==null)markDone(1,ok,S2.items.length);
+}
+
+// Step 2: PESTEL: Dropdown-Guess
 function fillStep2(){
   const c=document.getElementById('content-2');
   const cats=['Auswählen …','Political','Economic','Social','Technological','Ecological','Legal'];
@@ -606,46 +623,47 @@ function fillStep2(){
       <div class="p-card" id="pc-${i}">
         <div class="p-text">${s.t}</div>
         <select id="ps-${i}">${cats.map(o=>`<option>${o}</option>`).join('')}</select>
-        <div class="p-fb" id="pfb-${i}"></div>
+        <div class="sel-fb" id="pfb-${i}"></div>
         <div class="p-reveal" id="pr-${i}"><span class="p-letter">${s.letter}</span><br><span class="p-ans">${s.c}</span></div>
       </div>`).join('')}</div>
     <button class="btn btn-or" style="margin-top:20px" onclick="checkStep2()">Mini-Check</button>`;
 }
 
-function checkStep2(){
-  if(!att[2])att[2]=0;att[2]++;
-  let ok=0,un=0;
-  S3.forEach((s,i)=>{
-    const sel=document.getElementById('ps-'+i);
-    const fb=document.getElementById('pfb-'+i);
-    const card=document.getElementById('pc-'+i);
-    const rev=document.getElementById('pr-'+i);
-    if(sel.disabled){ok++;return;}
-    if(sel.value==='Auswählen …'){un++;return;}
-    if(sel.value===s.c){
-      sel.disabled=true;card.classList.add('p-ok');card.classList.remove('p-no');
-      fb.innerHTML='✓ '+s.ok;fb.className='p-fb pfb-ok show';
-      rev.classList.add('show');ok++;
-    } else {
-      card.classList.add('p-no');
-      if(att[2]>=2){
-        fb.innerHTML='→ '+s.c+'. '+s.ok;fb.className='p-fb pfb-no show';
-        sel.disabled=true;rev.classList.add('show');
-      } else {
-        fb.innerHTML='💡 '+s.hint;fb.className='p-fb pfb-no show';
-        setTimeout(()=>{sel.value='Auswählen …';fb.className='p-fb';card.classList.remove('p-no');},3500);
-      }
-    }
+// Gemeinsame Auswertung für alle Auswahllisten. cfg: {si, items, sel, fb, card, base, key, onOk}
+// Gibt die Anzahl richtiger Antworten zurück, sobald die Übung abgeschlossen ist, sonst null.
+function checkSelects(cfg){
+  const {si,items}=cfg,key=cfg.key||si;
+  const rows=items.map((s,i)=>({s,i,sel:document.getElementById(cfg.sel+i),fb:document.getElementById(cfg.fb+i),card:document.getElementById(cfg.card+i)}));
+  const open=rows.filter(r=>r.sel.selectedIndex===0).length;
+  if(open>0){showOFBCustom(key,`Noch ${open} offen.`,'ofb-mid');return null;}
+  if(rows.some(r=>!r.sel.disabled&&r.card.classList.contains('is-no'))){askForChange(key);return null;}
+  att[key]=(att[key]||0)+1;
+  const last=att[key]>=2;let ok=0;
+  rows.forEach(({s,i,sel,fb,card})=>{
+    const correct=sel.value===s.c;
+    if(correct)ok++;
+    card.className=cfg.base+(correct?' is-ok':' is-no');
+    fb.innerHTML=correct?'✓ '+s.ok:last?'→ '+s.c+'. '+s.ok:'💡 '+s.hint;
+    fb.className='sel-fb show '+(correct?'sfb-ok':'sfb-no');
+    sel.disabled=correct||last;
+    if(sel.disabled&&cfg.onLock)cfg.onLock(i);
+    sel.onchange=()=>{card.className=cfg.base;fb.className='sel-fb';};
   });
-  if(un>0){showOFBCustom(2,`Noch ${un} offen.`,'ofb-mid');return;}
-  showOFB(2,ok,S3.length);
-  if(ok===S3.length||att[2]>=2)markDone(2,ok,S3.length);
+  showOFB(key,ok,items.length);
+  return ok===items.length||last?ok:null;
 }
 
-// Step 3: DnD – Five Forces
+function checkStep2(){
+  const ok=checkSelects({si:2,items:S3,sel:'ps-',fb:'pfb-',card:'pc-',base:'p-card',
+    onLock:i=>document.getElementById('pr-'+i).classList.add('show')});
+  if(ok!==null)markDone(2,ok,S3.length);
+}
+
+// Step 3: DnD, Five Forces. Abgeschlossen, wenn beide Teile gelöst sind.
+let part3={};
 function fillStep3(){
   const c=document.getElementById('content-3');
-  c.innerHTML=`<p class="instr">Ziehe das Beispiel zur passenden Wettbewerbskraft – oder klicke erst das Beispiel, dann die Zone.</p>
+  c.innerHTML=`<p class="instr">Ziehe das Beispiel zur passenden Wettbewerbskraft oder klicke zuerst das Beispiel an, dann die Zone.</p>
     <div class="dnd-pool" id="pool3">${S4.items.map((it,i)=>
       `<div class="dnd-chip" draggable="true" data-i="${i}" data-c="${it.c}" onclick="selChip(this,'pool3')"
         ondragstart="ds(event,this)" ondragend="de(this)">${it.t}</div>`
@@ -655,27 +673,40 @@ function fillStep3(){
         ondragover="dover(event)" ondragenter="denter(event,this)" ondragleave="dleave(event,this)"
         ondrop="ddrop(event,this,'pool3')"><h4>${z}</h4><div class="zc" data-z="${z}"></div></div>`
     ).join('')}</div>
-    <button class="btn btn-or" onclick="checkStep3()">Mini-Check</button>`;
+    <button class="btn btn-or" onclick="checkStep3()">Mini-Check Teil 1</button>
+    <div class="ofb" id="ofb-3a"></div>
+    <div class="case-block">
+      <h3>Teil 2: Wie stark wirken die Kräfte?</h3>
+      <div class="scenario"><h4>${S4CASE.title}</h4><p>${S4CASE.text}</p></div>
+      <p class="instr">Beurteile anhand der Ausgangssituation, ob die Kraft tief, mittel oder hoch ist.</p>
+      <div class="dd-grid">${S4CASE.items.map((s,i)=>`
+        <div class="dd-card" id="f3c-${i}">
+          <div class="dd-text">${s.t}</div>
+          <select id="f3s-${i}" aria-label="${s.t}">${['Auswählen …','Tief','Mittel','Hoch'].map(o=>`<option>${o}</option>`).join('')}</select>
+          <div class="sel-fb" id="f3fb-${i}"></div>
+        </div>`).join('')}</div>
+      <button class="btn btn-or" style="margin-top:20px" onclick="checkStep3Case()">Mini-Check Teil 2</button>
+      <div class="ofb" id="ofb-3b"></div>
+    </div>`;
+  part3={};
 }
 
 function checkStep3(){
-  if(!att[3])att[3]=0;att[3]++;
-  const all=document.querySelectorAll('#zones3 .placed-item');
-  if(all.length<S4.items.length){showOFBCustom(3,`Noch ${S4.items.length-all.length} nicht zugeordnet.`,'ofb-mid');return;}
-  let ok=0;
-  all.forEach(p=>{
-    if(p.dataset.c===p.dataset.z){p.classList.add('p-ok');p.onclick=null;ok++;}
-    else{p.classList.add('p-no');}
-  });
-  showOFB(3,ok,all.length);
-  if(ok===all.length||att[3]>=2){markDone(3,ok,all.length);}
-  else{setTimeout(()=>{document.querySelectorAll('#zones3 .placed-item.p-no').forEach(sp=>{remItem(sp,'pool3');});},2500);}
+  finishPart3('a',checkDnd(3,S4.items.length,{},'Entscheidend ist jeweils, wer den Druck ausübt.'));
+}
+function checkStep3Case(){
+  finishPart3('b',checkSelects({si:3,key:'3b',items:S4CASE.items,sel:'f3s-',fb:'f3fb-',card:'f3c-',base:'dd-card'}));
+}
+function finishPart3(part,ok){
+  if(ok===null)return;
+  part3[part]=ok;
+  if('a' in part3&&'b' in part3)markDone(3,part3.a+part3.b,S4.items.length+S4CASE.items.length);
 }
 
-// Step 4: DnD – SWOT
+// Step 4: DnD: SWOT
 function fillStep4(){
   const c=document.getElementById('content-4');
-  c.innerHTML=`<p class="instr">Ziehe die Elemente in den richtigen SWOT-Quadranten – oder klicke erst das Element, dann die Zone.</p>
+  c.innerHTML=`<p class="instr">Ziehe die Elemente in den richtigen SWOT-Quadranten oder klicke zuerst das Element an, dann die Zone.</p>
     <div class="dnd-pool" id="pool4">${S5.items.map((it,i)=>
       `<div class="dnd-chip" draggable="true" data-i="${i}" data-c="${it.c}" onclick="selChip(this,'pool4')"
         ondragstart="ds(event,this)" ondragend="de(this)">${it.t}</div>`
@@ -689,34 +720,16 @@ function fillStep4(){
 }
 
 function checkStep4(){
-  if(!att[4])att[4]=0;att[4]++;
-  const all=document.querySelectorAll('#zones4 .placed-item');
-  if(all.length<S5.items.length){showOFBCustom(4,`Noch ${S5.items.length-all.length} nicht zugeordnet.`,'ofb-mid');return;}
-  let ok=0;
-  const qn={s:'Stärken',w:'Schwächen',o:'Chancen',t:'Risiken'};
-  all.forEach(p=>{
-    if(p.dataset.c===p.dataset.z){p.classList.add('p-ok');p.onclick=null;ok++;}
-    else{p.classList.add('p-no');}
-  });
-  const ofb=document.getElementById('ofb-4');
-  if(ok===all.length){
-    ofb.innerHTML='🎉 Alle richtig! Intern (S/W) = was <strong>ihr</strong> beeinflussen könnt. Extern (O/T) = was auf <strong>euch</strong> einwirkt.';
-    ofb.className='ofb ofb-ok show';
-  } else {
-    const wrongs=[];
-    all.forEach(p=>{if(p.dataset.c!==p.dataset.z)wrongs.push(`«${p.textContent}» → ${qn[p.dataset.c]}`);});
-    ofb.innerHTML=`${ok}/${all.length} richtig. Korrekturen: ${wrongs.join(', ')}. Faustregel: S/W = intern, O/T = extern.`;
-    ofb.className='ofb ofb-mid show';
-  }
-  if(ok===all.length||att[4]>=2){markDone(4,ok,all.length);}
-  else{setTimeout(()=>{document.querySelectorAll('#zones4 .placed-item.p-no').forEach(sp=>{remItem(sp,'pool4');});},2500);}
+  const names={s:'Stärken',w:'Schwächen',o:'Chancen',t:'Risiken'};
+  const ok=checkDnd(4,S5.items.length,names,'Stärken und Schwächen liegen <strong>im</strong> Unternehmen, Chancen und Risiken kommen <strong>von aussen</strong>.');
+  if(ok!==null)markDone(4,ok,S5.items.length);
 }
 
 // Step 5: Scenarios (multiple)
 let curScen=0;const scenDone=new Set();
 function fillStep5(){
   const c=document.getElementById('content-5');
-  c.innerHTML=`<p class="instr">Es gibt kein richtig oder falsch – wählen Sie die Strategie, die Sie überzeugt.</p>
+  c.innerHTML=`<p class="instr">Es gibt kein Richtig oder Falsch. Wähle die Strategie, die dich überzeugt.</p>
     <div class="scen-nav" id="snav">
       <button class="btn btn-ghost" id="scen-prev" onclick="goScen(curScen-1)" disabled style="padding:6px 14px;font-size:.82rem">← Zurück</button>
       <div style="display:flex;align-items:center;gap:8px">
@@ -736,7 +749,6 @@ function renderScen(idx){
     <div class="opt-grid" id="opts5">${s.opts.map((o,i)=>
       `<div class="opt-card" onclick="pick5(${idx},${i},this)"><strong>${o.l}</strong><span>${o.d}</span></div>`
     ).join('')}</div>
-    <div id="bench-${idx}" style="display:none"></div>
     <button class="reset-link" onclick="resetScen(${idx})">↺ Zurücksetzen</button>`;
   // Update dots + nav
   S6.forEach((_,i)=>{
@@ -755,20 +767,6 @@ function pick5(si,oi,el){
   showOFBCustom(5,S6[si].opts[oi].fb,'ofb-ref');
   scenDone.add(si);
   document.getElementById('sd-'+si).classList.add('scen-done');
-  // Show benchmark
-  const s=S6[si];
-  const sorted=[...s.opts].sort((a,b)=>b.pct-a.pct);
-  const benchEl=document.getElementById('bench-'+si);
-  benchEl.style.display='block';
-  benchEl.innerHTML=`<div class="bench-box">
-    <div class="bench-title">📊 So haben andere Teilnehmende gewählt:</div>
-    ${sorted.map(o=>`<div class="bench-row">
-      <span class="bench-lbl">${o.l}</span>
-      <div class="bench-track"><div class="bench-fill${o===s.opts[oi]?' bench-you':''}" style="width:${o.pct}%"></div></div>
-      <span class="bench-pct">${o.pct}%</span>
-    </div>`).join('')}
-    <div style="font-size:.75rem;color:var(--g400);margin-top:6px;text-align:right">n = 247 Teilnehmende</div>
-  </div>`;
   if(scenDone.size===S6.length)markDone(5);
 }
 function goScen(idx){
@@ -781,7 +779,7 @@ function resetScen(idx){
   const ofb=document.getElementById('ofb-5');ofb.className='ofb';ofb.innerHTML='';
 }
 
-// Step 6: Dropdowns – BSC
+// Step 6: Dropdowns: BSC
 function fillStep6(){
   const c=document.getElementById('content-6');
   const opts=['Auswählen …','Finanzen','Kunden','Interne Prozesse','Lernen & Entwicklung'];
@@ -790,35 +788,14 @@ function fillStep6(){
       <div class="dd-card" id="d6c-${i}">
         <div class="dd-text">${s.t}</div>
         <select id="d6s-${i}">${opts.map(o=>`<option>${o}</option>`).join('')}</select>
-        <div class="dd-fb" id="d6fb-${i}"></div>
+        <div class="sel-fb" id="d6fb-${i}"></div>
       </div>`).join('')}</div>
     <button class="btn btn-or" style="margin-top:20px" onclick="checkStep6()">Mini-Check</button>`;
 }
 
 function checkStep6(){
-  if(!att[6])att[6]=0;att[6]++;
-  let ok=0,un=0;
-  S7.forEach((s,i)=>{
-    const sel=document.getElementById('d6s-'+i);
-    const fb=document.getElementById('d6fb-'+i);
-    const card=document.getElementById('d6c-'+i);
-    if(sel.value==='Auswählen …'){un++;return;}
-    if(sel.value===s.c){
-      sel.className='dd-ok';sel.disabled=true;card.className='dd-card dc-ok';
-      fb.innerHTML='✓ '+s.ok;fb.className='dd-fb dfb-ok show';ok++;
-    } else {
-      sel.className='dd-no';card.className='dd-card dc-no';
-      if(att[6]>=2){
-        fb.innerHTML='→ '+s.c+'. '+s.ok;fb.className='dd-fb dfb-no show';sel.disabled=true;
-      } else {
-        fb.innerHTML='💡 '+s.hint;fb.className='dd-fb dfb-no show';
-        setTimeout(()=>{sel.className='';sel.value='Auswählen …';fb.className='dd-fb';card.className='dd-card';},3500);
-      }
-    }
-  });
-  if(un>0){showOFBCustom(6,`Noch ${un} offen.`,'ofb-mid');return;}
-  showOFB(6,ok,S7.length);
-  if(ok===S7.length||att[6]>=2)markDone(6,ok,S7.length);
+  const ok=checkSelects({si:6,items:S7,sel:'d6s-',fb:'d6fb-',card:'d6c-',base:'dd-card'});
+  if(ok!==null)markDone(6,ok,S7.length);
 }
 
 // ========== NAVIGATION ==========
@@ -847,7 +824,7 @@ function markDone(i,ok,total){
   let msg;
   if(dn.size===7){msg=motivations[6];}
   else if(ok!==undefined && total!==undefined && ok<total){
-    msg='📌 Abschnitt abgeschlossen – '+ok+'/'+total+' richtig. Schau es dir bei Gelegenheit nochmals an.';
+    msg='📌 Abschnitt abgeschlossen, '+ok+'/'+total+' richtig. Schau es dir bei Gelegenheit nochmals an.';
   } else {
     msg=motivations[Math.min(dn.size-1,5)].replace('{n}',remaining);
   }
@@ -856,7 +833,7 @@ function markDone(i,ok,total){
 
 // ========== RESET ==========
 function resetStep(i){
-  att[i]=0;
+  att[i]=0;if(i===3)att['3b']=0;
   document.getElementById('ofb-'+i).className='ofb';
   document.getElementById('ofb-'+i).innerHTML='';
   document.getElementById('moti-'+i).className='moti';
@@ -877,20 +854,24 @@ function showOFB(si,ok,total){
     ofb.className='ofb ofb-mid show';
   }
 }
+function askForChange(si){
+  showOFBCustom(si,'Passe zuerst die markierten Antworten an und prüfe dann nochmals.','ofb-mid');
+}
 function showOFBCustom(si,msg,cls){
-  const ofb=document.getElementById('ofb-'+si);
+  // Teil 1 der Five Forces hat ein eigenes Feedback-Feld direkt unter der Übung
+  const ofb=document.getElementById(si===3?'ofb-3a':'ofb-'+si);
   ofb.innerHTML=msg;ofb.className='ofb '+cls+' show';
 }
 
 // ========== QUIZ ==========
 const QZ=[
   {q:'Strategisches Denken unterscheidet sich vom operativen vor allem durch …',o:['Zeithorizont und Perspektive','Anzahl Personen','Budget','Detailgrad'],c:0,ok:'Strategisch = langfristig + ganzheitlich.',no:'Strategie = langer Zeithorizont + ganzheitliche Perspektive.'},
-  {q:'«Bis 2030 Marktführer in Europa» – das ist eine …',o:['Mission','Vision','Leitbild','Taktik'],c:1,ok:'Vision = Zukunftsbild.',no:'Langfristiges Zukunftsbild = Vision.'},
+  {q:'«Bis 2030 Marktführer in Europa», das ist eine …',o:['Mission','Vision','Leitbild','Taktik'],c:1,ok:'Vision = Zukunftsbild.',no:'Langfristiges Zukunftsbild = Vision.'},
   {q:'Demografischer Wandel gehört zu welchem PESTEL-Faktor?',o:['Political','Social','Ecological','Economic'],c:1,ok:'Bevölkerung = Social.',no:'Demografie = Social.'},
-  {q:'Lieferdienst bietet Kaffee nach Hause. Für Ihr Café ist das …',type:'r',o:['Ersatzprodukt','Neuer Anbieter','Kundenmacht','Alle drei'],fb:['Alternativer Konsumweg = Substitut.','Neuer Wettbewerber – stimmt auch!','Mehr Auswahl = mehr Kundenmacht.','Differenziert gedacht! Kräfte wirken zusammen.']},
-  {q:'«Veraltete Maschinen» – SWOT-Quadrant?',o:['Stärke','Schwäche','Chance','Risiko'],c:1,ok:'Intern + negativ = Schwäche.',no:'Intern + negativ = Schwäche.'},
+  {q:'Lieferdienst bietet Kaffee nach Hause. Für dein Café ist das …',type:'r',o:['Ersatzprodukt','Neuer Anbieter','Kundenmacht','Alle drei'],fb:['Alternativer Konsumweg = Substitut.','Neuer Wettbewerber, stimmt auch!','Mehr Auswahl = mehr Kundenmacht.','Differenziert gedacht! Kräfte wirken zusammen.']},
+  {q:'«Veraltete Maschinen», welcher SWOT-Quadrant?',o:['Stärke','Schwäche','Chance','Risiko'],c:1,ok:'Intern + negativ = Schwäche.',no:'Intern + negativ = Schwäche.'},
   {q:'Welche Kennzahl gehört NICHT zur Kundenperspektive?',o:['Kundenzufriedenheit','NPS','Eigenkapitalrendite','Kundenbindung'],c:2,ok:'Eigenkapitalrendite = Finanzen.',no:'Eigenkapitalrendite = Finanzperspektive.'},
-  {q:'Ihre wichtigste Erkenntnis aus diesem Lernpfad?',type:'r',o:['Strategie braucht Werkzeuge','Umweltanalyse ist der Schlüssel','Umsetzung zählt genauso','Alles hängt zusammen'],fb:['Werkzeuge geben Struktur!','Zentral – aber interne Analyse und Umsetzung nicht vergessen.','Beste Strategie ist wertlos ohne Umsetzung.','Ganzheitlich! Alles ist verknüpft.']},
+  {q:'Deine wichtigste Erkenntnis aus diesem Lernpfad?',type:'r',o:['Strategie braucht Werkzeuge','Umweltanalyse ist der Schlüssel','Umsetzung zählt genauso','Alles hängt zusammen'],fb:['Werkzeuge geben Struktur!','Zentral, aber interne Analyse und Umsetzung nicht vergessen.','Beste Strategie ist wertlos ohne Umsetzung.','Ganzheitlich! Alles ist verknüpft.']},
 ];
 let qci=0,qans={};
 
@@ -943,7 +924,7 @@ function showQR(){
   document.getElementById('qbox').style.display='none';
   let c=0,t=0;QZ.forEach((q,i)=>{if(q.type!=='r'){t++;if(qans[i]===q.c)c++;}});
   const pct=Math.round(c/t*100);
-  const msg=pct===100?'Hervorragend!':pct>=80?'Sehr gut!':pct>=60?'Gut – einzelne Themen vertiefen.':'Themen nochmals anschauen.';
+  const msg=pct===100?'Hervorragend!':pct>=80?'Sehr gut!':pct>=60?'Gut, einzelne Themen vertiefen.':'Themen nochmals anschauen.';
   document.getElementById('qr').style.display='block';
   document.getElementById('qr').innerHTML=`<div class="qring">${pct}%</div><h3>${c}/${t} Wissensfragen richtig</h3><p>${msg}</p>
     <p style="margin-top:8px;font-size:.8rem;color:var(--g500)">Reflexionsfragen nicht bewertet.</p>

@@ -193,6 +193,7 @@
     }
 
     .kachel {
+      display: grid;
       position: relative;
       min-height: 186px;
       perspective: 1200px;
@@ -204,6 +205,7 @@
     .kachel:focus-visible { box-shadow: 0 0 0 2px #2563eb; }
 
     .kachel-inner {
+      display: grid;
       position: relative;
       width: 100%;
       min-height: 186px;
@@ -215,8 +217,8 @@
     .kachel.is-flipped .kachel-inner { transform: rotateY(180deg); }
 
     .face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
+      min-width: 0;
       border: 1px solid #cdd9e6;
       border-top: 3px solid var(--akzent, #3b82f6);
       border-radius: 10px;
@@ -276,13 +278,7 @@
       color: #445567;
       line-height: 1.22;
       font-size: 0.76rem;
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
-
-    .kurz { -webkit-line-clamp: 4; }
-    .erklaerung { -webkit-line-clamp: 4; }
 
     .fragen {
       margin: 0;
@@ -292,8 +288,6 @@
       line-height: 1.2;
       display: grid;
       gap: 2px;
-      overflow: auto;
-      scrollbar-width: thin;
     }
 
     .hinweis {
@@ -370,8 +364,8 @@
         kurz: "Passt die Investition zur Ausrichtung und zum Zielbild des Unternehmens?",
         erklaerung: "Prüfe, ob die Investition langfristige Ziele unterstützt und zu Positionierung, Portfolio und Kernkompetenzen passt.",
         leitfragen: [
-          "Stärkt sie einen Wettbewerbsvorteil?",
-          "Bleibt der Nutzen in 3 bis 5 Jahren relevant?"
+          "Stärkt sie einen klaren Wettbewerbsvorteil?",
+          "Ist der Nutzen auch in 3 bis 5 Jahren relevant?"
         ],
         akzent: "#3b82f6"
       },
@@ -380,10 +374,10 @@
         nr: 2,
         titel: "ROI-Berechnung",
         kurz: "Wie hoch ist die erwartete Rendite im Verhältnis zum eingesetzten Kapital?",
-        erklaerung: "Bewerte die Ertragskraft mit nachvollziehbaren Annahmen. Ein positiver ROI allein reicht nicht.",
+        erklaerung: "Bewerte die Ertragskraft mit nachvollziehbaren Annahmen. Ein positiver ROI allein reicht nicht, die Qualität der Annahmen ist zentral.",
         leitfragen: [
-          "Sind Erträge und Kosten realistisch?",
-          "Wurde ein konservatives Szenario gerechnet?"
+          "Sind Erträge und Kosten realistisch hergeleitet?",
+          "Wurde ein konservatives Szenario mitgerechnet?"
         ],
         akzent: "#f97316"
       },
@@ -392,9 +386,9 @@
         nr: 3,
         titel: "Amortisationsdauer",
         kurz: "Wie schnell fliesst das investierte Kapital zurück?",
-        erklaerung: "Eine kurze Amortisationsdauer reduziert Unsicherheit. Der Rückfluss muss auch unter Schwankungen tragfähig bleiben.",
+        erklaerung: "Eine kurze Amortisationsdauer reduziert Unsicherheit. Gleichzeitig muss der Rückfluss auch unter schwankenden Bedingungen tragfähig bleiben.",
         leitfragen: [
-          "Liegt die Dauer im akzeptierten Fenster?",
+          "Liegt die Dauer im akzeptierten Zeitfenster?",
           "Wie empfindlich ist sie bei Umsatzrückgang?"
         ],
         akzent: "#0f766e"
@@ -404,10 +398,10 @@
         nr: 4,
         titel: "Liquiditätswirkung",
         kurz: "Welche Auswirkungen hat die Investition auf die Zahlungsfähigkeit?",
-        erklaerung: "Auch rentable Vorhaben können kritisch werden, wenn der Liquiditätsabfluss zu früh oder zu stark ist.",
+        erklaerung: "Auch rentable Vorhaben können kritisch werden, wenn der Liquiditätsabfluss zu früh oder zu stark ist. Timing und Finanzierung sind entscheidend.",
         leitfragen: [
-          "Bleiben Reserven stabil?",
-          "Sind Finanzierungsoptionen gesichert?"
+          "Bleiben Reserven für den laufenden Betrieb stabil?",
+          "Sind Finanzierungsoptionen verbindlich gesichert?"
         ],
         akzent: "#2563eb"
       },
@@ -416,10 +410,10 @@
         nr: 5,
         titel: "Risikobewertung",
         kurz: "Welche Risiken bestehen und wie werden sie aktiv gesteuert?",
-        erklaerung: "Erfasse Markt-, Kosten- und Umsetzungsrisiken und definiere konkrete Gegenmassnahmen.",
+        erklaerung: "Erfasse Markt-, Kosten-, Umsetzungs- und Kapazitätsrisiken. Wichtig sind konkrete Gegenmassnahmen statt allgemeine Risikohinweise.",
         leitfragen: [
-          "Sind Wahrscheinlichkeit und Wirkung bewertet?",
-          "Sind Verantwortlichkeiten klar?"
+          "Sind Eintrittswahrscheinlichkeit und Wirkung bewertet?",
+          "Gibt es klare Massnahmen und Verantwortliche?"
         ],
         akzent: "#7c3aed"
       }
